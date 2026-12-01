@@ -9,6 +9,7 @@ real URLs, rendering fine from file://.
   site/knowledge/index.html       from site/content/knowledge.md
   site/install/index.html         from site/content/install.md
   site/about/index.html           from site/content/about.md
+  site/loop/index.html            from site/content/loop.md
   README.md skills table          into the marked block
 
 Figures from site/figures/ are inlined after the
@@ -73,6 +74,9 @@ FIGURES = {
     ("skills/reading-experiments", "p:Apply <strong>CUPED</strong>"): ("cuped.svg",
         "CUPED's whole effect in one curve: the standard error falls by sqrt(1 minus rho squared), "
         "so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic."),
+    ("loop", "Five phases and a floor"): ("loop.svg",
+        "Solid arrows are the path a request takes; dashed ones bring work back. The findings index "
+        "on top is what the next intake reads; the floor underneath is where tracking and dashboards live."),
     ("knowledge", "The prior store"): ("prior-store.svg",
         "Illustrative: a hundred results on one metric. The mean is the honest prior; the MDE somebody "
         "wished for sits to the right of every effect the metric has ever produced."),
@@ -266,6 +270,7 @@ def footer(root):
     <a href="{root}map/">The method map</a>
     <a href="{root}routing/">Routing</a>
     <a href="{root}knowledge/">The knowledge layer</a>
+    <a href="{root}loop/">The loop</a>
   </div>
   <div>
     <p class="lab">Use</p>
@@ -293,7 +298,7 @@ def page(*, title, description, body, root, url="", active=None, extra_style="")
     contents belong to the document, so they are built into the body."""
     nav_items = [
         ("map/", "The map"), ("routing/", "Routing"), ("skills/", "Skills"),
-        ("knowledge/", "Knowledge"), ("install/", "Install"), ("about/", "About"),
+        ("knowledge/", "Knowledge"), ("loop/", "The loop"), ("install/", "Install"), ("about/", "About"),
     ]
     links = []
     for href, label in nav_items:
@@ -726,7 +731,7 @@ def main(argv=None):
 
     global CHECK_ONLY
     CHECK_ONLY = a.check
-    targets = [SITE / "skills", SITE / "knowledge", SITE / "install", SITE / "about"]
+    targets = [SITE / "skills", SITE / "knowledge", SITE / "loop", SITE / "install", SITE / "about"]
 
     dirs = skill_dirs()
     emitted = []
@@ -735,6 +740,8 @@ def main(argv=None):
     build_skills_index(dirs, emitted)
     build_content_page("knowledge", "The knowledge layer", "The ceiling",
                        "The prior store and the knowledge repo: the only object that compounds.", emitted)
+    build_content_page("loop", "The loop", "The operating layer",
+                       "How one analyst runs every request through the skills, with agents.", emitted)
     build_content_page("about", "About", "The project",
                        "Why the routing and the rigour live in one place, and who it is for.",
                        emitted)
