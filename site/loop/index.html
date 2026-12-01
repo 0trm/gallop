@@ -83,60 +83,69 @@
 </ul>
 <p>Inside those bounds, speed is what the loop maximises. The metric is the median time from request to delivery, guarded by rework per task: rework climbing means the work is pointed wrong or the bar is being missed, and either one makes a faster median meaningless.</p>
 <h2 id="five-phases-and-a-floor">Five phases and a floor</h2>
-<figure class="fig"><svg viewBox="0 0 840 480" role="group" aria-label="The loop: a request enters intake, which routes it to an exit, to the floor, or on through structure, execute and deliver. A delivered report adds a line to the findings index across the top, which the next intake's lookup reads. Tracking and dashboards form the floor across the bottom: a tracking ask goes down to it, a booked read comes back up into execute, and a number needed every week leaves deliver as a dashboard. Two dashed loops return work: questions go back to the requester from intake, and review reframes work from deliver back to execute.">
-<defs><marker id="lp" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="dot"/></marker><pattern id="lph" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="dot"/></pattern></defs>
+<figure class="fig wide"><svg viewBox="0 0 840 512" role="group" aria-label="The loop: a request enters intake and runs through structure, execute, deliver and compound; compound adds one line per report to the findings index across the top, which the next intake's lookup reads. Intake can end at an exit, or send a tracking ask down to the floor across the bottom; a booked read comes back up from the floor into execute, and a number needed every week leaves deliver for the floor as a dashboard. Four numbered dashed loops send work back, each cheaper than the next: 1, questions from intake to the requester; 2, a failed check back into execute; 3, review reframing from deliver back to execute; 4, rework from deliver back to intake.">
+<defs><marker id="lp" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="dot"/></marker></defs>
 <rect class="node" x="40" y="20" width="760" height="56"/>
 <rect class="node" x="40" y="20" width="12" height="56"/>
 <text x="64" y="44" class="t-title" text-anchor="start">Findings index</text>
-<text x="64" y="64" class="dimt" text-anchor="start">one line per delivered report: the question, the answer, the decision, what would expire it</text>
-<text x="780" y="53" class="t-edge" text-anchor="end">capture · promote</text>
-<rect class="node" x="40" y="404" width="760" height="56"/>
-<rect class="dot" x="40" y="404" width="12" height="56"/>
-<text x="64" y="428" class="t-title" text-anchor="start">The floor</text>
-<text x="64" y="448" class="dimt" text-anchor="start">tracking and dashboards: the measurement every answer stands on</text>
-<rect class="node" x="40" y="192" width="76" height="44"/>
-<text x="78" y="218" class="t-q" text-anchor="middle">a request</text>
-<rect class="node" x="140" y="170" width="152" height="88"/>
-<rect class="node" x="140" y="170" width="8" height="88" style="fill:url(#lph)"/>
-<text x="158" y="196" class="t-title" text-anchor="start">Intake</text>
-<text x="158" y="220" class="dimt" text-anchor="start">decision, lookup,</text>
-<text x="158" y="238" class="dimt" text-anchor="start">data check, type</text>
-<rect class="node" x="316" y="170" width="152" height="88"/>
-<text x="330" y="196" class="t-title" text-anchor="start">Structure</text>
-<text x="330" y="220" class="dimt" text-anchor="start">a task with a</text>
-<text x="330" y="238" class="dimt" text-anchor="start">definition of done</text>
-<rect class="node" x="492" y="170" width="152" height="88"/>
-<text x="506" y="196" class="t-title" text-anchor="start">Execute</text>
-<text x="506" y="220" class="dimt" text-anchor="start">the type's method,</text>
-<text x="506" y="238" class="dimt" text-anchor="start">checks on every number</text>
-<rect class="node" x="668" y="170" width="132" height="88"/>
-<text x="682" y="196" class="t-title" text-anchor="start">Deliver</text>
-<text x="682" y="220" class="dimt" text-anchor="start">review, then</text>
-<text x="682" y="238" class="dimt" text-anchor="start">the report</text>
-<rect class="node" x="40" y="300" width="180" height="64"/>
-<text x="56" y="322" class="t-title" text-anchor="start">Exits</text>
-<text x="56" y="342" class="dimt" text-anchor="start">answered, no decision,</text>
-<text x="56" y="358" class="dimt" text-anchor="start">a ten-minute ask</text>
-<path class="ax" marker-end="url(#lp)" d="M116 214H137"/>
-<path class="ax" marker-end="url(#lp)" d="M292 214H313"/>
-<path class="ax" marker-end="url(#lp)" d="M468 214H489"/>
-<path class="ax" marker-end="url(#lp)" d="M644 214H665"/>
-<path class="ax" marker-end="url(#lp)" d="M172 258V297"/>
-<path class="ax" marker-end="url(#lp)" d="M268 258V401"/>
-<text x="276" y="338" class="t-edge" text-anchor="start">a tracking ask</text>
-<path class="ax" marker-end="url(#lp)" d="M568 404V261"/>
-<text x="576" y="338" class="t-edge" text-anchor="start">a booked read</text>
-<path class="ax" marker-end="url(#lp)" d="M772 258V401"/>
-<text x="764" y="338" class="t-edge" text-anchor="end">every week</text>
-<path class="ax" marker-end="url(#lp)" d="M772 170V79"/>
-<text x="764" y="128" class="t-edge" text-anchor="end">delivered</text>
-<path class="ax dash" marker-end="url(#lp)" d="M228 76V167"/>
-<text x="236" y="128" class="t-edge" text-anchor="start">the lookup</text>
-<path class="ax dash" marker-end="url(#lp)" d="M160 170V150H78V189"/>
-<text x="86" y="142" class="t-edge" text-anchor="start">questions</text>
-<path class="ax dash" marker-end="url(#lp)" d="M700 170V150H600V167"/>
-<text x="650" y="142" class="t-edge" text-anchor="middle">reframe</text>
-</svg><figcaption>Solid arrows are the path a request takes; dashed ones bring work back. The findings index on top is what the next intake reads; the floor underneath is where tracking and dashboards live.</figcaption></figure>
+<text x="64" y="64" class="t-q dimt" text-anchor="start">one line per delivered report: the question, the type, the answer, the decision, what would make it stale</text>
+<a href="../skills/writing-reports/" target="_blank" rel="noopener"><text class="sk" x="780" y="53" text-anchor="end">writing-reports</text></a>
+<rect class="node" x="40" y="436" width="760" height="56"/>
+<rect class="dot" x="40" y="436" width="12" height="56"/>
+<text x="64" y="460" class="t-title" text-anchor="start">The floor</text>
+<text x="64" y="480" class="t-q dimt" text-anchor="start">tracking, and dashboards for a number someone needs every week</text>
+<a href="../skills/defining-metrics/" target="_blank" rel="noopener"><text class="sk" x="780" y="469" text-anchor="end">defining-metrics</text></a>
+<rect class="node" x="40" y="220" width="60" height="44"/>
+<text x="70" y="246" class="t-q" text-anchor="middle">a request</text>
+<rect class="node" x="116" y="200" width="124" height="84"/>
+<text x="128" y="226" class="t-title" text-anchor="start">Intake</text>
+<text x="128" y="248" class="t-q dimt" text-anchor="start">decision, lookup,</text>
+<text x="128" y="266" class="t-q dimt" text-anchor="start">data check, route</text>
+<rect class="node" x="256" y="200" width="124" height="84"/>
+<text x="268" y="226" class="t-title" text-anchor="start">Structure</text>
+<text x="268" y="248" class="t-q dimt" text-anchor="start">a task, its type,</text>
+<text x="268" y="266" class="t-q dimt" text-anchor="start">definition of done</text>
+<rect class="node" x="396" y="200" width="124" height="84"/>
+<text x="408" y="226" class="t-title" text-anchor="start">Execute</text>
+<text x="408" y="248" class="t-q dimt" text-anchor="start">the type's method,</text>
+<text x="408" y="266" class="t-q dimt" text-anchor="start">checks in two tiers</text>
+<rect class="node" x="536" y="200" width="124" height="84"/>
+<text x="548" y="226" class="t-title" text-anchor="start">Deliver</text>
+<text x="548" y="248" class="t-q dimt" text-anchor="start">review, then</text>
+<text x="548" y="266" class="t-q dimt" text-anchor="start">the PDF</text>
+<rect class="node" x="676" y="200" width="124" height="84"/>
+<text x="688" y="226" class="t-title" text-anchor="start">Compound</text>
+<text x="688" y="248" class="t-q dimt" text-anchor="start">findings index,</text>
+<text x="688" y="266" class="t-q dimt" text-anchor="start">capture, promote</text>
+<rect class="node" x="40" y="316" width="160" height="64"/>
+<text x="56" y="338" class="t-title" text-anchor="start">Exits</text>
+<text x="56" y="357" class="t-q dimt" text-anchor="start">answered, no decision,</text>
+<text x="56" y="373" class="t-q dimt" text-anchor="start">a ten-minute ask</text>
+<path class="ax" marker-end="url(#lp)" d="M100 242H113"/>
+<path class="ax" marker-end="url(#lp)" d="M240 242H253"/>
+<path class="ax" marker-end="url(#lp)" d="M380 242H393"/>
+<path class="ax" marker-end="url(#lp)" d="M520 242H533"/>
+<path class="ax" marker-end="url(#lp)" d="M660 242H673"/>
+<path class="ax" marker-end="url(#lp)" d="M738 200V79"/>
+<text x="730" y="128" class="t-edge" text-anchor="end">one line per report</text>
+<path class="ax dash" marker-end="url(#lp)" d="M160 76V197"/>
+<text x="168" y="112" class="t-edge" text-anchor="start">the lookup</text>
+<path class="ax" marker-end="url(#lp)" d="M150 284V313"/>
+<path class="ax" marker-end="url(#lp)" d="M222 284V433"/>
+<text x="230" y="360" class="t-edge" text-anchor="start">a tracking ask</text>
+<path class="ax dash" marker-end="url(#lp)" d="M410 436V287"/>
+<text x="418" y="404" class="t-edge" text-anchor="start">a booked read</text>
+<path class="ax" marker-end="url(#lp)" d="M622 284V433"/>
+<text x="614" y="360" class="t-edge" text-anchor="end">every week</text>
+<path class="ax dash" marker-end="url(#lp)" d="M128 200V176H70V217"/>
+<text x="99" y="170" class="t-edge" text-anchor="middle">1 · questions</text>
+<path class="ax dash" marker-end="url(#lp)" d="M500 284V306H452V287"/>
+<text x="476" y="322" class="t-edge" text-anchor="middle">2 · a failed check</text>
+<path class="ax dash" marker-end="url(#lp)" d="M556 200V176H470V197"/>
+<text x="513" y="170" class="t-edge" text-anchor="middle">3 · reframe</text>
+<path class="ax dash" marker-end="url(#lp)" d="M600 200V150H220V197"/>
+<text x="410" y="144" class="t-edge" text-anchor="middle">4 · rework</text>
+</svg><figcaption>Solid arrows are the path a request takes; dashed ones bring work back: the lookup in the findings index, the read a shipped change books, and the four feedback loops, numbered from the cheapest. The floor underneath is where tracking and dashboards live.</figcaption></figure>
 <p>Every request runs through five phases: intake, structure, execute, deliver, compound. Under them sits the floor: tracking, and the dashboards that keep a number someone needs every week. It is drawn as a floor, as on <a href="../map/" target="_blank" rel="noopener">the map</a>, because every answer stands on it.</p>
 <p>A change that passes its production check books its own read: an effect read or a usage read a few weeks out, which re-enters the loop at execute with its type already set.</p>
 <h2 id="intake-routing-at-the-door">Intake: routing at the door</h2>

@@ -75,8 +75,9 @@ FIGURES = {
         "CUPED's whole effect in one curve: the standard error falls by sqrt(1 minus rho squared), "
         "so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic."),
     ("loop", "Five phases and a floor"): ("loop.svg",
-        "Solid arrows are the path a request takes; dashed ones bring work back. The findings index "
-        "on top is what the next intake reads; the floor underneath is where tracking and dashboards live."),
+        "Solid arrows are the path a request takes; dashed ones bring work back: the lookup in the "
+        "findings index, the read a shipped change books, and the four feedback loops, numbered from "
+        "the cheapest. The floor underneath is where tracking and dashboards live.", "wide"),
     ("knowledge", "The prior store"): ("prior-store.svg",
         "Illustrative: a hundred results on one metric. The mean is the honest prior; the MDE somebody "
         "wished for sits to the right of every effect the metric has ever produced."),

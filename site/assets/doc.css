@@ -134,6 +134,8 @@
 @media (max-width:620px){
   .doc .fig{overflow-x:auto;overscroll-behavior-x:contain}
   .doc .fig svg{min-width:640px}
+  /* a diagram whose labels sit inside boxes keeps 820px, as the method map does */
+  .doc .fig.wide svg{min-width:820px}
 }
 
 /* the page header cells: the hero body shares the document's edge */
