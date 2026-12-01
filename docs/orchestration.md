@@ -17,7 +17,9 @@ question arrives
        │                          then RE-ENTER routing with the original question.
        │                          The provisional exit (description only, signed
        │                          off, bounded defect, no belief filed) is the
-       │                          one way past without fixing it first
+       │                          way past without fixing it first. A team
+       │                          with no registry runs the gate light instead:
+       │                          the events alive and unchanged across the window
        ├─ forming-hypotheses      exploratory work: the floor first, then the move
        │                          localised and sized; hands back a hypothesis, which
        │                          re-enters routing as a change question. A number
@@ -61,7 +63,9 @@ experiment runs
   be `trusted` in the metric registry. If it is not, the question belongs to
   `defining-metrics` first, whatever the requester asked for. The provisional
   exit does not reach here: it opens toward description, files no belief, and
-  an experiment whose primary metric is provisional does not run.
+  an experiment whose primary metric is provisional does not run. A team
+  with no registry runs routing's gate light, and this rule still holds: its
+  experiments wait for a trusted entry.
 - **Pre-registration binds the report.** `reading-experiments` reads
   against the plan `designing-experiments` filed: the decision rule, the one
   segment, the peeking policy. The absence of a plan weakens every check downstream, and

@@ -150,7 +150,9 @@ gaming guardrail are reviewed where the definition lives.
 
 Experiments must take their primary metric from the registry, not from a
 text box. That single rule is what makes the floor hold: it turns every
-definition argument into a one-time cost instead of a per-report one.
+definition argument into a one-time cost instead of a per-report one. A team
+that keeps no registry runs the light gate in `routing-questions` step 2 for
+everything else; an experiment's primary metric still takes its line from here.
 
 ## Maintenance
 
