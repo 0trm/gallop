@@ -44,7 +44,7 @@ Each type keeps its own file of what is specific to the product: the windows an 
 
 ## Running the gate small
 
-[`routing-questions`](../skills/routing-questions/) sends a question to [`defining-metrics`](../skills/defining-metrics/) when its metric has no trusted entry in a registry. A team of one rarely has that registry, and a gate that blocks every routine question gets switched off. The loop runs the gate light instead: the check is whether each event was alive and unchanged across the whole window. A dated tracking change inside the window is disclosed on any read, and blocks a causal read only when the design cannot read past it. When two dashboards disagree on the same number, the light check is no longer enough, and the question goes to `defining-metrics` as written. So does an experiment's primary metric: the light check never stands in for its registry entry.
+A team of one rarely keeps a metric registry, so [`routing-questions`](../skills/routing-questions/) runs its gate light: the check is whether each event was alive and unchanged across the whole window, not whether the metric has a trusted registry entry. A gate that blocked every routine question would get switched off. A dated tracking change inside the window is disclosed on any read, and blocks a causal read only when the design cannot read past it. When two dashboards disagree on the same number, the light check is no longer enough, and the question goes to [`defining-metrics`](../skills/defining-metrics/). So does an experiment's primary metric: the light check never stands in for its registry entry.
 
 ## Checks in two tiers
 

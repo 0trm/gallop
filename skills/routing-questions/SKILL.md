@@ -91,6 +91,17 @@ measurement work is the actual work; every exit above the floor inherits a
 wrong definition without ever raising an error. Do not run the analysis "in
 the meantime".
 
+**With no registry, the gate runs light.** A team that keeps no metric
+registry, often a team of one, would stop every routine question at the
+second signal, and a gate that stops every routine question gets switched
+off. Such a team runs the gate as one check instead: every event the answer
+needs fired across the whole window, and its definition did not change inside
+it. A dated change inside the window is disclosed on any read, and stops a
+causal read only when the design cannot read past it. A dead or changed event
+is the first line of the hand-back, and its repair goes to `defining-metrics`.
+Two numbers that disagree still route there as above, and an experiment's
+primary metric never runs light: it needs a `trusted` registry entry.
+
 One narrow exception, and it never reaches a forecast or a test: exploratory work may run
 on a provisional metric when a named person signs off, the defect is bounded
 and cannot change the answer, and the result files no belief. An
@@ -197,10 +208,10 @@ staying open.
 
 Fill the intake record in the team's issue tracker as you route: the
 question, the decision it informs and who makes it, the lookup result,
-the metric's registry status, the type, the assignment answer, the
-destination skill, and the expected hand-back. If a field is empty, the
-question is not ready to be ranked, which is a cheaper argument to have than
-the one about priorities.
+the metric's registry status (or the light check's result), the type, the
+assignment answer, the destination skill, and the expected hand-back. If a
+field is empty, the question is not ready to be ranked, which is a cheaper
+argument to have than the one about priorities.
 
 ## Worked routings
 
