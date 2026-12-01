@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The loop · gallop</title>
+<meta name="description" content="How one analyst runs every request through the skills, with agents.">
+<link rel="canonical" href="https://0trm.dev/gallop/loop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gallop">
+<meta property="og:title" content="The loop · gallop">
+<meta property="og:description" content="How one analyst runs every request through the skills, with agents.">
+<meta property="og:url" content="https://0trm.dev/gallop/loop/">
+<meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Short dashes laid along a flowing field">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="Tomás Ravalli">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "gallop",
+ "url": "https://0trm.dev/gallop/",
+ "author": {"@type": "Person", "name": "Tomás Ravalli", "url": "https://www.linkedin.com/in/0trm/",
+  "sameAs": ["https://www.linkedin.com/in/0trm/", "https://github.com/0trm"]}}
+</script>
+<script>
+  /* Before paint. Read at the foot instead, a remembered dark theme arrives
+     after the light page is already on screen, on every navigation. */
+  (function () {
+    try {
+      var t = localStorage.getItem("gallop-theme") || localStorage.getItem("0trm-theme");
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/gallop.css">
+<link rel="stylesheet" href="../assets/doc.css">
+
+<script data-goatcounter="https://gallop.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="../assets/track.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<nav class="band cells nav" aria-label="Site">
+  <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
+  <button type="button" class="menu" aria-expanded="false" aria-label="Menu"><span class="bars"></span></button>
+  <a href="../map/" target="_blank" rel="noopener">The map</a>
+  <a href="../routing/" target="_blank" rel="noopener">Routing</a>
+  <a href="../skills/" target="_blank" rel="noopener">Skills</a>
+  <a href="../knowledge/" target="_blank" rel="noopener">Knowledge</a>
+  <a href="../loop/" aria-current="page" target="_blank" rel="noopener">The loop</a>
+  <a href="../install/" target="_blank" rel="noopener">Install</a>
+  <a href="../about/" target="_blank" rel="noopener">About</a>
+  <span class="sw">
+    <span class="theme" role="group" aria-label="Theme">
+      <button type="button" data-set="light" aria-pressed="true" aria-label="Light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"/></svg></button>
+      <button type="button" data-set="dark" aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.6A6.8 6.8 0 0 1 7.4 4a6.8 6.8 0 1 0 8.6 8.6z"/></svg></button>
+    </span>
+  </span>
+</nav>
+<main id="main">
+<div class="band">
+  <div class="cells pagehead">
+    <div>
+      <p class="lab kick">The operating layer</p>
+      <h1 class="d" style="font-size:34px">The loop</h1>
+      <p class="skdesc">How one analyst runs a startup's whole analytics function on these skills, with agents doing the work and the analyst setting direction and holding the bar. The skills say what to think; the loop says how a request travels from the person who asks to the decision it serves, and what it leaves behind for the next one.</p>
+    </div>
+  </div>
+</div>
+<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#the-objective">The objective</a><a href="#five-phases-and-a-floor">Five phases and a floor</a><a href="#intake-routing-at-the-door">Intake</a><a href="#report-types-on-top-buckets-underneath">Report types on top, buckets underneath</a><a href="#running-the-gate-small">Running the gate small</a><a href="#checks-in-two-tiers">Checks in two tiers</a><a href="#deliver">Deliver</a><a href="#compound">Compound</a><a href="#four-feedback-loops">Four feedback loops</a></div></nav><div class="doc">
+<h2 id="the-objective">The objective</h2>
+<p>Minimise the time from raw data to a trusted insight, on the question that matters most right now. Two bounds come before speed:</p>
+<ul>
+<li><strong>Direction.</strong> People decide what is worth working on. Speed in the wrong direction is waste.</li>
+<li><strong>Accuracy.</strong> A constraint, not a trade-off. Fast but wrong is not a near miss.</li>
+</ul>
+<p>Inside those bounds, speed is what the loop maximises. The metric is the median time from request to delivery, guarded by rework per task: rework climbing means the work is pointed wrong or the bar is being missed, and either one makes a faster median meaningless.</p>
+<h2 id="five-phases-and-a-floor">Five phases and a floor</h2>
+<figure class="fig"><svg viewBox="0 0 840 480" role="group" aria-label="The loop: a request enters intake, which routes it to an exit, to the floor, or on through structure, execute and deliver. A delivered report adds a line to the findings index across the top, which the next intake's lookup reads. Tracking and dashboards form the floor across the bottom: a tracking ask goes down to it, a booked read comes back up into execute, and a number needed every week leaves deliver as a dashboard. Two dashed loops return work: questions go back to the requester from intake, and review reframes work from deliver back to execute.">
+<defs><marker id="lp" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="dot"/></marker><pattern id="lph" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="dot"/></pattern></defs>
+<rect class="node" x="40" y="20" width="760" height="56"/>
+<rect class="node" x="40" y="20" width="12" height="56"/>
+<text x="64" y="44" class="t-title" text-anchor="start">Findings index</text>
+<text x="64" y="64" class="dimt" text-anchor="start">one line per delivered report: the question, the answer, the decision, what would expire it</text>
+<text x="780" y="53" class="t-edge" text-anchor="end">capture · promote</text>
+<rect class="node" x="40" y="404" width="760" height="56"/>
+<rect class="dot" x="40" y="404" width="12" height="56"/>
+<text x="64" y="428" class="t-title" text-anchor="start">The floor</text>
+<text x="64" y="448" class="dimt" text-anchor="start">tracking and dashboards: the measurement every answer stands on</text>
+<rect class="node" x="40" y="192" width="76" height="44"/>
+<text x="78" y="218" class="t-q" text-anchor="middle">a request</text>
+<rect class="node" x="140" y="170" width="152" height="88"/>
+<rect class="node" x="140" y="170" width="8" height="88" style="fill:url(#lph)"/>
+<text x="158" y="196" class="t-title" text-anchor="start">Intake</text>
+<text x="158" y="220" class="dimt" text-anchor="start">decision, lookup,</text>
+<text x="158" y="238" class="dimt" text-anchor="start">data check, type</text>
+<rect class="node" x="316" y="170" width="152" height="88"/>
+<text x="330" y="196" class="t-title" text-anchor="start">Structure</text>
+<text x="330" y="220" class="dimt" text-anchor="start">a task with a</text>
+<text x="330" y="238" class="dimt" text-anchor="start">definition of done</text>
+<rect class="node" x="492" y="170" width="152" height="88"/>
+<text x="506" y="196" class="t-title" text-anchor="start">Execute</text>
+<text x="506" y="220" class="dimt" text-anchor="start">the type's method,</text>
+<text x="506" y="238" class="dimt" text-anchor="start">checks on every number</text>
+<rect class="node" x="668" y="170" width="132" height="88"/>
+<text x="682" y="196" class="t-title" text-anchor="start">Deliver</text>
+<text x="682" y="220" class="dimt" text-anchor="start">review, then</text>
+<text x="682" y="238" class="dimt" text-anchor="start">the report</text>
+<rect class="node" x="40" y="300" width="180" height="64"/>
+<text x="56" y="322" class="t-title" text-anchor="start">Exits</text>
+<text x="56" y="342" class="dimt" text-anchor="start">answered, no decision,</text>
+<text x="56" y="358" class="dimt" text-anchor="start">a ten-minute ask</text>
+<path class="ax" marker-end="url(#lp)" d="M116 214H137"/>
+<path class="ax" marker-end="url(#lp)" d="M292 214H313"/>
+<path class="ax" marker-end="url(#lp)" d="M468 214H489"/>
+<path class="ax" marker-end="url(#lp)" d="M644 214H665"/>
+<path class="ax" marker-end="url(#lp)" d="M172 258V297"/>
+<path class="ax" marker-end="url(#lp)" d="M268 258V401"/>
+<text x="276" y="338" class="t-edge" text-anchor="start">a tracking ask</text>
+<path class="ax" marker-end="url(#lp)" d="M568 404V261"/>
+<text x="576" y="338" class="t-edge" text-anchor="start">a booked read</text>
+<path class="ax" marker-end="url(#lp)" d="M772 258V401"/>
+<text x="764" y="338" class="t-edge" text-anchor="end">every week</text>
+<path class="ax" marker-end="url(#lp)" d="M772 170V79"/>
+<text x="764" y="128" class="t-edge" text-anchor="end">delivered</text>
+<path class="ax dash" marker-end="url(#lp)" d="M228 76V167"/>
+<text x="236" y="128" class="t-edge" text-anchor="start">the lookup</text>
+<path class="ax dash" marker-end="url(#lp)" d="M160 170V150H78V189"/>
+<text x="86" y="142" class="t-edge" text-anchor="start">questions</text>
+<path class="ax dash" marker-end="url(#lp)" d="M700 170V150H600V167"/>
+<text x="650" y="142" class="t-edge" text-anchor="middle">reframe</text>
+</svg><figcaption>Solid arrows are the path a request takes; dashed ones bring work back. The findings index on top is what the next intake reads; the floor underneath is where tracking and dashboards live.</figcaption></figure>
+<p>Every request runs through five phases: intake, structure, execute, deliver, compound. Under them sits the floor: tracking, and the dashboards that keep a number someone needs every week. It is drawn as a floor, as on <a href="../map/" target="_blank" rel="noopener">the map</a>, because every answer stands on it.</p>
+<h2 id="intake-routing-at-the-door">Intake: routing at the door</h2>
+<p>One command runs the <a href="../routing/" target="_blank" rel="noopener">routing pass</a> on the request as it arrived, before any query:</p>
+<ol>
+<li><strong>The decision.</strong> Who decides what differently on the answer. A request that names nobody is tentative, and the decision becomes the first question back.</li>
+<li><strong>The lookup.</strong> The findings index, below, searched for the question.</li>
+<li><strong>The data check.</strong> Every event the answer needs was alive and unchanged across the window. A dead event is a finding to lead with, not a question.</li>
+<li><strong>The route.</strong> An exit, the floor, or a report type.</li>
+</ol>
+<p>Three exits need no analysis: the question was already answered (send the report), nothing rides on the answer (the analyst decides whether it waits), or it takes about ten minutes (answer it now and log one line). A request to measure something new, or to fix an event that counts wrong, goes to the floor. Everything else gets a report type, then clarifying questions for what is still open, each with the assumption used if no answer comes back.</p>
+<h2 id="report-types-on-top-buckets-underneath">Report types on top, buckets underneath</h2>
+<p>The reader's question picks one of five report types, and the type decides the page. The bucket under it decides the method. A stakeholder recognises the type in their own question; the bucket is for the analyst.</p>
+<div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>The reader asks</th>
+<th>Bucket</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>effect</td>
+<td>Did our change work?</td>
+<td>Causation</td>
+<td><a href="../skills/choosing-causal-designs/" target="_blank" rel="noopener"><code>choosing-causal-designs</code></a></td>
+</tr>
+<tr>
+<td>root-cause</td>
+<td>Why did a number rise, fall or spike?</td>
+<td>Description</td>
+<td><a href="../skills/forming-hypotheses/" target="_blank" rel="noopener"><code>forming-hypotheses</code></a></td>
+</tr>
+<tr>
+<td>feature</td>
+<td>How do visitors use this feature?</td>
+<td>Description</td>
+<td><a href="../skills/forming-hypotheses/" target="_blank" rel="noopener"><code>forming-hypotheses</code></a></td>
+</tr>
+<tr>
+<td>gap</td>
+<td>How far are we from where we should be?</td>
+<td>Description</td>
+<td><a href="../skills/forming-hypotheses/" target="_blank" rel="noopener"><code>forming-hypotheses</code></a></td>
+</tr>
+<tr>
+<td>ad-hoc</td>
+<td>How much? What is it? Which option?</td>
+<td>Description, or Prediction for a forecast</td>
+<td><a href="../skills/forming-hypotheses/" target="_blank" rel="noopener"><code>forming-hypotheses</code></a>, <a href="../skills/building-models/" target="_blank" rel="noopener"><code>building-models</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each type keeps its own file of what is specific to the product: the windows an effect read uses, the suspects a root-cause read checks first, the base of visits a feature read divides by. The skill underneath holds the general method, and the type file wins where the two differ.</p>
+<h2 id="running-the-gate-small">Running the gate small</h2>
+<p><a href="../skills/routing-questions/" target="_blank" rel="noopener"><code>routing-questions</code></a> sends a question to <a href="../skills/defining-metrics/" target="_blank" rel="noopener"><code>defining-metrics</code></a> when its metric has no trusted entry in a registry. A team of one rarely has that registry, and a gate that blocks every routine question gets switched off. The loop runs the gate light instead: the check is whether each event was alive and unchanged across the whole window. A dated tracking change inside the window is disclosed on any read, and blocks a causal read only when the design cannot read past it. When two dashboards disagree on the same number, the light check is no longer enough, and the question goes to <code>defining-metrics</code> as written.</p>
+<h2 id="checks-in-two-tiers">Checks in two tiers</h2>
+<ul>
+<li><strong>Every number</strong> carries one line saying which known traps were checked and how: the window inside the data's freshness, spam excluded, sessions rather than events, events alive across the window. The line costs nothing; a check that needs a query is either run or listed as not checked. It never goes on the reader's page.</li>
+<li><strong>An independent re-derivation</strong>, by a second agent that writes its own query from the brief, runs on request: when the number leaves the company, decides something costly to undo, or surprised us. Two routes agreeing is evidence; one route read twice is not.</li>
+</ul>
+<h2 id="deliver">Deliver</h2>
+<p>The analyst reviews a finished draft for direction and framing, not for arithmetic. The deliverable is a report for the reader, attached to the task. The comment that delivers it carries no finding, so people read the report rather than the comment. A number someone needs every week leaves the loop as a dashboard, on the floor.</p>
+<h2 id="compound">Compound</h2>
+<p>Nothing in this phase serves the current request. It turns finished work into something the next one starts from.</p>
+<ul>
+<li><strong>The findings index.</strong> One line per delivered report: the question, the type, the answer with its one number, the decision taken (filled in once it is known), and what would make the answer stale. The intake lookup reads it, which is what closes the loop. It is the <a href="../knowledge/" target="_blank" rel="noopener">knowledge layer</a> cut to what a team of one keeps up: the belief, without the prior store.</li>
+<li><strong>Capture and promote.</strong> Facts about the data that cost time to find (a dead event, a trap, a platform that does not match its documentation) go into the agent's memory at the end of each task. Once a week, the durable ones move into the shared docs through a reviewed pull request, and the memory copy is deleted, since two copies of one fact drift.</li>
+</ul>
+<h2 id="four-feedback-loops">Four feedback loops</h2>
+<p>Each one is cheaper than the one after it, which is the argument for all four.</p>
+<ol>
+<li><strong>Sharpen the ask, at intake.</strong> A question corrected here costs nothing.</li>
+<li><strong>A failed check returns to the session</strong>, not to someone's desk.</li>
+<li><strong>Review reframes</strong>, on a finished draft.</li>
+<li><strong>Rework after delivery</strong>, the expensive one: the three before it exist to starve it.</li>
+</ol>
+
+</div></div>
+</main>
+
+<footer class="band cells foot">
+  <div>
+    <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
+    <p>Route the question before it becomes an analysis. Product data science as
+    agent skills.</p>
+  </div>
+  <div>
+    <p class="lab">Read</p>
+    <a href="../map/" target="_blank" rel="noopener">The method map</a>
+    <a href="../routing/" target="_blank" rel="noopener">Routing</a>
+    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge layer</a>
+    <a href="../loop/" target="_blank" rel="noopener">The loop</a>
+  </div>
+  <div>
+    <p class="lab">Use</p>
+    <a href="../skills/" target="_blank" rel="noopener">The skills</a>
+    <a href="../install/" target="_blank" rel="noopener">Install</a>
+    <a href="https://github.com/0trm/gallop" target="_blank" rel="noopener">Source on GitHub &#8599;</a>
+  </div>
+  <div>
+    <p class="lab">Project</p>
+    <a href="https://0trm.dev/" target="_blank" rel="noopener">by Tomás Ravalli &#8599;</a>
+    <span class="dim">MIT License &middot; 2026</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".snip .copy, .codecopy .copy").forEach(function (b) {
+    if (!navigator.clipboard) { b.hidden = true; return; }
+    b.addEventListener("click", function () {
+      var box = b.closest(".snip, .codecopy");
+      var pre = box.querySelector("pre").cloneNode(true);
+      pre.querySelectorAll(".p").forEach(function (g) { g.remove(); });
+      // a prompt snippet loses the space its glyph left; a code block keeps its indentation
+      var text = box.classList.contains("snip") ? pre.textContent.replace(/^ /gm, "") : pre.textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = "Copy"; }, 1600);
+      });
+    });
+  });
+  (function () {
+    var nav = document.querySelector(".nav"), btn = nav && nav.querySelector(".menu");
+    if (!btn) return;
+    function set(open) {
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
+    });
+  })();
+  (function () {
+    // a link into a reference document lands on a collapsed block, which the
+    // browser scrolls to and leaves shut. Open the one being pointed at.
+    function openTarget() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === "DETAILS" && !el.open) {
+        el.open = true;
+        el.scrollIntoView();
+      }
+    }
+    addEventListener("hashchange", openTarget);
+    openTarget();
+  })();
+  (function () {
+    // the contents mark the section the reader is in: the last heading to have
+    // crossed the top of the viewport, rechecked on a frame rather than on
+    // every scroll event.
+    var rail = document.querySelector(".rail");
+    if (!rail) return;
+    var links = [].slice.call(rail.querySelectorAll("a"));
+    var heads = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    });
+    var queued = false;
+    function mark() {
+      queued = false;
+      var at = -1;   // above the first heading nothing is marked
+      for (var j = 0; j < heads.length; j++) {
+        if (heads[j] && heads[j].getBoundingClientRect().top <= 96) at = j;
+      }
+      links.forEach(function (a, k) {
+        if (k === at) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    addEventListener("scroll", function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, {passive: true});
+    mark();
+  })();
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll(".theme button");
+    function apply(theme) {
+      root.dataset.theme = theme;
+      // the phone toolbar takes the ground of the theme in force
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.set === theme));
+      });
+    }
+    apply(root.dataset.theme === "dark" ? "dark" : "light");   // the head set it
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        apply(b.dataset.set);
+        try { localStorage.setItem("gallop-theme", b.dataset.set); } catch (e) {}
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

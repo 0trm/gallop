@@ -70,6 +70,8 @@ cp -r gallop/skills/* .claude/skills/
 
 How the skills hand off to each other, and the state they share: [docs/orchestration.md](docs/orchestration.md).
 
+How one analyst runs every request through them, with agents, from intake to the findings index: [the loop](https://0trm.dev/gallop/loop/).
+
 ## License
 
 [MIT](LICENSE). What it covers and how to contribute: [docs/model.md](docs/model.md).
