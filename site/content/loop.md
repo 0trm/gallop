@@ -15,6 +15,8 @@ Inside those bounds, speed is what the loop maximises. The metric is the median 
 
 Every request runs through five phases: intake, structure, execute, deliver, compound. Under them sits the floor: tracking, and the dashboards that keep a number someone needs every week. It is drawn as a floor, as on [the map](../map/), because every answer stands on it.
 
+A change that passes its production check books its own read: an effect read or a usage read a few weeks out, which re-enters the loop at execute with its type already set.
+
 ## Intake: routing at the door
 
 One command runs the [routing pass](../routing/) on the request as it arrived, before any query:
@@ -42,7 +44,7 @@ Each type keeps its own file of what is specific to the product: the windows an 
 
 ## Running the gate small
 
-[`routing-questions`](../skills/routing-questions/) sends a question to [`defining-metrics`](../skills/defining-metrics/) when its metric has no trusted entry in a registry. A team of one rarely has that registry, and a gate that blocks every routine question gets switched off. The loop runs the gate light instead: the check is whether each event was alive and unchanged across the whole window. A dated tracking change inside the window is disclosed on any read, and blocks a causal read only when the design cannot read past it. When two dashboards disagree on the same number, the light check is no longer enough, and the question goes to `defining-metrics` as written.
+[`routing-questions`](../skills/routing-questions/) sends a question to [`defining-metrics`](../skills/defining-metrics/) when its metric has no trusted entry in a registry. A team of one rarely has that registry, and a gate that blocks every routine question gets switched off. The loop runs the gate light instead: the check is whether each event was alive and unchanged across the whole window. A dated tracking change inside the window is disclosed on any read, and blocks a causal read only when the design cannot read past it. When two dashboards disagree on the same number, the light check is no longer enough, and the question goes to `defining-metrics` as written. So does an experiment's primary metric: the light check never stands in for its registry entry.
 
 ## Checks in two tiers
 
@@ -51,7 +53,7 @@ Each type keeps its own file of what is specific to the product: the windows an 
 
 ## Deliver
 
-The analyst reviews a finished draft for direction and framing, not for arithmetic. The deliverable is a report for the reader, attached to the task. The comment that delivers it carries no finding, so people read the report rather than the comment. A number someone needs every week leaves the loop as a dashboard, on the floor.
+The analyst reviews a finished draft for direction and framing, not for arithmetic. The deliverable is a PDF report for the reader, attached to the task. The comment that delivers it carries no finding, so people read the report rather than the comment. A number someone needs every week leaves the loop as a dashboard, on the floor.
 
 ## Compound
 
