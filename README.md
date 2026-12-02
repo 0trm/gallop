@@ -60,6 +60,12 @@ A question enters at the left and leaves as a decision. Measurement is a foundat
 
 ## Install
 
+As a Claude Code plugin, for every session:
+
+```text
+/plugin install gallop --marketplace 0trm/gallop
+```
+
 Each skill is a directory of markdown: `SKILL.md` is the procedure, the `reference/` files one level down are the depth. Read them as prose, or copy them into your agent's skills folder:
 
 ```bash

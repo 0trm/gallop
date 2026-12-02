@@ -1,8 +1,13 @@
 # Repo conventions
 
 gallop is a theoretical framework: eight agent skills in markdown and the docs
-site that presents them. The repository holds no package, plugin, server or
-eval harness.
+site that presents them. It installs as a Claude Code plugin from
+`.claude-plugin/`, and holds no package, server or eval harness.
+
+## Plugin version
+
+Bump `version` in `.claude-plugin/plugin.json` in the same pull request as any
+change to `skills/`: installed copies update only to a new version.
 
 ## The taxonomy is the gate
 
