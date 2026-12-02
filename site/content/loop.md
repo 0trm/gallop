@@ -21,12 +21,12 @@ A change that passes its production check books its own read: an effect read or 
 
 One command runs the [routing pass](../routing/) on the request as it arrived, before any query:
 
-1. **The decision.** Who decides what differently on the answer. A request that names nobody is tentative, and the decision becomes the first question back.
+1. **The decision.** Who decides what differently on the answer. A request that names nobody is tentative, and the decision becomes the first open question.
 2. **The lookup.** The findings index, below, searched for the question.
 3. **The data check.** Every event the answer needs was alive and unchanged across the window. A dead event is a finding to lead with, not a question.
 4. **The route.** An exit, the floor, or a report type.
 
-Three exits need no analysis: the question was already answered (send the report), nothing rides on the answer (the analyst decides whether it waits), or it takes about ten minutes (answer it now and log one line). A request to measure something new, or to fix an event that counts wrong, goes to the floor. Everything else gets a report type, then clarifying questions for what is still open, each with the assumption used if no answer comes back.
+Three exits need no analysis: the question was already answered (send the report), nothing rides on the answer (the analyst decides whether it waits), or it takes about ten minutes (answer it now and log one line). A request to measure something new, or to fix an event that counts wrong, goes to the floor. Everything else gets a report type, then the questions still open, each with the assumption used if no answer comes back. They go to the analyst first: the analyst has usually talked to the requester already and answers most of them. Only the ones left open go back to the requester.
 
 ## Report types on top, buckets underneath
 
