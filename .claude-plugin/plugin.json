@@ -1,6 +1,5 @@
 {
   "name": "gallop",
-  "version": "0.6.0",
   "description": "Skills that make your coding agent think like a product data scientist: route the question, define the metric, form the hypothesis, design or read the experiment, choose the causal design, build the model, and write the report.",
   "author": {
     "name": "Tomás Ravalli",
@@ -9,5 +8,11 @@
   "homepage": "https://0trm.dev/gallop/",
   "repository": "https://github.com/0trm/gallop",
   "license": "MIT",
-  "keywords": ["product-data-science", "analytics", "experimentation", "causal-inference", "metrics"]
+  "keywords": [
+    "product-data-science",
+    "analytics",
+    "experimentation",
+    "causal-inference",
+    "metrics"
+  ]
 }
