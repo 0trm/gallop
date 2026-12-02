@@ -6,8 +6,10 @@ site that presents them. It installs as a Claude Code plugin from
 
 ## Plugin version
 
-Bump `version` in `.claude-plugin/plugin.json` in the same pull request as any
-change to `skills/`: installed copies update only to a new version.
+`.claude-plugin/plugin.json` carries no `version`, so an installed copy's
+version is the commit it came from and every merge to `main` reaches it on the
+next update. Never add one: a forgotten bump would leave installed copies on
+the old skills.
 
 ## The taxonomy is the gate
 
