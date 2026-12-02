@@ -70,12 +70,17 @@
     <div>
       <p class="lab kick">Setup</p>
       <h1 class="d" style="font-size:34px">Install</h1>
-      <p class="skdesc">A skill is a directory of markdown. Clone the repo and copy all eight into
-your agent's skills folder:</p>
+      <p class="skdesc">As a Claude Code plugin, for every session:</p>
     </div>
   </div>
 </div>
 <div class="band docgrid norail"><div class="doc">
+<div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>/plugin install gallop --marketplace 0trm/gallop
+</code></pre></div>
+<p>The skills then load as <code>gallop:&lt;name&gt;</code>. Update with
+<code>claude plugin update gallop@gallop</code>.</p>
+<p>A skill is a directory of markdown, so any agent can take it as files. Clone
+the repo and copy all eight into your agent's skills folder:</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>git clone https://github.com/0trm/gallop
 mkdir -p .claude/skills
 cp -r gallop/skills/* .claude/skills/

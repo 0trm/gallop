@@ -1,7 +1,16 @@
 # Install
 
-A skill is a directory of markdown. Clone the repo and copy all eight into
-your agent's skills folder:
+As a Claude Code plugin, for every session:
+
+```
+/plugin install gallop --marketplace 0trm/gallop
+```
+
+The skills then load as `gallop:<name>`. Update with
+`claude plugin update gallop@gallop`.
+
+A skill is a directory of markdown, so any agent can take it as files. Clone
+the repo and copy all eight into your agent's skills folder:
 
 ```
 git clone https://github.com/0trm/gallop

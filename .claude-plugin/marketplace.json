@@ -1,0 +1,14 @@
+{
+  "name": "gallop",
+  "description": "gallop: skills for product data science",
+  "owner": {
+    "name": "Tomás Ravalli"
+  },
+  "plugins": [
+    {
+      "name": "gallop",
+      "source": "./",
+      "description": "Skills that make your coding agent think like a product data scientist"
+    }
+  ]
+}
