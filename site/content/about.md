@@ -10,7 +10,7 @@ The data scientist embedded in a product team, and the analyst or product manage
 
 ## See also
 
-- [Install](../install/): copy the skill directories into your agent.
+- [Install](../install/): install the Claude Code plugin, or copy the skill directories into your agent.
 - [The skills](../skills/): all eight, and where each sits on the method map.
 - [The method map](../map/): the buckets, the layering, why measurement is a floor rather than a phase, and why knowledge is a ceiling rather than a report.
 - [Routing](../routing/): the pass run on every request.
