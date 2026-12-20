@@ -30,7 +30,7 @@
   (function () {
     try {
       var t = localStorage.getItem("gallop-theme") || localStorage.getItem("0trm-theme");
-      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (t !== "dark") t = "light";   // light unless the switch chose dark
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   })();
@@ -267,12 +267,10 @@
     </div>
     <div class="note">
       <p class="lab">Run it on your own question</p>
-      <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
-<span class="p">$</span> mkdir -p .claude/skills
-<span class="p">$</span> cp -r gallop/skills/* .claude/skills/</pre></div>
-      <p>Then ask your agent the question you were about to write a query for. Any agent
-      that reads skills can take the directories; <a href="install/" target="_blank" rel="noopener">install</a> has the
-      one-skill copy.</p>
+      <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>claude code</span><button type="button" class="copy">Copy</button></div><pre><span class="p">&gt;</span> /plugin install gallop --marketplace 0trm/gallop</pre></div>
+      <p>The eight skills then load in every session as <span class="mono">gallop:&lt;name&gt;</span>. Ask
+      your agent the question you were about to write a query for. Any other agent takes
+      the skills as plain directories; <a href="install/" target="_blank" rel="noopener">install</a> has the copy.</p>
     </div>
   </div>
 </div>

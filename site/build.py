@@ -332,7 +332,7 @@ def page(*, title, description, body, root, url="", active=None, extra_style="")
   (function () {{
     try {{
       var t = localStorage.getItem("gallop-theme") || localStorage.getItem("0trm-theme");
-      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (t !== "dark") t = "light";   // light unless the switch chose dark
       document.documentElement.dataset.theme = t;
     }} catch (e) {{}}
   }})();
