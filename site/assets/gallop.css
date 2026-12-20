@@ -1,9 +1,9 @@
 /* gallop: the locked design system.
-   A hairline cell grid, one ink, one ground and one grey, two faces. A first
-   visit follows the system's light or dark setting, as the rest of 0trm.dev
-   does; the switch in the nav overrides it and is remembered per browser, and
-   a choice made on 0trm.dev carries over. The head script sets data-theme
-   before paint; without scripts the page is light.
+   A hairline cell grid, one ink, one ground and one grey, two faces. Every
+   first visit is light, whatever the system setting; the switch in the nav
+   turns dark on and is remembered per browser, and a choice made on 0trm.dev
+   carries over. The head script sets data-theme before paint; without scripts
+   the page is light.
    The written version is gallop-aesthetic.md. */
 
 /* the two faces, served from here (OFL; licences beside the files) */
