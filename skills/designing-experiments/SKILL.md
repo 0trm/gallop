@@ -46,9 +46,8 @@ ambition. The pre-registration states it before anyone commits to the
 test, beside what this metric has actually moved by across past tests:
 the prior store when the team keeps one, the prior records in the
 knowledge base otherwise, or "unanchored" when there are none, said in
-that word. The verdict is fundable, or not at this traffic: when the
-largest effect this metric has ever produced sits below the MDE, the exit
-is too small to test.
+that word. The verdict is fundable, or the exit too small to test, by the
+one rule `routing-questions` holds for it.
 
 Honest priors are humbling: most experiments move nothing, so the prior
 mean is roughly zero and typical true effects are a fraction of what gets
@@ -143,9 +142,12 @@ against commitments rather than a negotiation with hindsight.
 - **Rows for an uplift model**: the offer randomised across the eligible
   population, exposure logged, run until the outcome matures.
 - **The trap case** (`routing-questions` step 5): randomise the prompt,
-  not the outcome. An encouragement design, sized on the MDE line from
-  past effects on the metric, never from the gap between adopters and the
-  rest.
+  not the outcome. The prompt moves only take-up, so the MDE is read
+  against the intent-to-treat effect: the extra take-up the prompt causes
+  times a plausible effect per adopter, from past effects, never from the
+  gap between adopters and the rest. The result shows take-up by arm and,
+  when the decision needs it, the effect per complier, an instrumental
+  variable reading (`choosing-causal-designs`).
 - **A planned launch to everyone at once**: before it ships, offer a
   holdout slice, a staggered rollout, or a randomised prompt. Only when all
   three are declined or impossible is the design brief

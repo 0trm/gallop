@@ -111,13 +111,15 @@ can produce it. The output shows three numbers every time:
 - **The MDE at the surface's traffic**, at the longest run it can afford.
 
 The verdict weighs the three against the change's cost and claims no effect
-size. Largest recorded effect at or above the MDE: a test is worth funding,
-and the hypothesis goes to routing door C at stage 2. Ceiling below the
-MDE: the exit too small to test. A gap between self-selected groups is not
-the ceiling at all, because the groups differed before the behaviour: the
-hypothesis is a prompt or a nudge to be randomised, never a comparison of
-adopters against the rest. The assumptions, the off-platform conversion
-everyone skips and the cost: [reference/sizing.md](reference/sizing.md).
+size. The exit too small to test has one rule, in `routing-questions`. A
+hypothesis that does not take it is worth a test when the ceiling justifies
+the cost, and goes to routing door C at stage 2; with nothing on record it
+goes labelled "unanchored", and is not sent back here for a size. A gap
+between self-selected groups is not the ceiling at all, because the groups
+differed before the behaviour: the hypothesis is a prompt or a nudge to be
+randomised, never a comparison of adopters against the rest. The
+assumptions, the off-platform conversion everyone skips and the cost:
+[reference/sizing.md](reference/sizing.md).
 
 ## 6 · How a launch is used
 
@@ -135,9 +137,10 @@ One of four, each with its reason in plain words:
   what was counted or who arrived, and no behavioural story is told.
 - **Noise** → the move is inside the usual swing.
 - **A hypothesis worth testing** → a localised hypothesis with its three
-  numbers, to routing door C at stage 2: where to test, never the cause.
-- **Too small to test** → even the ceiling is below the MDE: decide without
-  a test and write that down, or make the change bigger.
+  numbers, "unanchored" included, to routing door C at stage 2: where to
+  test, never the cause.
+- **Too small to test** → the exit, by routing's rule: decide without a
+  test and write that down, or make the change bigger.
 
 Before the work runs, the reply says in its own words, not only in the
 brief, what the work checks and what comes back. For a move: the floor, the

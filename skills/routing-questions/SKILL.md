@@ -224,11 +224,11 @@ comparison chosen before it ships: a feature shipped without a flag is a
 feature read with an interrupted time series in three months.
 
 Watch for the trap case: "users who do X retain better, should we push
-everyone to X?" The observed gap is self-selection, not effect, and never
-a size. It goes to the pre-registration: randomise the prompt, sized on
-its MDE line from past effects on the metric, never a comparison of
-adopters against non-adopters. The gap is not even a ceiling, so an
-analysis brief would add nothing to that sizing.
+everyone to X?" The observed gap is self-selection, not effect: never a
+size, and not even a ceiling, so an analysis brief would add nothing. It
+goes to the pre-registration: randomise the prompt, never compare adopters
+with non-adopters, and size it on what the prompt itself can move, as
+`designing-experiments` sets out.
 
 ## Sub-types to final nodes
 
@@ -258,7 +258,7 @@ Each sub-type runs the spine, then takes the first row that holds.
 | 2 Hypothesis | no mechanism | exit: send back |
 | | a gap between self-selected groups | pre-registration of the prompt |
 | | no size yet | analysis brief (ceiling, prior-anchored estimate) |
-| | below the MDE | exit: too small to test |
+| | the most it could move is below the MDE | exit: too small to test |
 | | above it, and decided per user | model brief (uplift) |
 | | above it | becomes a planned launch |
 | 3 Launch planned | no exposure log | floor brief (log exposure first) |
@@ -270,10 +270,10 @@ Each sub-type runs the spine, then takes the first row that holds.
 | | none | exit: no defensible number; a holdout next time |
 | | how it is used | analysis brief (a booked usage read), on its own route record |
 
-A hypothesis's size is its expected effect with a source: past effects on
-the metric that the lookup found, or an analysis brief's anchored
-estimate. A gap between groups that chose themselves is never a size
-(step 5).
+A hypothesis has a size once the lookup found past effects on the metric,
+or an analysis brief handed back its three numbers, "unanchored" included.
+The exit too small to test, below, says which of them the MDE is read
+against. A gap between self-selected groups is never a size (step 5).
 
 ## The eight briefs and the return desk
 
@@ -330,9 +330,12 @@ with its reason, and stated to the requester plainly.
   number already on a dashboard (step 1).
 - **Noise**: the move sits inside the metric's usual swing (door B).
 - **Too small to test**: the most the change could plausibly move the
-  metric (its ceiling, or the largest effect on record) is below the MDE
-  at the traffic the surface can afford. Decide without a test and write
-  that down, or make the change bigger.
+  metric is below the MDE at the traffic the surface can afford. That most
+  is the largest effect on record, or the change's ceiling when it is
+  lower. With nothing on record the ceiling stands alone, and a hypothesis
+  whose ceiling reaches the MDE goes on, the MDE labelled unanchored. The
+  mean of past effects is the planning number and never decides this exit.
+  Decide without a test and write that down, or make the change bigger.
 - **Send back**: no mechanism (door C), the first rule closing the pass.
 - **No defensible number**: nothing to compare with (step 5), or only a
   proxy for who got the change. Say so, refer the question to whoever owns
