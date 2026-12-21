@@ -75,7 +75,7 @@
       <h1 class="d" style="font-size:34px">choosing-causal-designs</h1>
       <p class="skdesc">The design brief: the method that matches how assignment happened, and the exit that says there is no comparison group.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>Writes the design brief for a team's causal inference notebook when assignment already happened, or will happen without randomisation: the change, its date and how units got it, the comparison candidates, the design picked from how assignment happened (interrupted time series, difference-in-differences, synthetic control, matching, instrumental variables, or the exit that says there is no comparison group), the other shocks in the window, and what the result must show: the counterfactual, the identifying assumption in the requester's words, the falsification checks run and passed, what would change the answer, and the effect with its interval. Use when measuring the impact of something already rolled out (a launch, a migration, a pricing change, a campaign that reached everyone at once), when a lift is claimed after a launch with no test, or when a launch will ship to everyone with no flag.</p></details>
+        <p>Writes the design brief for a team's causal inference notebook when assignment already happened, or will happen without randomisation: the change, its date and how units got it, the comparison candidates, the design picked from how assignment happened (interrupted time series, difference-in-differences, synthetic control, matching, instrumental variables, or the exit that says there is no comparison group), the other shocks in the window, and what the result must show: the counterfactual, the identifying assumption in the requester's words, the falsification checks run and passed, what would change the answer, and the effect with its interval. Use when measuring the impact of something already rolled out (a launch, a migration, a pricing change, a campaign that reached everyone at once), when a lift is claimed after a launch with no test, or when a launch will ship to everyone with no flag. Load it mid-conversation too, once a market, a group or a period comes up to compare with.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -86,7 +86,7 @@
     </div>
   </div>
 </div>
-<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#two-questions-before-the-table">Two questions before the table</a><a href="#the-selection-table">The selection table</a><a href="#what-every-design-brief-must-show">What every design brief must show</a><a href="#discipline-shared-across-all-five">Discipline shared across all five</a><a href="#the-design-brief">The design brief</a></div></nav><div class="doc">
+<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#three-questions-before-the-table">Three questions before the table</a><a href="#the-selection-table">The selection table</a><a href="#what-every-design-brief-must-show">What every design brief must show</a><a href="#discipline-shared-across-all-five">Discipline shared across all five</a><a href="#the-design-brief">The design brief</a></div></nav><div class="doc">
 <p>Assignment already happened, or will happen without a coin flip; the
 design's job is to reconstruct the comparison randomisation would have
 provided. Pick by <strong>how assignment happened</strong>, not by which method is
@@ -110,8 +110,8 @@ rollout is still possible and strictly better: that is a pre-registration
 launch that ships to everyone at once with a holdout declined, whose
 design brief is written before it ships so the comparison is chosen before
 anyone sees a result.</p>
-<h2 id="two-questions-before-the-table">Two questions before the table</h2>
-<p>Ask both before naming a comparison, however short the deadline:</p>
+<h2 id="three-questions-before-the-table">Three questions before the table</h2>
+<p>Ask all three before naming a comparison, however short the deadline:</p>
 <ul>
 <li><strong>How did units get the change?</strong> A list someone picked, the most active
 accounts, the ones that asked for it: each is selection, and the brief
@@ -121,7 +121,13 @@ peak drift back without any change.</li>
 release or a season that hit one side only moves the comparison as much
 as the change does. Each answer goes on the brief's other-shocks line; a
 shock nobody was asked about is not &quot;none&quot;.</li>
+<li><strong>Did the outcome's tracking change or break in the window?</strong> The
+requester often knows, and handing the check to the analyst does not
+replace asking. A yes is a floor brief (<code>defining-metrics</code>) beside this
+one, and the window is fixed round the break.</li>
 </ul>
+<p>Units of different size are compared on a rate or a relative change, never
+on raw counts.</p>
 <h2 id="the-selection-table">The selection table</h2>
 <p>Work down; take the first row whose conditions hold.</p>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
