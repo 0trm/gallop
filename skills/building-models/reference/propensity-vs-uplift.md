@@ -21,10 +21,10 @@ is full of sure things (about to convert anyway) or, for a churn model,
 lost causes (leaving whatever you send). Persuadables sit in the middle of
 the list, where a top-k policy never reaches them.
 
-An **uplift model** estimates the difference the treatment makes:
-P(outcome | treated) minus P(outcome | not treated), per unit. Its top
-decile is the persuadables, and its bottom decile, when negative, is the
-sleeping dogs, the people the campaign should skip.
+An **uplift model** estimates the difference the treatment makes: the
+chance of the outcome if treated minus the chance if not, per unit. Its
+top decile is the persuadables, and its bottom decile, when negative, is
+the sleeping dogs, the people the campaign should skip.
 
 ## What uplift needs
 
@@ -39,38 +39,28 @@ whoever looked risky, the treated and untreated units differ in exactly
 the ways that predict the outcome, and a model fit on them learns
 marketing's rule. It will confidently reproduce last quarter's targeting.
 
-If no randomised data exists, the experiment comes first. Route to
-`designing-experiments`: randomise the offer across the eligible
-population, log exposure, run long enough for the outcome to mature, and
-train the uplift model on those rows. The experiment doubles as the
-impact report of the untargeted campaign, which is the baseline the model
-later has to beat.
+If no randomised data exists, the experiment comes first: a
+pre-registration (`designing-experiments`) that randomises the offer
+across the eligible population, logs exposure, and runs long enough for
+the outcome to mature. The uplift model trains on those rows. The
+experiment doubles as the impact read of the untargeted campaign, which is
+the baseline the model later has to beat.
 
-## Fitting it
+How the model is fitted matters less than how it is validated, and the
+model brief leaves the construction to the team's tool.
 
-Any of the standard constructions works:
+## What an uplift result must show
 
-- Two models, one per arm, uplift as the difference of their predictions.
-  Simple; the difference of two noisy estimates is noisier still.
-- One model with the arm as a feature and interactions, uplift as the
-  prediction with the arm flipped.
-- The class-variable transformation, which turns uplift into a single
-  classification target when the arms are balanced.
-
-The choice matters less than the validation.
-
-## Reading the Qini curve
-
-The Qini curve ranks the randomised rows by score, targets the
-top share, and counts the outcomes gained over what the control rate
-predicts for that many units. The curve runs from zero to the whole
-population's incremental outcomes; the diagonal is random targeting. Area
-above the diagonal is the model's value, and a curve that rises, peaks and
-falls says the bottom of the list contains sleeping dogs: stop targeting
-where the curve peaks, not at a round percentage.
-
-Precision at k, AUC and calibration are propensity metrics. Reported for
-an uplift model they measure the wrong thing.
+- **The Qini curve on the randomised rows.** It ranks the rows by score,
+  targets the top share, and counts the outcomes gained over what the
+  control rate predicts for that many units. The diagonal is random
+  targeting; the area above it is the model's value.
+- **Where the curve peaks.** A curve that rises, peaks and falls says the
+  bottom of the list holds sleeping dogs: targeting stops at the peak, not
+  at a round percentage.
+- **No propensity metrics in its place.** Precision at k, AUC and
+  calibration measure the chance of the outcome. Reported for an uplift
+  model they measure the wrong thing.
 
 ## When propensity is still the right model
 
