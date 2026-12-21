@@ -49,15 +49,18 @@ with headless Chrome, at desktop and at phone width, and read both images:
 ```bash
 page="file://$PWD/site/skills/<name>/index.html"
 "$CHROME" --headless --hide-scrollbars --window-size=1280,2400 --screenshot="$tmp/desktop.png" "$page"
-"$CHROME" --headless --hide-scrollbars --window-size=390,2400 --screenshot="$tmp/phone.png" "$page"
+printf '<body style="margin:0"><iframe src="%s" style="width:390px;height:2400px;border:0"></iframe>' "$page" > "$tmp/phone.html"
+"$CHROME" --headless --hide-scrollbars --window-size=500,2400 --screenshot="$tmp/phone.png" "file://$tmp/phone.html"
 "$CHROME" --headless --dump-dom "$page" | grep -c "<a phrase the change added>"
 ```
 
-`$CHROME` is whatever runs headless Chrome on this machine. Look for text
-running into text, a figure or table overflowing the page, and a link that went
-missing. The phone layout broke in #1, #15 and #17, so never skip that width.
-The pages open light; a change to the colours also needs a look in the dark
-theme in a browser.
+`$CHROME` is whatever runs headless Chrome on this machine. The phone width
+goes through a 390px frame because headless Chrome can refuse a window under
+500px wide (it does on macOS) and then crops a wider layout, which looks like
+overflow. Look for text running into text, a figure or table overflowing the
+page, and a link that went missing. The phone layout broke in #1, #15 and #17,
+so never skip that width. The pages open light; a change to the colours also
+needs a look in the dark theme in a browser.
 
 ## 3 · One routing question
 
