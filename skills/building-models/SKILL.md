@@ -182,6 +182,9 @@ no lever's effect.
 
 ## 5 · The model brief
 
+A model already built, offered on an offline score, gets this brief too:
+the score is held to the must-show lines before any launch test.
+
 **Gathers**: the repeated decision and its volume; the output (a ranking,
 an allocation, or a forecast every period); propensity or uplift, where
 uplift needs randomised rows; the current rule to beat and the operating

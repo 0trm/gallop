@@ -21,7 +21,8 @@ request arrives
        │
        ├─ the spine, for every sub-type
        │     step 0 · the decision    none, or already made: exit, the backlog
-       │     step 1 · the lookup      settled or on a dashboard: exit, send the link
+       │     step 1 · the lookup      settled, or a descriptive request for a number
+       │                              on a dashboard: exit, send the link
        │     step 2 · trust           not trusted: the floor brief (defining-metrics),
        │                              then the question resumes at step 3.
        │                              No registry: the light check stands in
@@ -36,8 +37,9 @@ request arrives
                                       uplift excepted)
              step 5 · who assigns     designing-experiments: pre-registration
                                       choosing-causal-designs: design brief
-                                      (exits: send back for no mechanism,
-                                      no defensible number)
+                                      (exits: send back for no mechanism; no
+                                      defensible number for no comparison, or
+                                      no record of who got the change)
 
 the team's tool does the work
   └─ checking-results               the return desk: the result held to its brief's

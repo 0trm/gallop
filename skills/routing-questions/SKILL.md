@@ -84,11 +84,13 @@ settles the question and says what was searched.
 Three outcomes:
 
 - **Settled.** An entry answers this question and nothing since has
-  expired it, or the number already sits on a dashboard: **send the link**
-  and stop. A lookup, not an analysis, and the cheapest exit on the map. A
-  number someone needs every week or month is the job of a dashboard data
-  engineering owns, never an analysis repeated each period, so a recurring
-  ask for one that exists gets the link, with that reason.
+  expired it, or a descriptive request asks for a number that already sits
+  on a dashboard: **send the link** and stop. A lookup, not an analysis,
+  and the cheapest exit on the map. A number someone needs every week or
+  month is the job of a dashboard data engineering owns, never an analysis
+  repeated each period, so a recurring ask for one that exists gets the
+  link, with that reason. A metric that moved and a lift someone reported
+  go on: the dashboard they were read from does not answer them.
 - **Stale.** An entry exists but the product changed under it: its expiry
   event happened, or its conditions no longer hold. The question enters
   with a prior instead of a blank page, and the old effect is the
@@ -204,7 +206,8 @@ The only true fork on the map.
 
 - **You can randomise, or could still hold something back** → the
   **pre-registration** (`designing-experiments`). A change that has not
-  shipped is here, even one planned for everyone.
+  shipped is here, even one planned for everyone, until a holdout has been
+  offered and declined.
 - **Assignment already happened**: the change shipped by launch date,
   geography, self-selection, a rollout to everyone → the **design brief**
   (`choosing-causal-designs`), which hands back an effect with the
@@ -216,9 +219,9 @@ The only true fork on the map.
 Before a launch ships, "can you randomise?" is a choice, not a fact. Push
 the fork upstream: hold out a slice of users, stagger the rollout by
 market or cohort, or randomise the prompt rather than the feature. A
-launch that will still ship to everyone at once gets its design brief now,
-with the comparison chosen before it ships: a feature shipped without a
-flag is a feature read with an interrupted time series in three months.
+launch that declines all three gets its design brief now, with the
+comparison chosen before it ships: a feature shipped without a flag is a
+feature read with an interrupted time series in three months.
 
 Watch for the trap case: "users who do X retain better, should we push
 everyone to X?" The observed gap is self-selection, not effect, and never
@@ -236,6 +239,7 @@ Each sub-type runs the spine, then takes the first row that holds.
 | Product question | description, once | analysis brief |
 | | a number read on a schedule | dashboard brief |
 | | what will happen | forecast brief |
+| | who gets what, decided continuously at volume | model brief |
 | | what a change would do | door C, at the stage the change has reached |
 | Solution request | ask why until the decision shows; a decision repeated at volume | model brief |
 | | anything else | re-enters as a product question |
@@ -243,22 +247,25 @@ Each sub-type runs the spine, then takes the first row that holds.
 | Metric moved | inside the usual swing | exit: noise |
 | | outside it | analysis brief, which often ends in a hypothesis for door C |
 | Result or claim | ran under a brief | the return desk, `checking-results` |
+| | a randomised test, no brief | the return desk, held to what a pre-registration would have required |
 | | no brief, and seen after a launch | design brief |
-| | an offline model score | pre-registration of an online test |
+| | an offline model score, no brief | model brief, validated out of time before its launch test |
 | | nothing to compare with | exit: no defensible number |
 | 1 What-if | a target with no lever | forecast brief |
 | | the effect has a source, or a range that flips the plan | scenario brief |
 | | the lever is reset every period | model brief (an allocation) |
 | | no source, and the plan can wait | into hypothesis |
 | 2 Hypothesis | no mechanism | exit: send back |
+| | a gap between self-selected groups | pre-registration of the prompt |
 | | no size yet | analysis brief (ceiling, prior-anchored estimate) |
 | | below the MDE | exit: too small to test |
 | | above it, and decided per user | model brief (uplift) |
 | | above it | becomes a planned launch |
 | 3 Launch planned | no exposure log | floor brief (log exposure first) |
 | | a flag or a holdout | pre-registration |
-| | ships to everyone at once | design brief, written before launch |
+| | ships to everyone at once, a holdout declined | design brief, written before launch |
 | 4 Launch shipped | it changed the measurement | floor brief (record the break) |
+| | no record of who got it, only a proxy | exit: no defensible number; log exposure next time |
 | | a comparison exists | design brief, and a booked read |
 | | none | exit: no defensible number; a holdout next time |
 | | how it is used | analysis brief (a booked usage read), on its own route record |
@@ -319,17 +326,19 @@ with its reason, and stated to the requester plainly.
 
 - **Backlog**: nobody decides anything differently on the answer, or the
   decision is already made (step 0).
-- **Send the link**: answered before, or already on a dashboard (step 1).
+- **Send the link**: answered before, or a descriptive request for a
+  number already on a dashboard (step 1).
 - **Noise**: the move sits inside the metric's usual swing (door B).
 - **Too small to test**: the most the change could plausibly move the
   metric (its ceiling, or the largest effect on record) is below the MDE
   at the traffic the surface can afford. Decide without a test and write
   that down, or make the change bigger.
 - **Send back**: no mechanism (door C), the first rule closing the pass.
-- **No defensible number**: nothing to compare with (step 5). Say so,
-  refer the question to whoever owns better data, offer a holdout for the
-  next one, and file the refusal through `checking-results`, so the next
-  time it is a lookup.
+- **No defensible number**: nothing to compare with (step 5), or only a
+  proxy for who got the change. Say so, refer the question to whoever owns
+  better data, offer a holdout or an exposure log for the next one, and
+  file the refusal through `checking-results`, so the next time it is a
+  lookup.
 
 ## The route record
 
@@ -375,6 +384,8 @@ exit send back.
 experienced the change, no method downstream can recover the number. A
 proxy for who was exposed (support tickets, a list someone reconstructs
 from memory, the accounts that "look like" the ones picked) is no exposure
-log: a floor brief logs exposure first. The first rule kills the questions
-that were never going to teach anything; the second kills the answers that
-were never going to be true.
+log: before a launch, a floor brief logs exposure first; after one, the
+exit is no defensible number. A change that reached everyone on a known
+date has its record in that date. The first rule kills the questions that
+were never going to teach anything; the second kills the answers that were
+never going to be true.

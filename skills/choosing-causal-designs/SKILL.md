@@ -18,8 +18,9 @@ First, one check worth thirty seconds: is randomisation really
 unavailable? If the change has not fully shipped, a holdout or a staggered
 rollout is still possible and strictly better: that is a pre-registration
 (`designing-experiments`). This skill is for the past tense, and for a
-launch that will ship to everyone at once, whose design brief is written
-before it ships so the comparison is chosen before anyone sees a result.
+launch that ships to everyone at once with a holdout declined, whose
+design brief is written before it ships so the comparison is chosen before
+anyone sees a result.
 
 ## The selection table
 

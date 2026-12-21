@@ -146,9 +146,10 @@ against commitments rather than a negotiation with hindsight.
   not the outcome. An encouragement design, sized on the MDE line from
   past effects on the metric, never from the gap between adopters and the
   rest.
-- **A planned launch to everyone at once**: before it ships, a holdout
-  slice, a staggered rollout, or a randomised prompt. If none is possible,
-  the design brief (`choosing-causal-designs`) is written now instead.
+- **A planned launch to everyone at once**: before it ships, offer a
+  holdout slice, a staggered rollout, or a randomised prompt. Only when all
+  three are declined or impossible is the design brief
+  (`choosing-causal-designs`) written now instead.
 
 ## The design review, thirty seconds
 
