@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>designing-experiments · gallop</title>
-<meta name="description" content="The four choices that cannot be repaired after launch, with the MDE from the prior store">
+<meta name="description" content="The pre-registration: the four choices that cannot be repaired after launch, with the MDE from past effects">
 <link rel="canonical" href="https://0trm.dev/gallop/skills/designing-experiments/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallop">
 <meta property="og:title" content="designing-experiments · gallop">
-<meta property="og:description" content="The four choices that cannot be repaired after launch, with the MDE from the prior store">
+<meta property="og:description" content="The pre-registration: the four choices that cannot be repaired after launch, with the MDE from past effects">
 <meta property="og:url" content="https://0trm.dev/gallop/skills/designing-experiments/">
 <meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -73,9 +73,9 @@
   <div class="cells skillhead" style="grid-template-columns:2fr 1fr">
     <div>
       <h1 class="d" style="font-size:34px">designing-experiments</h1>
-      <p class="skdesc">The four choices that cannot be repaired after launch, with the MDE from the prior store.</p>
+      <p class="skdesc">The pre-registration: the four choices that cannot be repaired after launch, with the MDE from past effects.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>Designs an A/B test around the four choices that cannot be repaired after launch: the randomisation unit and whether units interfere, the minimum detectable effect sized from prior experiments rather than from a wish, exposure logging rather than eligibility logging, and a decision rule written before traffic starts. Use when planning, powering, or pre-registering an experiment, when deciding whether a question is testable at the available traffic, or when a feature is about to ship without a flag.</p></details>
+        <p>Writes the pre-registration for a team's experimentation platform around the four choices that cannot be repaired after launch: the randomisation unit and whether units interfere, the minimum detectable effect set against past effects rather than a wish, exposure logging rather than eligibility logging, and a decision rule written before traffic starts. Its must-show list is what the result is held to: sample ratio and exposure pass, guardrails read before the primary, the effect under the licence actually held, the registered segment only, the effect shrunk toward this metric's history. Use when planning, powering, or pre-registering an experiment or a holdout, when deciding whether a question is testable at the available traffic, when a model or a targeting rule needs a launch test, or when a feature is about to ship without a flag.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -86,14 +86,22 @@
     </div>
   </div>
 </div>
-<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#choice-1-the-randomisation-unit-and-interference">Choice 1 · The randomisation unit, and interference</a><a href="#choice-2-the-mde-from-the-prior-store">Choice 2 · The MDE, from the prior store</a><a href="#choice-3-log-exposure-not-eligibility">Choice 3 · Log exposure, not eligibility</a><a href="#choice-4-the-decision-rule-before-launch">Choice 4 · The decision rule, before launch</a><a href="#the-design-review-thirty-seconds">The design review, thirty seconds</a></div></nav><div class="doc">
-<p>Four choices, none of which a bigger sample can fix afterwards. The output is
-an analysis plan attached to the ticket before the flag exists: unit, MDE,
-duration, guardrails, logging spec, and a decision rule. No plan, no flag.</p>
-<p>Precondition: the primary metric comes from the registry with <code>trusted</code>
-status. If it is not there, this question belongs to <code>defining-metrics</code>
-first. And the hypothesis has a mechanism: if we change X, metric Y moves
-because Z. No mechanism, no test.</p>
+<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#choice-1-the-randomisation-unit-and-interference">Choice 1 · The randomisation unit, and interference</a><a href="#choice-2-the-mde-against-past-effects">Choice 2 · The MDE, against past effects</a><a href="#choice-3-log-exposure-not-eligibility">Choice 3 · Log exposure, not eligibility</a><a href="#choice-4-the-decision-rule-before-launch">Choice 4 · The decision rule, before launch</a><a href="#what-the-result-must-show">What the result must show</a><a href="#tests-that-other-briefs-send-here">Tests that other briefs send here</a><a href="#the-design-review-thirty-seconds">The design review, thirty seconds</a></div></nav><div class="doc">
+<p>Four choices, none of which a bigger sample can fix afterwards. The output
+is the <strong>pre-registration</strong>, attached to the ticket before the flag
+exists: <a href="#ref-pre-registration">templates/pre-registration.md</a>. It
+is written for the team's experimentation platform, which assigns, logs and
+computes; this skill computes nothing. No pre-registration, no flag.</p>
+<p>Three preconditions, each with its own exit:</p>
+<ul>
+<li><strong>The primary metric is trusted</strong>, on a date: the registry's line when
+the team keeps one, otherwise a floor brief's filed result. The light
+check never stands in for it. Without it, the floor brief comes first.</li>
+<li><strong>The hypothesis has a mechanism</strong>: if we change X, metric Y moves
+because Z. No mechanism, no test: the exit send back.</li>
+<li><strong>Exposure can be logged.</strong> No exposure log, no effect: the floor brief
+logs exposure first.</li>
+</ul>
 <h2 id="choice-1-the-randomisation-unit-and-interference">Choice 1 · The randomisation unit, and interference</h2>
 <p>Pick the unit the treatment actually touches, then check whether treating
 one unit changes another unit's experience. The full decision guides are
@@ -111,78 +119,153 @@ randomisation, decided now or never</strong>. No sample size fixes interference.
 audience across concurrent tests buys the same answers with wider
 intervals plus an interaction risk nobody will notice.</li>
 </ul>
-<h2 id="choice-2-the-mde-from-the-prior-store">Choice 2 · The MDE, from the prior store</h2>
+<h2 id="choice-2-the-mde-against-past-effects">Choice 2 · The MDE, against past effects</h2>
 <p>The minimum detectable effect is a fact about traffic and history, not an
-ambition. Compute it before anyone commits to the test: read what this
-metric has actually moved by across past tests in the prior store, compute
-the MDE at the available traffic (the arithmetic is <code>2.8 × sqrt(2p(1-p)/n)</code>
-at the usual thresholds), and return a verdict: fundable, or not at this
-traffic. Without a store, compute the MDE from the baseline and traffic
-alone and say out loud that the target is unanchored.</p>
-<p>Honest priors are humbling: most experiments move nothing, so the prior mean
-is roughly zero and typical true effects are a fraction of what gets
-proposed. If the MDE at your traffic is a 16% relative lift, a copy tweak is
-not a hypothesis, it is a hope. The design responses, in order of value:</p>
+ambition. The pre-registration states it before anyone commits to the
+test, beside what this metric has actually moved by across past tests:
+the prior store when the team keeps one, the prior records in the
+knowledge base otherwise, or &quot;unanchored&quot; when there are none, said in
+that word. The verdict is fundable, or not at this traffic: when the
+largest effect this metric has ever produced sits below the MDE, the exit
+is too small to test.</p>
+<p>Honest priors are humbling: most experiments move nothing, so the prior
+mean is roughly zero and typical true effects are a fraction of what gets
+proposed. If the MDE at your traffic is a 16% relative lift, a copy tweak
+is not a hypothesis, it is a hope. The design responses, in order of
+value:</p>
 <ol>
-<li><strong>Test a bigger swing.</strong> Propose changes large enough to plausibly clear
-the MDE. Saying which those are, before design work starts, is the job.</li>
-<li><strong>Spend effort on variance, not on more traffic.</strong> A pre-period covariate
-for CUPED (plan the covariate now; it must be fully determined before
-first exposure), a primary metric with a higher base rate, denominators
-you control, targeting the segment where the effect should be largest.</li>
+<li><strong>Test a bigger swing.</strong> Propose changes large enough to plausibly
+clear the MDE. Saying which those are, before design work starts, is
+the job.</li>
+<li><strong>Spend effort on variance, not on more traffic.</strong> A pre-period
+covariate, a primary metric with a higher base rate, denominators you
+control, targeting the segment where the effect should be largest.</li>
 <li><strong>Move the primary metric closer to the change.</strong> The nearer metric is
 powered; keep the deeper one as a directional guardrail and say in the
-plan that it is underpowered.</li>
+pre-registration that it is underpowered.</li>
 <li><strong>Decide without a test, and write that down.</strong> The most valuable
 sentence in the quarter: this question is not answerable at our traffic
 in under four months, so make the change bigger, pick a nearer metric,
 or decide it untested and record that we did.</li>
 </ol>
-<p>Duration falls out of the same arithmetic. A test
-needing seven weeks will contain a holiday or a season; randomisation
-handles it, interpretation does not. An effect measured across Christmas is
-an effect measured across Christmas; the plan should say so.</p>
+<p>Plan <strong>CUPED</strong> now, not at read time. A pre-period covariate cuts the
+standard error by the square root of one minus its squared correlation
+with the outcome, so the covariate is named in the pre-registration and
+fully determined before the first unit is exposed. A covariate chosen
+after launch may overlap the test, and then it subtracts part of the true
+effect.</p>
+<figure class="fig"><svg viewBox="0 0 840 300" role="img" aria-label="The standard error after CUPED as a share of the raw standard error, sqrt(1 minus rho squared): 0.87 at rho 0.5, 0.71 at 0.7, 0.44 at 0.9.">
+<line class="grid" x1="56" y1="256.0" x2="816" y2="256.0"/>
+<text x="48.0" y="260.0" class="dimt" text-anchor="end">0.00</text>
+<line class="grid" x1="56" y1="199.0" x2="816" y2="199.0"/>
+<text x="48.0" y="203.0" class="dimt" text-anchor="end">0.25</text>
+<line class="grid" x1="56" y1="142.0" x2="816" y2="142.0"/>
+<text x="48.0" y="146.0" class="dimt" text-anchor="end">0.50</text>
+<line class="grid" x1="56" y1="85.0" x2="816" y2="85.0"/>
+<text x="48.0" y="89.0" class="dimt" text-anchor="end">0.75</text>
+<line class="grid" x1="56" y1="28.0" x2="816" y2="28.0"/>
+<text x="48.0" y="32.0" class="dimt" text-anchor="end">1.00</text>
+<line class="ax" x1="56" y1="256" x2="816" y2="256"/>
+<line class="ax" x1="56.0" y1="256" x2="56.0" y2="260"/>
+<text x="56.0" y="273.0" class="dimt" text-anchor="middle">0.0</text>
+<line class="ax" x1="208.0" y1="256" x2="208.0" y2="260"/>
+<text x="208.0" y="273.0" class="dimt" text-anchor="middle">0.2</text>
+<line class="ax" x1="360.0" y1="256" x2="360.0" y2="260"/>
+<text x="360.0" y="273.0" class="dimt" text-anchor="middle">0.4</text>
+<line class="ax" x1="512.0" y1="256" x2="512.0" y2="260"/>
+<text x="512.0" y="273.0" class="dimt" text-anchor="middle">0.6</text>
+<line class="ax" x1="664.0" y1="256" x2="664.0" y2="260"/>
+<text x="664.0" y="273.0" class="dimt" text-anchor="middle">0.8</text>
+<line class="ax" x1="816.0" y1="256" x2="816.0" y2="260"/>
+<text x="816.0" y="273.0" class="dimt" text-anchor="middle">1.0</text>
+<text x="816.0" y="290.0" class="lab" text-anchor="end">correlation between the pre-period covariate and the outcome</text>
+<text x="56.0" y="16.0" class="lab" text-anchor="start">standard error after CUPED, as a share of before</text>
+<path class="ln" d="M56.0 28.0 L63.6 28.0 L71.2 28.0 L78.8 28.1 L86.4 28.2 L94.0 28.3 L101.6 28.4 L109.2 28.6 L116.8 28.7 L124.4 28.9 L132.0 29.1 L139.6 29.4 L147.2 29.6 L154.8 29.9 L162.4 30.2 L170.0 30.6 L177.6 30.9 L185.2 31.3 L192.8 31.7 L200.4 32.2 L208.0 32.6 L215.6 33.1 L223.2 33.6 L230.8 34.1 L238.4 34.7 L246.0 35.2 L253.6 35.8 L261.2 36.5 L268.8 37.1 L276.4 37.8 L284.0 38.5 L291.6 39.2 L299.2 40.0 L306.8 40.8 L314.4 41.6 L322.0 42.4 L329.6 43.3 L337.2 44.2 L344.8 45.1 L352.4 46.1 L360.0 47.0 L367.6 48.0 L375.2 49.1 L382.8 50.2 L390.4 51.3 L398.0 52.4 L405.6 53.6 L413.2 54.8 L420.8 56.0 L428.4 57.2 L436.0 58.5 L443.6 59.9 L451.2 61.3 L458.8 62.7 L466.4 64.1 L474.0 65.6 L481.6 67.1 L489.2 68.7 L496.8 70.3 L504.4 71.9 L512.0 73.6 L519.6 75.3 L527.2 77.1 L534.8 78.9 L542.4 80.8 L550.0 82.7 L557.6 84.7 L565.2 86.7 L572.8 88.8 L580.4 91.0 L588.0 93.2 L595.6 95.4 L603.2 97.8 L610.8 100.2 L618.4 102.6 L626.0 105.2 L633.6 107.8 L641.2 110.5 L648.8 113.3 L656.4 116.2 L664.0 119.2 L671.6 122.3 L679.2 125.5 L686.8 128.8 L694.4 132.3 L702.0 135.9 L709.6 139.7 L717.2 143.6 L724.8 147.7 L732.4 152.0 L740.0 156.6 L747.6 161.5 L755.2 166.6 L762.8 172.2 L770.4 178.2 L778.0 184.8 L785.6 192.2 L793.2 200.6 L800.8 210.6 L808.4 223.8 L816.0 256.0"/>
+<line class="grid dash" x1="436.0" y1="58.5" x2="436.0" y2="256"/>
+<circle class="dot" cx="436.0" cy="58.5" r="3.5"/>
+<text x="426.0" y="76.5" text-anchor="end">rho 0.5: se x0.87</text>
+<line class="grid dash" x1="588.0" y1="93.2" x2="588.0" y2="256"/>
+<circle class="dot" cx="588.0" cy="93.2" r="3.5"/>
+<text x="578.0" y="111.2" text-anchor="end">rho 0.7: se x0.71</text>
+<line class="grid dash" x1="740.0" y1="156.6" x2="740.0" y2="256"/>
+<circle class="dot" cx="740.0" cy="156.6" r="3.5"/>
+<text x="730.0" y="174.6" text-anchor="end">rho 0.9: se x0.44</text>
+</svg><figcaption>Why the covariate is planned now: the standard error falls by sqrt(1 minus rho squared), so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic.</figcaption></figure>
+<p>The duration is the run that reaches the MDE at the traffic the surface
+has. A test needing seven weeks will contain a holiday or a season;
+randomisation handles it, interpretation does not. An effect measured
+across Christmas is an effect measured across Christmas, so the calendar
+events in the window are named before launch.</p>
 <h2 id="choice-3-log-exposure-not-eligibility">Choice 3 · Log exposure, not eligibility</h2>
 <p>The most common bug in the chain and the one that survives longest. If the
 log records who was <em>bucketed</em> rather than who actually <em>saw</em> the variant,
 the estimate is diluted toward zero and nothing downstream flags it,
 because the test looks exactly like a test that ran.</p>
 <ul>
-<li>Define the exposure event now: the moment a unit actually experiences the
-treatment surface, fired identically in both arms (control fires it on
-seeing the control surface).</li>
+<li>Define the exposure event now: the moment a unit actually experiences
+the treatment surface, fired identically in both arms (control fires it
+on seeing the control surface).</li>
 <li>Give the data engineers a specification, not a request: event name,
-parameters, when it fires, and the query the report will run. &quot;We will
-add tracking later&quot; means the first weeks of data do not exist and a
-six-week test now needs eight.</li>
-<li>Ask for alerting on event volume. The two failures that ruin tests from
-below are a sample ratio mismatch and an event that stops firing on one
-platform; both are visible in volume within a day if anyone is looking.</li>
+parameters, when it fires, and the comparison the result will make. &quot;We
+will add tracking later&quot; means the first weeks of data do not exist and
+a six-week test now needs eight.</li>
+<li>Name who owns the alert on event volume. The two failures that ruin
+tests from below are a sample ratio mismatch and an event that stops
+firing on one platform; both are visible in volume within a day if
+anyone is looking.</li>
 </ul>
 <h2 id="choice-4-the-decision-rule-before-launch">Choice 4 · The decision rule, before launch</h2>
 <p>Written on the ticket before traffic starts, in the form: <em>if the interval
 excludes X, we ship; otherwise we do not.</em> Plus:</p>
 <ul>
 <li><strong>Guardrails attached up front</strong>: crashes, latency, refunds,
-unsubscribes, and the gaming guardrail from the metric's registry entry.
-A guardrail breach means rollback, and a rollback is the system working.</li>
+unsubscribes, and the gaming guardrail from the metric's definition. A
+guardrail breach means rollback, and a rollback is the system working.</li>
 <li><strong>Peeking policy decided now.</strong> If anyone will look before the horizon
 (they will; the platform shows everyone a curve), the test is sequential
 from the start: always-valid bounds for continuous monitoring, or
 O'Brien-Fleming bounds for a fixed look schedule. Deciding this after
 looking is not available.</li>
 <li><strong>One pre-registered segment</strong>, chosen from the mechanism, not eleven
-chosen from the report.</li>
-<li>The full pre-registration template is
-<a href="#ref-pre-registration">reference/pre-registration.md</a>.</li>
+chosen from the result.</li>
+</ul>
+<h2 id="what-the-result-must-show">What the result must show</h2>
+<p>The pre-registration's must-show list is the check <code>checking-results</code> runs
+when the result comes back, in this order:</p>
+<ol>
+<li>Sample ratio and exposure pass: the trust gate, before any effect.</li>
+<li>Guardrails, read before the primary.</li>
+<li>The effect under the licence actually held: one read at a fixed
+horizon, or the sequential boundary declared here.</li>
+<li>The registered segment only.</li>
+<li>The effect shrunk toward this metric's past effects, beside the raw one.</li>
+</ol>
+<p>Written before the result exists, the list makes the result a comparison
+against commitments rather than a negotiation with hindsight.</p>
+<h2 id="tests-that-other-briefs-send-here">Tests that other briefs send here</h2>
+<ul>
+<li><strong>A model's launch test</strong> (<code>building-models</code>): the model as the
+treatment, the current rule as the control, never no rule at all,
+randomised at the unit the decision acts on, the metric the model exists
+to move as the primary, and a permanent holdout when the decision runs
+continuously.</li>
+<li><strong>Rows for an uplift model</strong>: the offer randomised across the eligible
+population, exposure logged, run until the outcome matures.</li>
+<li><strong>The trap case</strong> (<code>routing-questions</code> step 5): randomise the prompt,
+not the outcome. An encouragement design, sized on the MDE line from
+past effects on the metric, never from the gap between adopters and the
+rest.</li>
+<li><strong>A planned launch to everyone at once</strong>: before it ships, a holdout
+slice, a staggered rollout, or a randomised prompt. If none is possible,
+the design brief (<code>choosing-causal-designs</code>) is written now instead.</li>
 </ul>
 <h2 id="the-design-review-thirty-seconds">The design review, thirty seconds</h2>
-<p>Before the flag flips, the plan states: unit and interference call; MDE,
-its source, and duration; exposure event and who owns its alerting;
-decision rule, guardrails, peeking policy, segment. If any line is blank,
-the test is not designed yet. If all are filled, file the plan on the
-ticket; <code>reading-experiments</code> will hold the report to exactly this plan,
-and <code>writing-reports</code> will file what it taught.</p>
+<p>Before the flag flips, the pre-registration states: unit and interference
+call; MDE, its source, and duration; exposure event and who owns its
+alerting; decision rule, guardrails, peeking policy, segment. If any line
+is blank, the test is not designed yet. If all are filled, file it on the
+ticket. The result comes back through routing door B as a result, and
+<code>checking-results</code> holds it to exactly this plan.</p>
 
 <details class="refdoc" id="ref-interference"><summary><span class="lab">reference</span> <span class="rt">Interference</span> <span class="fn">interference.md</span></summary>
 <h2>Interference</h2>
@@ -220,68 +303,18 @@ constraint itself (separate budgets, interleaved slates) so arms stop
 competing for one pool.</li>
 <li><strong>Accept and bound.</strong> If interference is plausibly small (a mostly
 single-player surface with a weak social edge), run user-level anyway,
-say so in the plan, and treat the estimate as an upper bound in the
-direction the leak inflates it. Written down before launch, this is a
-legitimate call; discovered afterwards, it is an excuse.</li>
+say so in the pre-registration, and treat the estimate as an upper
+bound in the direction the leak inflates it. Written down before
+launch, this is a legitimate call; discovered afterwards, it is an
+excuse.</li>
 </ol>
 <h3>The design-time question</h3>
 <p>Ask it in one sentence at the review: <strong>if we treat half the users, does
 the other half's experience change through any shared resource?</strong> Name the
-resource or name &quot;none&quot;. If a resource is named, the design is switchback
-or cluster, and the duration arithmetic must be redone at the new unit,
-which usually changes the answer to &quot;is this testable at our traffic&quot;.</p>
-
-</details>
-<details class="refdoc" id="ref-pre-registration"><summary><span class="lab">reference</span> <span class="rt">Pre-registration</span> <span class="fn">pre-registration.md</span></summary>
-<h2>Pre-registration</h2>
-<p>The analysis plan, written before the flag flips, attached to the ticket
-that launches the test. Its purpose is to make the report a comparison
-against commitments rather than a negotiation with hindsight. Everything in
-it is short; all of it is binding.</p>
-<h3>The template</h3>
-<div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>EXPERIMENT        &lt;name, ticket link, flag name&gt;
-MECHANISM         if we change &lt;X&gt;, &lt;metric&gt; moves because &lt;Z&gt;
-UNIT              randomised on &lt;unit&gt;; analysis aggregates to &lt;unit&gt;
-INTERFERENCE      shared resource: &lt;named, or &quot;none&quot;&gt;; design: &lt;user | cluster | switchback&gt;
-ARMS &amp; SPLIT      &lt;arms and intended ratio&gt;
-PRIMARY METRIC    &lt;registry name, trusted status confirmed on YYYY-MM-DD&gt;
-MDE               &lt;value&gt; (&lt;source: prior store n=&lt;k&gt; | unanchored&gt;)
-POWER / ALPHA     0.80 / 0.05 unless stated; sequential: &lt;none | always-valid | OBF k looks&gt;
-DURATION          &lt;days&gt;, from &lt;units/day&gt;; calendar events in window: &lt;named&gt;
-EXPOSURE EVENT    &lt;event name&gt;; fires when &lt;moment&gt;; both arms; volume alert owned by &lt;who&gt;
-GUARDRAILS        &lt;crashes, latency, refunds, unsubscribes, + gaming guardrail from registry&gt;
-SEGMENT           one, pre-registered: &lt;segment, chosen from the mechanism&gt;
-DECISION RULE     if the interval excludes &lt;X&gt;, ship; else &lt;kill | iterate&gt;
-                  guardrail breach ⇒ rollback, report still written
-REPORT DATE       &lt;the Tuesday it will be read, in the room&gt;
-</code></pre></div>
-<h3>The rules the template encodes</h3>
-<p><strong>The decision rule is a number, not a mood.</strong> &quot;If the interval excludes a
-0.2pp lift we ship&quot; survives contact with an ambiguous result;
-&quot;significant and meaningful&quot; does not. Write the rule so that both possible
-reports lead to a named action.</p>
-<p><strong>The peeking policy is part of the design.</strong> If the platform will show
-anyone a curve before the horizon, the test is sequential from day one
-(always-valid bounds if looks are unscheduled, group-sequential if they are
-fixed), and the plan says which. The social half of the rule matters as
-much: nothing counts as a result until the scheduled report, whatever the
-curve does on day three.</p>
-<p><strong>One segment.</strong> Chosen because the mechanism predicts a difference there,
-not because the platform offers eleven cuts. Anything found in an
-unregistered segment is a hypothesis for the next test, never a result of
-this one.</p>
-<p><strong>Guardrails are read before the primary.</strong> The order is part of the plan:
-trust gate, guardrails, then the primary metric. A win on the primary with
-a guardrail breach is a rollback, not a negotiation.</p>
-<p><strong>Amendments are dated.</strong> Reality intervenes: traffic shifts, a bug forces
-a restart. Amend the plan in writing, with the date and the reason, before
-the report. An amended plan is honest; a retrofitted one is fiction.</p>
-<h3>Why this is worth a page of ceremony</h3>
-<p>Five of the six steps of an experiment can hand back a wrong number
-without the report looking any different. Every line above pins one
-of those steps to a commitment made while nobody knew the answer. Written
-after the numbers are visible, the same lines are just the story of what
-happened; the entire value is in the timestamp.</p>
+resource or name &quot;none&quot; on the pre-registration's interference line. If a
+resource is named, the design is switchback or cluster, and the MDE and
+the duration are stated again at the new unit, which usually changes the
+answer to &quot;is this testable at our traffic&quot;.</p>
 
 </details>
 <details class="refdoc" id="ref-randomisation-unit"><summary><span class="lab">reference</span> <span class="rt">Choosing the randomisation unit</span> <span class="fn">randomisation-unit.md</span></summary>
@@ -303,39 +336,113 @@ post-login.</p>
 ranking tweak, a latency change) and the metric is per-session. Never when
 the user can notice the interface changing between visits: inconsistency is
 itself a treatment, and not the one being tested.</p>
-<p><strong>Cluster: city, market, store, team.</strong> When the treatment cannot be held to
-individuals (pricing a market, a courier bonus, anything word-of-mouth) or
-when interference forces it (see interference.md). The effective sample size
-is closer to the number of clusters than the number of users; a two-country
-product has two clusters and therefore, for most designs, none to spare.</p>
+<p><strong>Cluster: city, market, store, team.</strong> When the treatment cannot be held
+to individuals (pricing a market, a courier bonus, anything word-of-mouth)
+or when interference forces it (see <a href="#ref-interference">interference.md</a>).
+The effective sample size is closer to the number of clusters than the
+number of users; a two-country product has two clusters and therefore, for
+most designs, none to spare.</p>
 <p><strong>Time slice (switchback).</strong> The whole system flips between treatment and
 control on a schedule. The standard answer for marketplaces and anything
-with shared supply. Randomise the schedule, analyse at the time-slice
-level, leave burn-in gaps between flips so carry-over from one period does
-not contaminate the next.</p>
+with shared supply. The schedule is randomised, the analysis is at the
+time-slice level, and burn-in gaps between flips keep carry-over from one
+period out of the next.</p>
 <h3>The mismatch that produces false positives</h3>
 <p>Randomise on users, analyse on sessions, and every user contributes several
 correlated rows that the test treats as independent. The standard errors
-shrink, the false positive rate multiplies, and nothing looks wrong in the
-report. Under a true null this can reject several times the nominal rate.</p>
-<p>The fix is mechanical: aggregate to the randomisation unit before testing
-(one row per user), or use a variance estimate that respects the clustering
-(delta method or a bootstrap over units). What is not available is reading
-the session-level t-test and hoping.</p>
-<p>Ratio metrics hide the same trap: sessions-with-conversion / sessions is a
-per-session metric under user randomisation. Aggregate to per-user rates, or
-delta-method it. The naive interval can be roughly half the honest width.</p>
-<h3>Practical checks</h3>
+shrink, the false-positive rate multiplies, and nothing looks wrong in the
+result. Under a true null this can reject several times the nominal rate.</p>
+<p>The pre-registration therefore states the analysis unit, and the result
+must show either the data aggregated to the randomisation unit before
+testing (one row per user) or a variance estimate that respects the
+clustering (the delta method, or a bootstrap over units). A session-level
+test on user-randomised data is not a result. Ratio metrics hide the same
+trap: sessions with a conversion over sessions is a per-session metric
+under user randomisation, and its naive interval can be roughly half the
+correct width.</p>
+<h3>What the pre-registration states</h3>
 <ul>
-<li>Write the unit into the analysis plan as a sentence: &quot;randomised on
-user_id from the assignment service; analysis aggregates to user.&quot;</li>
-<li>Confirm assignment is sticky: the same unit gets the same arm on every
-visit, across the whole test. Re-bucketing mid-test is an SRM in the
-making and an experience bug besides.</li>
-<li>Confirm the unit exists before exposure. Assigning at signup a treatment
+<li>The unit as a sentence: &quot;randomised on the user ID from the assignment
+service; analysis aggregates to user.&quot;</li>
+<li>That assignment is sticky: the same unit gets the same arm on every
+visit, across the whole test. Re-bucketing mid-test is a sample ratio
+mismatch in the making and an experience bug besides.</li>
+<li>That the unit exists before exposure. Assigning at signup a treatment
 that changes the signup page is assigning downstream of treatment, and
 the arms are no longer comparable populations.</li>
 </ul>
+
+</details>
+<details class="refdoc" id="ref-pre-registration"><summary><span class="lab">template</span> <span class="rt">Pre-registration</span> <span class="fn">pre-registration.md</span></summary>
+<h2>Pre-registration</h2>
+<p>The analysis plan for the team's experimentation platform, written before
+the flag flips and attached to the ticket that launches the test. Its
+purpose is to make the result a comparison against commitments rather than
+a negotiation with hindsight. Everything in it is short; all of it is
+binding. The header comes from the route record (<code>routing-questions</code>
+defines each field); the must-show list is what <code>checking-results</code> holds
+the result to.</p>
+<div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-text">PRE-REGISTRATION  &lt;experiment name · ticket · flag&gt;
+
+ROUTE             &lt;door · sub-type · path taken&gt;
+DECISION          &lt;who decides what, by when; what each answer would change&gt;
+KNOWN             &lt;past tests on this surface and metric, linked, or &quot;none found&quot;&gt;
+TRUST             &lt;primary metric: trusted, checked on YYYY-MM-DD&gt;
+READ-BACK         &lt;the report date, and who brings the result&gt;
+
+GATHERS
+  mechanism       if we change &lt;X&gt;, &lt;metric&gt; moves because &lt;Z&gt;
+  unit            randomised on &lt;unit&gt;; analysis aggregates to &lt;unit&gt;
+  interference    shared resource: &lt;named, or &quot;none&quot;&gt;; design: &lt;user | cluster | switchback&gt;
+  arms &amp; split    &lt;arms and intended ratio&gt;
+  primary metric  &lt;name, as defined on the floor&gt;
+  MDE             &lt;value&gt; (&lt;source: n past effects on this metric | unanchored&gt;)
+  power / alpha   0.80 / 0.05 unless stated
+  duration        &lt;days&gt;, from &lt;units/day&gt;; calendar events in window: &lt;named&gt;
+  covariate       &lt;pre-period covariate, fixed before first exposure | none&gt;
+  exposure event  &lt;event&gt;; fires when &lt;moment&gt;; both arms; volume alert owned by &lt;who&gt;
+  guardrails      &lt;crashes, latency, refunds, unsubscribes, + the metric's gaming guardrail&gt;
+  segment         one, chosen from the mechanism: &lt;segment&gt;
+  peeking         &lt;none: one read at the horizon | always-valid bounds | group-sequential, k looks&gt;
+  decision rule   if the interval excludes &lt;X&gt;, ship; else &lt;kill | iterate&gt;
+                  guardrail breach: rollback, result still filed
+
+MUST SHOW
+  [ ] sample ratio within the intended split (alpha 0.001); exposure equal across arms
+  [ ] guardrails read before the primary, in the order above
+  [ ] the effect and its interval under the licence actually held
+  [ ] the registered segment only; anything else listed as hypotheses opened
+  [ ] the effect shrunk toward this metric's past effects, beside the raw one
+
+COMES BACK        through routing door B as a result, to checking-results
+</code></pre></div>
+<h3>The rules the template encodes</h3>
+<p><strong>The decision rule is a number, not a mood.</strong> &quot;If the interval excludes a
+0.2pp lift we ship&quot; survives contact with an ambiguous result; &quot;significant
+and meaningful&quot; does not. Write the rule so that both possible results lead
+to a named action.</p>
+<p><strong>The peeking policy is part of the design.</strong> If the platform will show
+anyone a curve before the horizon, the test is sequential from day one
+(always-valid bounds if looks are unscheduled, group-sequential if they are
+fixed), and the plan says which. The social half of the rule matters as
+much: nothing counts as a result until the scheduled read, whatever the
+curve does on day three.</p>
+<p><strong>One segment.</strong> Chosen because the mechanism predicts a difference there,
+not because the platform offers eleven cuts. Anything found in an
+unregistered segment is a hypothesis for the next test, never a result of
+this one.</p>
+<p><strong>Guardrails are read before the primary.</strong> The order is part of the plan:
+trust gate, guardrails, then the primary metric. A win on the primary with
+a guardrail breach is a rollback, not a negotiation.</p>
+<p><strong>Amendments are dated.</strong> Reality intervenes: traffic shifts, a bug forces
+a restart. Amend the plan in writing, with the date and the reason, before
+the result. An amended plan is honest; a retrofitted one is fiction.</p>
+<h3>Why this is worth a page of ceremony</h3>
+<p>Five of the six steps of an experiment can hand back a wrong number without
+the result looking any different. Every line above pins one of those steps
+to a commitment made while nobody knew the answer. Written after the
+numbers are visible, the same lines are only the story of what happened;
+the entire value is in the timestamp.</p>
 
 </details></div></div>
 </main>
