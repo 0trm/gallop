@@ -44,8 +44,8 @@ request arrives
 the team's tool does the work
   └─ checking-results               the return desk: the result held to its brief's
                                     must-show lines, then the belief, the knowledge
-                                    entry and the prior record. What it files is
-                                    what the next lookup reads
+                                    entry and, for an effect, the prior record.
+                                    What it files is what the next lookup reads
 ```
 
 ## The eight briefs and the return desk
@@ -97,12 +97,12 @@ The team's own tools are named once, in the stack profile
   toward description, files no belief, and an experiment whose primary
   metric is provisional does not run.
 - **The brief binds the read.** `checking-results` reads a result against
-  the brief it ran under: for an experiment, the decision rule, the one
-  segment and the peeking policy. A result with no brief is a claim at
-  door B, and the filing says so first.
+  the brief it ran under: for an effect, the decision rule fixed before it;
+  for an experiment, the one segment and the peeking policy too. A result
+  with no brief is a claim at door B, and the filing says so first.
 - **The loop is not optional.** A question that produced a decision but no
-  knowledge entry and no prior record is unfinished work, whichever skill
-  last touched it. A forecast made once, for a plan, closes with a
-  knowledge entry holding the forecast, its interval and, once the window
-  closes, the actual. A provisional number, an offline model score and a
-  miss against a scenario write no prior record.
+  knowledge entry is unfinished work, whichever skill last touched it. An
+  effect, read by a randomised test (a model's launch test included) or a
+  design brief, also writes its prior record. Every other brief closes
+  without one: a floor brief on the dated status it leaves, the rest on the
+  knowledge entry. A provisional number files neither.

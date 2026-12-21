@@ -15,8 +15,8 @@ tools run every query, test and model.
   tool, written before the work: a shared header, what it gathers, and
   what the result must show. Five skills hold the eight brief templates.
 - **File.** `checking-results` holds the result to the brief's must-show
-  lines, then files the belief, the knowledge entry and the prior record,
-  which the next lookup reads.
+  lines, then files the belief, the knowledge entry and, for an effect, the
+  prior record, which the next lookup reads.
 
 | Position | Skill | Briefs |
 |---|---|---|

@@ -1,6 +1,6 @@
 ---
 name: checking-results
-description: "The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and the prior record. Never computes. Use when a test finishes or someone reports a lift, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it, when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year."
+description: "The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and, for an effect, the prior record. Never computes. Use when a test finishes or someone reports a lift, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it, when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year."
 ---
 
 # Checking results
@@ -9,8 +9,9 @@ The knowledge ceiling on the map, and the return desk for every brief
 gallop writes. A brief is written before the work, with a must-show list;
 the team's tool does the work; the result comes back here and is held to
 that list, in a fixed order, with the checks before the number. Then it is
-filed: the belief, the knowledge entry and the prior record. The filing is
-what the next question's lookup reads, which is how the loop closes.
+filed: the belief, the knowledge entry and, for an effect, the prior
+record. The filing is what the next question's lookup reads, which is how
+the loop closes.
 
 This skill computes nothing. It reads what the tool returned against the
 lines the brief set, and names any line the result does not meet. The
@@ -18,10 +19,10 @@ return desk's template: [templates/return-desk.md](templates/return-desk.md).
 
 ## 0 · Which brief did it run under?
 
-Find the brief on the route record, and its decision rule, verbatim. The
-rule is read first and the result last: reading the number before the rule
-is how the rule gets reinterpreted to fit the number. Write the filing's
-skeleton before looking at the result.
+Find the brief on the route record and, for a pre-registration or a design
+brief, its decision rule, verbatim. The rule is read first and the result
+last: reading the number before the rule is how the rule gets reinterpreted
+to fit it. Write the filing's skeleton before looking at the result.
 
 - **A pre-registration**: steps 1 to 5, in order.
 - **Any other brief**: step 6, against that brief's must-show lines.
@@ -131,7 +132,7 @@ met or answered "none" with a reason.
 | Floor brief | the number rebuilt from the text alone, one source read by every surface; its gaming guardrail, owner and sensitivity; the status it leaves, dated | the parked question resumes at routing step 3; no prior record |
 | Analysis brief | the floor checks run before any story; the cuts counted; no effect size claimed | a hypothesis goes to routing door C at stage 2; anything else is filed |
 | Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at routing door B as a metric moved |
-| Design brief | the four statements, then the effect with its interval | filed under its own design, never as an experiment |
+| Design brief | the four statements, then the effect with its interval, against its decision rule | filed under its own design, never as an experiment |
 | Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
 | Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |
 | Model brief | out of time, leakage screened, lift at the operating point; new units and recommended choices, when the decision has them | a passing model goes on to its launch test, a pre-registration, whose result comes back here |
@@ -143,7 +144,9 @@ lever's effect.
 
 ## The verdict
 
-One of four, stated plainly with the decision rule beside it:
+One of four, stated plainly. A pre-registration and a design brief carry a
+decision rule, stated beside the verdict. No other brief has one: its
+result passes, with every must-show line met, or is no result.
 
 - **Passes and clears the rule** → the decision the rule names; file it.
 - **Passes and misses the rule** → kill or iterate; file it. Nulls are
@@ -192,8 +195,9 @@ what did not work stops the team paying twice for the same lesson.
 
 ## The prior record
 
-The write that makes the next test cheaper. One record per effect,
-appended, never edited:
+The write that makes the next test cheaper. Only a result that read an
+effect writes one: a randomised test's, a model's launch test included, or
+a design brief's. One record per effect, appended, never edited:
 
 ```json
 {"id": "2026-09-signup-form-simplify", "metric": "activation_rate",
@@ -217,20 +221,18 @@ next lookup and the next MDE read them. Rules every record follows:
   `supersedes`; nothing is edited.
 - **The design is named as it ran**: an interrupted time series is
   recorded as `its`, so later sizing can weight it accordingly.
-- **Some results write no record.** A number from a provisional metric is
-  a hypothesis, not a decision: it states its expiry and writes neither a
-  record nor a knowledge entry. A forecast made once has no effect size:
-  its entry holds the forecast, its interval and the plan it set, and the
-  actual goes beside them when the window closes. An offline model score
-  and a miss against a scenario are not effects.
+- **Every other brief writes none**: a location, a forecast and an offline
+  score are not effects. A forecast's entry holds the forecast, its
+  interval and the plan it set, and the actual goes beside them when the
+  window closes. A number from a provisional metric writes no knowledge
+  entry either: it is a hypothesis, and states its expiry.
 
 ## Done, defined
 
 The ticket closes when the result has been held to its brief, the verdict
 and the decision (ship, kill, iterate, rollback, no measurement) are
-written on the question by name, the belief is in the knowledge entry with
-its expiry event, and the prior record is appended where the team keeps
-its history. A forecast made once closes with the knowledge entry alone.
-The loop this closes is the one object in the system that gains value the
-longer it runs: measure the quarter by decisions produced and entries
-filed, not by wins.
+written on the question by name, and the belief is in the knowledge entry
+with its expiry event. An effect also needs its prior record; a floor brief
+closes on the dated status it leaves. The loop this closes is the one
+object in the system that gains value the longer it runs: measure the
+quarter by decisions produced and entries filed, not by wins.

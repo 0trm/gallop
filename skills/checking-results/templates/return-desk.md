@@ -15,16 +15,17 @@ TRUST             <the metric's status today, and the date it was checked>
 READ-BACK         <when the result came back, and who brought it>
 
 GATHERS
-  brief           <the brief the work ran under, linked; "none" makes it a claim, routed at door B>
-  decision rule   <verbatim from the brief, written before the result>
+  brief           <the brief the work ran under, linked; "none" makes it a claim, held to what its brief would have required>
+  decision rule   <a pre-registration's or a design brief's, verbatim, written before the result; any other brief, "none">
   result          <the output as the tool produced it, linked, unedited>
 
 MUST SHOW
   [ ] each of the brief's must-show lines, met or answered "none" with a reason
-  [ ] a verdict: passes and clears the rule · passes and misses it · no result, back to its brief · salvaged, labelled
+  [ ] a verdict: passes and clears the rule · passes and misses it · no result, back to its brief · salvaged, labelled;
+      with no rule: passes · no result
   [ ] the belief: the lever one step general, the shrunk size, the conditions, the expiry event
-  [ ] a knowledge entry on the question, losses, nulls and refusals written with the care of wins
-  [ ] a prior record, except for a provisional metric, a one-off forecast, an offline score or a scenario miss
+  [ ] a knowledge entry on the question, losses, nulls and refusals written with the care of wins; for a floor brief, its dated status
+  [ ] for an effect only, a prior record: a randomised test's result, a model's launch test included, or a design brief's
 
 COMES BACK        what it files is what the next lookup reads
 ```
