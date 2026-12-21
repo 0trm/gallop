@@ -10,16 +10,24 @@ permissions:
   contents: read
 
 jobs:
-  # Runs on every pull request too, so stale generated pages are caught before
-  # they merge rather than after they reach main.
+  # Runs scripts/check.sh on every pull request, so a change that breaks a check
+  # is caught before it merges rather than after it reaches main and every
+  # installed copy. A ruleset can require this job by name: keep the name, and
+  # keep it free of an `if:` (a skipped job counts as passed) and of secrets.
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Refuse stale generated pages
+      # Pinned, for `claude plugin validate`, which needs no login.
+      - name: Install Claude Code
         run: |
-          pip install -r requirements.txt
-          python3 site/build.py --check
+          npm install --prefix "$RUNNER_TEMP/claude" --no-audit --no-fund @anthropic-ai/claude-code@2.1.353
+          echo "$RUNNER_TEMP/claude/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Run every check
+        env:
+          DISABLE_AUTOUPDATER: "1"
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+        run: bash scripts/check.sh
 
   deploy:
     if: github.event_name != 'pull_request'
