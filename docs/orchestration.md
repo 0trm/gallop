@@ -46,13 +46,14 @@ the team's tool does the work
                                     what the next lookup reads
 ```
 
-## The nine briefs and their read-back
+## The eight briefs and the return desk
 
-Every final node that is not an exit is a brief, written before the work,
-with one shape: the shared header (Route, Decision, Known, Trust,
-Read-back), defined once in `routing-questions`, then what it gathers, then
-what the result must show. The must-show list is what `checking-results`
-holds the result to, so the brief written first is the check read last.
+Every final node but an exit or the return desk is a brief, written before
+the work, with one shape: the shared header (Route, Decision, Known,
+Trust, Read-back), defined once in `routing-questions`, then what it
+gathers, then what the result must show. The must-show list is what
+`checking-results` holds the result to, so the brief written first is the
+check read last.
 
 | Brief | Skill | Kind of tool | Comes back as |
 |---|---|---|---|
