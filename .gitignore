@@ -1,3 +1,6 @@
 .DS_Store
 .venv/
 __pycache__/
+
+# Raw eval runs: transcripts, judge verdicts, report.html. evals/baseline.md keeps the scored summary.
+evals/results/
