@@ -1,6 +1,6 @@
 ---
 name: choosing-causal-designs
-description: "Writes the design brief for a team's causal inference notebook when assignment already happened, or will happen without randomisation: the change, its date and how units got it, the comparison candidates, the design picked from how assignment happened (interrupted time series, difference-in-differences, synthetic control, matching, instrumental variables, or the exit that says there is no comparison group), the other shocks in the window, and what the result must show: the counterfactual, the identifying assumption in the requester's words, the falsification checks run and passed, what would change the answer, and the effect with its interval. Use when measuring the impact of something already rolled out (a launch, a migration, a pricing change, a campaign that reached everyone at once), when a lift is claimed after a launch with no test, or when a launch will ship to everyone with no flag."
+description: "Writes the design brief for a team's causal inference notebook when assignment already happened, or will happen without randomisation: the change, its date and how units got it, the comparison candidates, the design picked from how assignment happened (interrupted time series, difference-in-differences, synthetic control, matching, instrumental variables, or the exit that says there is no comparison group), the other shocks in the window, and what the result must show: the counterfactual, the identifying assumption in the requester's words, the falsification checks run and passed, what would change the answer, and the effect with its interval. Use when measuring the impact of something already rolled out (a launch, a migration, a pricing change, a campaign that reached everyone at once), when a lift is claimed after a launch with no test, or when a launch will ship to everyone with no flag. Load it mid-conversation too, once a market, a group or a period comes up to compare with."
 ---
 
 # Choosing causal designs
@@ -31,9 +31,9 @@ launch that ships to everyone at once with a holdout declined, whose
 design brief is written before it ships so the comparison is chosen before
 anyone sees a result.
 
-## Two questions before the table
+## Three questions before the table
 
-Ask both before naming a comparison, however short the deadline:
+Ask all three before naming a comparison, however short the deadline:
 
 - **How did units get the change?** A list someone picked, the most active
   accounts, the ones that asked for it: each is selection, and the brief
@@ -43,6 +43,13 @@ Ask both before naming a comparison, however short the deadline:
   release or a season that hit one side only moves the comparison as much
   as the change does. Each answer goes on the brief's other-shocks line; a
   shock nobody was asked about is not "none".
+- **Did the outcome's tracking change or break in the window?** The
+  requester often knows, and handing the check to the analyst does not
+  replace asking. A yes is a floor brief (`defining-metrics`) beside this
+  one, and the window is fixed round the break.
+
+Units of different size are compared on a rate or a relative change, never
+on raw counts.
 
 ## The selection table
 

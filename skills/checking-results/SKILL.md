@@ -1,6 +1,6 @@
 ---
 name: checking-results
-description: "The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and, for an effect, the prior record. Never computes. Use when a test finishes or someone reports a lift, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it, when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year."
+description: "The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and, for an effect, the prior record. Never computes. Use when a test finishes or someone reports a lift from one, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it (one with no randomised test behind it goes on to choosing-causal-designs), when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year."
 ---
 
 # Checking results
@@ -12,6 +12,16 @@ that list, in a fixed order, with the checks before the number. Then it is
 filed: the belief, the knowledge entry and, for an effect, the prior
 record. The filing is what the next question's lookup reads, which is how
 the loop closes.
+
+**Before anything else: was there a brief, and were the units randomised?**
+A number with no brief is a claim, and the reply says so first. When the
+change was not randomised (an email to everyone, a campaign, a launch, a
+list someone picked), or nobody has said how units got it, this desk cannot
+read the number: load `choosing-causal-designs` now, and write its design
+brief or take the exit no defensible number. A before-and-after, a normal
+week or another market offered as the comparison is that skill's work too,
+at whatever point in the conversation it comes up. A write-up of the claim
+waits for that route.
 
 This skill computes nothing. It reads what the tool returned against the
 lines the brief set, and names any line the result does not meet. A check
@@ -36,17 +46,12 @@ to fit it. Write the filing's skeleton before looking at the result.
 
 - **A pre-registration**: steps 1 to 5, in order.
 - **Any other brief**: step 6, against that brief's must-show lines.
-- **No brief**: the number is a claim, not a result, and the reply says so
-  first. It arrives at routing door B, and the first question is how units
-  got the change:
-  - **At random**: held to steps 1 to 5, as its pre-registration would have
-    required. Every check weakens without a commitment made before the
-    data: a test with no registered segment has no segment to read, and an
-    effect with no decision rule decides nothing, so it is salvaged at best.
-  - **Any other way** (everyone at once, a market, a list someone picked):
-    this desk does not read it. Load `choosing-causal-designs` and write
-    the design brief, or take the exit no defensible number, before any
-    comparison or any rule for keeping it.
+- **No brief, a randomised test**: a claim, held to steps 1 to 5, as its
+  pre-registration would have required. Every check weakens without a
+  commitment made before the data: a test with no registered segment has no
+  segment to read, and an effect with no decision rule decides nothing, so
+  it is salvaged at best.
+- **No brief, anything else**: not read here, as above.
 
 ## 1 · The trust gate, before any effect
 
@@ -72,10 +77,9 @@ no guardrail reading and no rate recomputed from the arms, because each
 compares the same broken arms. Turning the variant off meanwhile is a
 precaution, not a reading. More days do not repair the run, and a run
 stopped on an early look is not topped up: fix the cause and run the full
-horizon again. Two causes leave the assignment itself sound, an expected
-ratio nobody updated and a count lost after a clean assignment log. Only
-there does the platform rebuild the result over every unit assigned, and
-the gate is read again from the start.
+horizon again. One cause leaves the assignment sound, an expected ratio
+nobody updated after the ramp changed: correct the expectation and read the
+gate again from the start.
 
 ## 2 · Guardrails before the primary
 

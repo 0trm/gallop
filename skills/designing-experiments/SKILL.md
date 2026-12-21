@@ -1,6 +1,6 @@
 ---
 name: designing-experiments
-description: "Writes the pre-registration for a team's experimentation platform around the four choices that cannot be repaired after launch: the randomisation unit and whether units interfere, the minimum detectable effect set against past effects rather than a wish, exposure logging rather than eligibility logging, and a decision rule written before traffic starts. Its must-show list is what the result is held to: sample ratio and exposure pass, guardrails read before the primary, the effect under the licence actually held, the registered segment only, the effect shrunk toward this metric's history. Use when planning, powering, or pre-registering an experiment or a holdout, when deciding whether a question is testable at the available traffic, when a model or a targeting rule needs a launch test, or when a feature is about to ship without a flag."
+description: "Writes the pre-registration for a team's experimentation platform around the four choices that cannot be repaired after launch: the randomisation unit and whether units interfere, the minimum detectable effect set against past effects rather than a wish, exposure logging rather than eligibility logging, and a decision rule written before traffic starts. Its must-show list is what the result is held to: sample ratio and exposure pass, guardrails read before the primary, the effect under the licence actually held, the registered segment only, the effect shrunk toward this metric's history. Use when planning, powering, or pre-registering an experiment or a holdout, when deciding whether a question is testable at the available traffic, when a model or a targeting rule needs a launch test, or when a feature is about to ship without a flag. Load it mid-conversation too, once a split, a holdout or a start in a few markets comes up."
 ---
 
 # Designing experiments
@@ -88,9 +88,11 @@ value:
 2. **Spend effort on variance, not on more traffic.** A pre-period
    covariate, a primary metric with a higher base rate, denominators you
    control, targeting the segment where the effect should be largest.
-3. **Move the primary metric closer to the change.** The nearer metric is
-   powered; keep the deeper one as a directional guardrail and say in the
-   pre-registration that it is underpowered.
+3. **Move the primary metric closer to the change.** Offered to the
+   requester, not written in: the nearer metric needs `trusted` status of
+   its own and their yes. It is powered; keep the deeper one as a
+   directional guardrail and say in the pre-registration that it is
+   underpowered.
 4. **Decide without a test, and write that down.** The most valuable
    sentence in the quarter: this question is not answerable at our traffic
    in under four months, so make the change bigger, pick a nearer metric,
@@ -182,10 +184,11 @@ against commitments rather than a negotiation with hindsight.
   gap between adopters and the rest. The result shows take-up by arm and,
   when the decision needs it, the effect per complier, an instrumental
   variable reading (`choosing-causal-designs`).
-- **A planned launch to everyone at once**: before it ships, offer a
-  holdout slice, a staggered rollout, or a randomised prompt. Only when all
-  three are declined or impossible is the design brief
-  (`choosing-causal-designs`) written now instead.
+- **A planned launch to everyone at once**, or an even split the requester
+  turns down: before it ships, offer a holdout slice, a staggered rollout,
+  or a randomised prompt. Only when all three are declined or impossible is
+  the design brief (`choosing-causal-designs`) written now instead, in the
+  same reply that accepts the launch.
 
 ## The design review, thirty seconds
 
