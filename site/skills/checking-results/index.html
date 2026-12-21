@@ -95,8 +95,17 @@ filed: the belief, the knowledge entry and, for an effect, the prior
 record. The filing is what the next question's lookup reads, which is how
 the loop closes.</p>
 <p>This skill computes nothing. It reads what the tool returned against the
-lines the brief set, and names any line the result does not meet. The
-return desk's template: <a href="#ref-return-desk">templates/return-desk.md</a>.</p>
+lines the brief set, and names any line the result does not meet. A check
+or an estimate the tool did not return is such a line: it goes back to the
+platform or the notebook, with who runs it and by when, and is never worked
+out here from the counts. The return desk's template:
+<a href="#ref-return-desk">templates/return-desk.md</a>.</p>
+<p>When the conversation holds no route record yet, load <code>routing-questions</code>
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.</p>
 <h2 id="0-which-brief-did-it-run-under">0 · Which brief did it run under?</h2>
 <p>Find the brief on the route record and, for a pre-registration or a design
 brief, its decision rule, verbatim. The rule is read first and the result
@@ -105,12 +114,20 @@ to fit it. Write the filing's skeleton before looking at the result.</p>
 <ul>
 <li><strong>A pre-registration</strong>: steps 1 to 5, in order.</li>
 <li><strong>Any other brief</strong>: step 6, against that brief's must-show lines.</li>
-<li><strong>No brief</strong>: the number is a claim, not a result. It arrives at routing
-door B and is checked against what its brief would have required: a
-randomised test, against steps 1 to 5. Say so first, because every check
-below weakens without a commitment made before the data: a test with no
-registered segment has no segment to read, and an effect with no
-decision rule decides nothing, so it is salvaged at best.</li>
+<li><strong>No brief</strong>: the number is a claim, not a result, and the reply says so
+first. It arrives at routing door B, and the first question is how units
+got the change:
+<ul>
+<li><strong>At random</strong>: held to steps 1 to 5, as its pre-registration would have
+required. Every check weakens without a commitment made before the
+data: a test with no registered segment has no segment to read, and an
+effect with no decision rule decides nothing, so it is salvaged at best.</li>
+<li><strong>Any other way</strong> (everyone at once, a market, a list someone picked):
+this desk does not read it. Load <code>choosing-causal-designs</code> and write
+the design brief, or take the exit no defensible number, before any
+comparison or any rule for keeping it.</li>
+</ul>
+</li>
 </ul>
 <h2 id="1-the-trust-gate-before-any-effect">1 · The trust gate, before any effect</h2>
 <p>Two checks, and a failure at either stops the reading: no result exists.
@@ -121,12 +138,24 @@ The cause taxonomy and the exposure cases:
 against the intended split at alpha 0.001. A 0.4% imbalance at a
 million units looks like nothing on a dashboard and is a broken test.
 There is no correction: a biased assignment is not a smaller sample, it
-is a different population per arm.</li>
+is a different population per arm. Counts with no test beside them leave
+this line unmet: name the counts, ask the platform for the test, and read
+nothing below until it returns.</li>
 <li><strong>Exposure.</strong> Did the variant reach anyone, at the same rate in both
 arms? Differential exposure is a trigger bug and invalidates the
 comparison. Uniform under-exposure dilutes the effect toward zero; the
-result shows the diluted and the scaled numbers, each labelled.</li>
+result shows the diluted and the scaled numbers, each labelled. When the
+tool returned only one of them, the other is an unmet line.</li>
 </ul>
+<p>After a failed gate the reply opens with &quot;no result&quot; and gives no effect,
+no guardrail reading and no rate recomputed from the arms, because each
+compares the same broken arms. Turning the variant off meanwhile is a
+precaution, not a reading. More days do not repair the run, and a run
+stopped on an early look is not topped up: fix the cause and run the full
+horizon again. Two causes leave the assignment itself sound, an expected
+ratio nobody updated and a count lost after a clean assignment log. Only
+there does the platform rebuild the result over every unit assigned, and
+the gate is read again from the start.</p>
 <h2 id="2-guardrails-before-the-primary">2 · Guardrails before the primary</h2>
 <p>The guardrails are read first, in the pre-registration's order. A win on
 the primary with a guardrail breach is a rollback, not a trade-off
@@ -334,13 +363,17 @@ result passes, with every must-show line met, or is no result.</p>
 filed with the same care as wins.</li>
 <li><strong>No result</strong> → the trust gate failed, or the output cannot meet a
 must-show line. Back to its brief: diagnose, fix, rerun. Filed too: a
-broken test is a lesson about the pipeline.</li>
+broken test is a lesson about the pipeline. Its knowledge entry is drafted
+in the same reply, with the counts per arm and the cause marked open.</li>
 <li><strong>Salvaged</strong> (peeked without licence, diluted exposure) → a labelled,
 weaker number with its caveat in the same sentence, and a note that the
 next design fixes the licence.</li>
 </ul>
 <p>If the rule and the human decision diverge, both are recorded and why:
-that divergence is information about the rule.</p>
+that divergence is information about the rule. While the call is open or
+disputed, ask who decides, what they choose and their reason. Until a named
+person has made it, the entry is filed as &quot;decision pending&quot; and the prior
+record waits, because a record is never edited.</p>
 <h2 id="the-belief">The belief</h2>
 <p>The result's number dies with the ticket. What survives is one sentence:
 not &quot;variant B won, +2.1% on checkout completion&quot; but &quot;this product
@@ -531,14 +564,15 @@ question rather than the feature ticket. Routing's lookup reads these, so
 an entry is written for someone searching in a year.</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-text">&lt;The question, phrased so two answers were imaginable&gt;
 
-FILED             &lt;date · surfaces · route record id · status: settled | superseded by &lt;link&gt;&gt;
+FILED             &lt;date · surfaces · route record id · status: settled | decision pending: &lt;who decides, by when&gt; | superseded by &lt;link&gt;&gt;
 
 DECISION          &lt;what changed on the answer, and who made the call: a named person, a named choice&gt;
 METHOD            &lt;the brief it ran under and the design: experiment · its · did · synthetic_control · matching · iv · forecast · scenario · model · no measurement; one line on why&gt;
 THE NUMBER        &lt;the shrunk effect, unit, interval, n, dates; for a null, the interval and the MDE;
                    for a refusal, why no number exists; for a forecast, the point, the interval and
                    the baseline it beat, and the actual beside them once the window closes&gt;
-THE BELIEF        &lt;the sentence that outlives the ticket: lever, magnitude, conditions, and the event that expires it&gt;
+THE BELIEF        &lt;the sentence that outlives the ticket: the lever, one step wider than the variant tested (&quot;friction at payment&quot;,
+                   not &quot;the new card form&quot;), its magnitude, conditions, and the event that expires it&gt;
 EXPIRES WHEN      &lt;the concrete ship or shift that invalidates this entry; whoever ships it should trip over this line&gt;
 PROXY BRIDGE      &lt;if the metric is a proxy: what this result is assumed to be worth in the outcome cared about; else &quot;none&quot;&gt;
 DIFFERENTLY       &lt;one or two lines: the design choice that cost a week, the covariate that should have been logged,

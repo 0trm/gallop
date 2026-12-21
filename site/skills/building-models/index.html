@@ -101,6 +101,14 @@ because the model learned a world in which nobody had acted on it yet.</p>
 <li>the <strong>model brief</strong>, for its ML platform, or for bluML:
 <a href="#ref-model-brief">templates/model-brief.md</a>.</li>
 </ul>
+<p>When the conversation holds no route record yet, load <code>routing-questions</code>
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+A test or a holdout is never sized or scheduled inside one of these briefs:
+load <code>designing-experiments</code>, whose pre-registration goes beside it.</p>
 <p>Two rules arrive with every question routed here and leave with it. The
 model needs volume, history and a trusted floor. And nothing here claims
 impact until an experiment says so: a churn model that predicts well says
@@ -173,8 +181,10 @@ random and the outcome logged. Observational rows cannot supply it; a model
 fit on them learns whoever chose the targeting. If no randomised data
 exists, the experiment comes first: a pre-registration that randomises the
 offer across the eligible population with exposure logged, and the uplift
-model trains on that experiment's rows. Propensity is still the right
-model when the question is who will do something rather than whom to
+model trains on that experiment's rows. When those rows cannot be gathered
+at this volume, a risk ranking is not the fallback: keep the written rule,
+and test whether the intervention works at all. Propensity is still the
+right model when the question is who will do something rather than whom to
 treat: fraud, capacity, support routing.</p>
 <h2 id="handing-the-build-to-bluml">Handing the build to bluML</h2>
 <p>When the model will run inside the product, scored on a schedule or served
@@ -207,7 +217,10 @@ with its past errors. Baselines, the multi-step case and intervals:
 model has never seen one and cannot see through it. Hand back two objects:
 the forecast under no change, and the launch's effect as its own route
 record at door C, with a holdout if the plan is still open. A forecast that
-&quot;includes the launch&quot; is a guess with an interval drawn round it.</p>
+&quot;includes the launch&quot; is a guess with an interval drawn round it. When the
+plan takes one number, it takes the no-change forecast, labelled &quot;excludes
+the launch&quot;, and the launch goes on its own line as unmeasured or as an
+assumed range. Writing it in at zero is still writing it in.</p>
 <p><strong>Comes back</strong>: no prior record, since a forecast has no effect size;
 <code>checking-results</code> files a knowledge entry with the forecast, its interval
 and the plan it set, and the actual goes beside the forecast when the
@@ -245,6 +258,9 @@ no lever's effect.</p>
 <h2 id="5-the-model-brief">5 · The model brief</h2>
 <p>A model already built, offered on an offline score, gets this brief too:
 the score is held to the must-show lines before any launch test.</p>
+<p>Ask what decides today before writing the brief, or the experiment that
+comes before an uplift model: a rule, a habit or someone's judgement. That
+is the current rule, and random targeting never stands in for it.</p>
 <p><strong>Gathers</strong>: the repeated decision and its volume; the output (a ranking,
 an allocation, or a forecast every period); propensity or uplift, where
 uplift needs randomised rows; the current rule to beat and the operating
@@ -676,7 +692,8 @@ GATHERS
   output          &lt;a ranking | an allocation | a forecast every period&gt;
   kind            &lt;propensity | uplift; uplift needs randomised rows, else a pre-registration first&gt;
   outcome         &lt;the label · its horizon in days · positives in total and in the out-of-time window&gt;
-  current rule    &lt;what decides today; the model is judged against it&gt;
+  current rule    &lt;what decides today, as the requester describes it; the model and its launch test are judged against it, never against random picks&gt;
+  volume          &lt;eligible units per period and positives, as the team counts them, or &quot;open: &lt;who counts&gt;&quot;; never assumed&gt;
   operating point &lt;how far down the ranking the decision acts, set by the treatment's cost or the capacity&gt;
   features        &lt;each source, and when it is known at scoring time&gt;
 

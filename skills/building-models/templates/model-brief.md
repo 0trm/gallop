@@ -18,7 +18,8 @@ GATHERS
   output          <a ranking | an allocation | a forecast every period>
   kind            <propensity | uplift; uplift needs randomised rows, else a pre-registration first>
   outcome         <the label · its horizon in days · positives in total and in the out-of-time window>
-  current rule    <what decides today; the model is judged against it>
+  current rule    <what decides today, as the requester describes it; the model and its launch test are judged against it, never against random picks>
+  volume          <eligible units per period and positives, as the team counts them, or "open: <who counts>"; never assumed>
   operating point <how far down the ranking the decision acts, set by the treatment's cost or the capacity>
   features        <each source, and when it is known at scoring time>
 

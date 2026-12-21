@@ -14,6 +14,15 @@ The notebook estimates; this skill picks the comparison and writes what
 the estimate must show, because here the assumptions do the work the coin
 flip would have done.
 
+When the conversation holds no route record yet, load `routing-questions`
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+That includes the estimate: rows pasted into the conversation go to the
+notebook, with who runs it and by when.
+
 First, one check worth thirty seconds: is randomisation really
 unavailable? If the change has not fully shipped, a holdout or a staggered
 rollout is still possible and strictly better: that is a pre-registration
@@ -21,6 +30,19 @@ rollout is still possible and strictly better: that is a pre-registration
 launch that ships to everyone at once with a holdout declined, whose
 design brief is written before it ships so the comparison is chosen before
 anyone sees a result.
+
+## Two questions before the table
+
+Ask both before naming a comparison, however short the deadline:
+
+- **How did units get the change?** A list someone picked, the most active
+  accounts, the ones that asked for it: each is selection, and the brief
+  names what the picked units would have done anyway. Units picked at a
+  peak drift back without any change.
+- **What else ran in the window, and where?** A campaign, a price, a
+  release or a season that hit one side only moves the comparison as much
+  as the change does. Each answer goes on the brief's other-shocks line; a
+  shock nobody was asked about is not "none".
 
 ## The selection table
 
@@ -104,11 +126,18 @@ Then the effect, with its interval.
 candidates (untreated units, a twin, a donor pool, a long pre-period); the
 design from the selection table; other shocks in the window; the decision
 rule, the interval that keeps the change and the one that reverts it, fixed
-before any estimate; for a planned launch with no flag, the comparison
+before any estimate, with an action for every result in between and a
+number for every condition in it (how flat a pre-trend, how far a
+guardrail may move); for a planned launch with no flag, the comparison
 chosen before it ships.
 
 **Must show**: the four statements above, plus the effect with its
 interval.
+
+A rule that releases money or a rollout once the read is *reported* is no
+rule: it pays out on any answer. Before the read exists, what the requester
+can say is what changed, on what date, and that the effect is not known
+yet; a first number is not given to quote until the checks have run.
 
 **Comes back**: through routing door B, recorded under its own design,
 never as an experiment.

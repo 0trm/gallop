@@ -14,8 +14,18 @@ record. The filing is what the next question's lookup reads, which is how
 the loop closes.
 
 This skill computes nothing. It reads what the tool returned against the
-lines the brief set, and names any line the result does not meet. The
-return desk's template: [templates/return-desk.md](templates/return-desk.md).
+lines the brief set, and names any line the result does not meet. A check
+or an estimate the tool did not return is such a line: it goes back to the
+platform or the notebook, with who runs it and by when, and is never worked
+out here from the counts. The return desk's template:
+[templates/return-desk.md](templates/return-desk.md).
+
+When the conversation holds no route record yet, load `routing-questions`
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
 
 ## 0 · Which brief did it run under?
 
@@ -26,12 +36,17 @@ to fit it. Write the filing's skeleton before looking at the result.
 
 - **A pre-registration**: steps 1 to 5, in order.
 - **Any other brief**: step 6, against that brief's must-show lines.
-- **No brief**: the number is a claim, not a result. It arrives at routing
-  door B and is checked against what its brief would have required: a
-  randomised test, against steps 1 to 5. Say so first, because every check
-  below weakens without a commitment made before the data: a test with no
-  registered segment has no segment to read, and an effect with no
-  decision rule decides nothing, so it is salvaged at best.
+- **No brief**: the number is a claim, not a result, and the reply says so
+  first. It arrives at routing door B, and the first question is how units
+  got the change:
+  - **At random**: held to steps 1 to 5, as its pre-registration would have
+    required. Every check weakens without a commitment made before the
+    data: a test with no registered segment has no segment to read, and an
+    effect with no decision rule decides nothing, so it is salvaged at best.
+  - **Any other way** (everyone at once, a market, a list someone picked):
+    this desk does not read it. Load `choosing-causal-designs` and write
+    the design brief, or take the exit no defensible number, before any
+    comparison or any rule for keeping it.
 
 ## 1 · The trust gate, before any effect
 
@@ -43,11 +58,24 @@ The cause taxonomy and the exposure cases:
   against the intended split at alpha 0.001. A 0.4% imbalance at a
   million units looks like nothing on a dashboard and is a broken test.
   There is no correction: a biased assignment is not a smaller sample, it
-  is a different population per arm.
+  is a different population per arm. Counts with no test beside them leave
+  this line unmet: name the counts, ask the platform for the test, and read
+  nothing below until it returns.
 - **Exposure.** Did the variant reach anyone, at the same rate in both
   arms? Differential exposure is a trigger bug and invalidates the
   comparison. Uniform under-exposure dilutes the effect toward zero; the
-  result shows the diluted and the scaled numbers, each labelled.
+  result shows the diluted and the scaled numbers, each labelled. When the
+  tool returned only one of them, the other is an unmet line.
+
+After a failed gate the reply opens with "no result" and gives no effect,
+no guardrail reading and no rate recomputed from the arms, because each
+compares the same broken arms. Turning the variant off meanwhile is a
+precaution, not a reading. More days do not repair the run, and a run
+stopped on an early look is not topped up: fix the cause and run the full
+horizon again. Two causes leave the assignment itself sound, an expected
+ratio nobody updated and a count lost after a clean assignment log. Only
+there does the platform rebuild the result over every unit assigned, and
+the gate is read again from the start.
 
 ## 2 · Guardrails before the primary
 
@@ -153,13 +181,17 @@ result passes, with every must-show line met, or is no result.
   filed with the same care as wins.
 - **No result** → the trust gate failed, or the output cannot meet a
   must-show line. Back to its brief: diagnose, fix, rerun. Filed too: a
-  broken test is a lesson about the pipeline.
+  broken test is a lesson about the pipeline. Its knowledge entry is drafted
+  in the same reply, with the counts per arm and the cause marked open.
 - **Salvaged** (peeked without licence, diluted exposure) → a labelled,
   weaker number with its caveat in the same sentence, and a note that the
   next design fixes the licence.
 
 If the rule and the human decision diverge, both are recorded and why:
-that divergence is information about the rule.
+that divergence is information about the rule. While the call is open or
+disputed, ask who decides, what they choose and their reason. Until a named
+person has made it, the entry is filed as "decision pending" and the prior
+record waits, because a record is never edited.
 
 ## The belief
 

@@ -47,7 +47,9 @@ step 3 when the brief comes back.
 The tree can end it at four more exits: **noise**, **too small to test**,
 **send back** and **no defensible number**. An exit is written on the route
 record with its reason and stated to the requester plainly. Leaving early is
-a good outcome: it is a brief nobody has to run.
+a good outcome: it is a brief nobody has to run. An exit holds under a
+deadline or a senior requester; only a new fact, such as a decision someone
+names, reopens it.
 
 ## The brief
 
@@ -60,8 +62,11 @@ Every brief opens with the same header, filled from the route record:
 - **Trust**: the metric's status and the date it was checked.
 - **Read-back**: when the result comes back, and who brings it.
 
-Then what it gathers, then what the result must show. A brief with an empty
-header field is not ready to send. The must-show lines are the contract:
+Then what it gathers, then what the result must show. The brief is in the
+reply itself, after the answer in plain words; a pull list or an engineering
+spec goes beside it, never in its place. A line nobody has answered says
+"open" and who fills it, and a brief with an open header field is a draft,
+not ready to send. The must-show lines are the contract:
 the return desk reads the result against them, in the order the brief lists
 them, and sends back any output that misses a line, with that line named.
 
@@ -88,7 +93,9 @@ The verdict is one of four: passes and clears the rule, passes and misses
 it, no result, or salvaged. Only a pre-registration and a design brief carry
 a rule; any other brief passes or is no result. Every verdict is filed,
 nulls and broken tests with the care of wins. When the rule and the human
-decision diverge, both are recorded, with the reason.
+decision diverge, both are recorded, with the reason; while the call is
+still open the entry is filed as decision pending, and the prior record
+waits for it.
 
 ## Running small
 

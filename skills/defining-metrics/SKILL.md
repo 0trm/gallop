@@ -13,6 +13,13 @@ and what the result must show before anyone stands on it. The team's tools
 compute the metric; this skill computes nothing. Template:
 [templates/floor-brief.md](templates/floor-brief.md).
 
+When the conversation holds no route record yet, load `routing-questions`
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+
 A metric is ready to carry a decision when four things exist: a
 computation, a source of truth, a statement of how it will be gamed, and a
 status someone checked on a date.

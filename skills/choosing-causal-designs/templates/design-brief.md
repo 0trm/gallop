@@ -16,12 +16,13 @@ TRUST             <the outcome metric's status, and the date it was checked>
 READ-BACK         <when the result comes back, and who brings it>
 
 GATHERS
-  change          <what changed · its date · how units got it: by date, market, self-selection, everyone>
+  change          <what changed · its date · how units got it: by date, market, self-selection, a list someone picked, everyone>
   comparison      <the candidates: untreated units · a twin · a donor pool · a long pre-period>
   design          <from the selection table, chosen before any estimate: its | did | synthetic_control | matching | iv | none>
-  other shocks    <campaigns, price changes, releases, calendar events inside the window>
+  other shocks    <campaigns, price changes, releases, calendar events inside the window, and which units each reached; asked, not assumed>
   post-window     <the window to read, fixed now, matched to the mechanism's timescale>
-  decision rule   if the effect's interval excludes <X>, <keep>; else <revert | iterate>; fixed before any estimate
+  decision rule   if the effect's interval excludes <X>, <keep>; if it excludes <Y>, <revert>; anything between, <named action>; fixed before any estimate
+                  every condition has a number: pre-trend within <limit>, each guardrail within <limit>
   before launch   <for a planned launch with no flag: the comparison chosen before it ships>
 
 MUST SHOW

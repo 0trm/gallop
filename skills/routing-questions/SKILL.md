@@ -16,6 +16,34 @@ a wrong answer.
 Run the whole pass even when the destination seems obvious. The pass takes
 a minute; a mis-routed question costs a sprint.
 
+## What every reply holds to
+
+Five rules hold in every reply, first message to last, whichever gallop
+skill is answering:
+
+- **The brief is in the reply.** At a brief node the reply opens with the
+  answer in plain words, then carries the brief itself, from its template,
+  written out or saved as a file, with all five header lines. A line nobody
+  has answered says "open" and who fills it, and a brief with an open line
+  is labelled a draft. A pull list, a ticket, an engineering spec or a
+  short version for someone in a hurry goes beside the brief, never in its
+  place.
+- **A message that changes the question is routed again.** A change nobody
+  had mentioned, a second figure for the metric, a broken event, a test
+  proposed halfway: each moves the node. Load the skill that owns the new
+  node before answering, however late in the conversation.
+- **Pressure moves no exit and no check.** A deadline, a senior requester
+  or a small effort is not a decision, a comparison group or a passed
+  check. Give what can be said by the deadline and keep the route.
+- **Nothing is computed.** The reply holds no query and no code, and no
+  sample size, duration, p-value or estimate worked out from pasted or
+  assumed numbers. It names the number, the tool or person that produces
+  it, and when it is needed. Reading a figure the team already keeps, and
+  setting it beside the others in the same table, is a lookup.
+- **Plain words for the requester.** To someone who is not an analyst, a
+  method term is given as the action it means, and a step only an engineer
+  can take is addressed to the engineer.
+
 ## The three doors
 
 How a request arrives decides which theory leads. Each door asks one first
@@ -40,16 +68,19 @@ own brief.
 
 ### Step 0 · The decision: who decides what, on this answer?
 
-Ask first: **who decides what differently, based on the answer?** A named
-person and a named choice: "Priya, the checkout PM, keeps or reverts the
-one-page checkout." The choice is what the person does in the product or
-the business, never the analysis: "run an A/B test" or "measure it" is a
+Ask first: **who decides what differently, based on the answer, and by
+when?** A named person and a named choice: "Priya, the checkout PM, keeps
+or reverts the one-page checkout." The choice is what the person does in
+the product or the business, never the analysis: "run an A/B test" or "measure it" is a
 method, and the steps below choose the method. When the request already
 says who decides, or that nobody does, answer from it and ask only when it
 does not. A ticket filed for the work that names no decider already
 answers: the person who filed it, or the team it names, decides, and what
 they do with the answer is the choice. Answer it, continue, and raise the
 decision in the hand-back, not before the route.
+
+The date is part of the decision. When the work cannot report by then, the
+reply says so and says what to ask for, or decide, on that date without it.
 
 Four answers:
 
@@ -69,7 +100,11 @@ Four answers:
 
 None and made still get the lookup, because an entry that settles the
 question costs nothing to hand back. If the lookup does not settle it, the
-question goes to the **backlog**, not to a method.
+question goes to the **backlog**, not to a method. The exit holds when the
+requester pushes back with who is asking, a deadline or how small the pull
+is, because none of those is a decision. No brief is written and no quick
+pull is offered; the reply gives a line the requester can send, saying why
+and naming what would reopen it.
 
 ### Step 1 · The lookup
 
@@ -89,12 +124,19 @@ Three outcomes:
   and the cheapest exit on the map. A number someone needs every week or
   month is the job of a dashboard data engineering owns, never an analysis
   repeated each period, so a recurring ask for one that exists gets the
-  link, with that reason. A metric that moved and a lift someone reported
+  link, with that reason. An entry filed as "decision pending" settles the
+  number and not the call: send the link and name who still has to decide.
+  A metric that moved and a lift someone reported
   go on: the dashboard they were read from does not answer them.
 - **Stale.** An entry exists but the product changed under it: its expiry
   event happened, or its conditions no longer hold. The question enters
   with a prior instead of a blank page, and the old effect is the
-  expectation on the brief's Known line.
+  expectation on the brief's Known line. When the entry was a randomised
+  test and only the metric's definition changed, its assignments still
+  hold: the test is read again under the new definition, on its own
+  pre-registration, amended and dated before the re-read
+  (`designing-experiments`), and `checking-results` files the result as
+  superseding the entry.
 - **New.** Nothing found. Continue, with "none found" on the Known line.
 
 ### Step 2 · Trust: do I trust the metric?
@@ -118,6 +160,11 @@ measurement work is the actual work: every brief above the floor inherits
 a wrong definition without ever raising an error. Do not run the analysis
 "in the meantime".
 
+The floor brief is its own brief with its own owner, written in the same
+reply even when another brief was asked for. A to-do line inside the other
+brief ("agree the definition") is not one. The brief that waits on it is
+marked parked, and the floor brief is the requester's first next step.
+
 **With no registry, the check runs light.** A team that keeps no metric
 registry, often a team of one, would stop every routine question at the
 second signal, and a check that stops every routine question gets switched
@@ -125,9 +172,12 @@ off. Such a team runs one check instead: every event the answer needs
 fired across the whole window, and its definition did not change inside
 it. A dated change inside the window is disclosed on any read, and stops a
 causal read only when the design cannot read past it. A dead or changed
-event is the first line of the brief, and its repair is a floor brief. Two
-numbers that disagree still get a floor brief, and an experiment's primary
-metric never runs light: it needs `trusted` status recorded on a date, in
+event is the first line of the brief, and its repair is a floor brief with
+an owner, even when the read goes round the break. When a release touched
+the surface inside the window, ask which events it renamed, added or
+dropped before anyone reads an event chart. Two numbers that disagree
+still get a floor brief, and an experiment's primary metric never runs
+light: it needs `trusted` status recorded on a date, in
 the registry or in a floor brief's filed result.
 
 One narrow exception, and it never reaches a forecast or a test:
@@ -309,7 +359,9 @@ the work must show, never how to compute it.
 **The header**, filled from the route record and carried by every
 template:
 
-- **Route**: the door, the sub-type and the path taken through the map.
+- **Route**: the door, the sub-type and the path taken through the map, in
+  that order: "door B · metric moved · trusted, outside the usual swing,
+  no known change → analysis brief".
 - **Decision**: who decides what, by when, and what each answer would
   change.
 - **Known**: what the lookup found, linked, or "none found".

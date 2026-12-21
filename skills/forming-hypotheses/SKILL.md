@@ -17,6 +17,13 @@ This skill writes two briefs and runs neither: the **analysis brief**,
 **dashboard brief**,
 [templates/dashboard-brief.md](templates/dashboard-brief.md).
 
+When the conversation holds no route record yet, load `routing-questions`
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+
 ## Which brief, or none
 
 - **A request for a number a dashboard already shows** is the exit send
@@ -149,6 +156,19 @@ segment (mix or rate first when the floor is already matched), then at best
 a localised, sized hypothesis to test, never a cause. For a size: the
 ceiling, the anchored estimate and the MDE against the cost, with nothing
 computed from a lift the request names.
+
+Two things the verdict never carries:
+
+- **An action per finding.** Where a move sits is a location, not a reason
+  to cut, keep or fund anything there. The spend or the feature is a change,
+  and goes to routing door C as its own question; when a decision is due
+  first, the reply says the location does not settle it.
+- **An answer about a change.** Once anyone asks whether a shipped change
+  caused the move, or whether to keep it, the question has left description:
+  load `choosing-causal-designs` before any comparison or keep-or-revert
+  advice. A quick, cheap rollback of something visibly broken needs no
+  read, and is said to be a precaution, not a finding. A test, with a split
+  or a length, is `designing-experiments`.
 
 ## Worked requests
 
