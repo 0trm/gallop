@@ -1,6 +1,6 @@
 ---
 name: routing-questions
-description: "Routes a product request to the method it deserves before any query runs, and names the brief that method's tool needs. A request enters through one of three doors (an ask, a number, a change), runs the spine (who decides what, what the team already knows, whether the metric can be trusted), and ends at one of nine briefs or one of six exits. Holds the brief header every brief carries, the route record and the team's stack profile. Never computes. Use when a product, analytics, or experimentation request first arrives, whether a question, a number someone shows you, or a deep dive, a dashboard, a monthly figure, a model or a test someone asks for, when someone asks whether a change is worth building, or before opening a query editor on any question about impact, lift, or whether something worked."
+description: "Routes a product request to the method it deserves before any query runs, and names the brief that method's tool needs. A request enters through one of three doors (an ask, a number, a change), runs the spine (who decides what, what the team already knows, whether the metric can be trusted), and ends at one of eight briefs, the return desk or one of six exits. Holds the brief header every brief carries, the route record and the team's stack profile. Never computes. Use when a product, analytics, or experimentation request first arrives, whether a question, a number someone shows you, or a deep dive, a dashboard, a monthly figure, a model or a test someone asks for, when someone asks whether a change is worth building, or before opening a query editor on any question about impact, lift, or whether something worked."
 ---
 
 # Routing questions
@@ -10,8 +10,8 @@ request arrives through one of three doors, runs the spine, and ends at a
 final node: a brief written for the kind of tool that will do the work, or
 an exit. The output is a route record and the brief to write, never a
 number. Many requests leave at the spine, and that is the point: they exit
-as already answered, as curiosity, or as metric work. Leaving there is a
-good outcome, because the alternative was shipping a wrong answer.
+as already answered, as curiosity, or as metric work, instead of shipping
+a wrong answer.
 
 Run the whole pass even when the destination seems obvious. The pass takes
 a minute; a mis-routed question costs a sprint.
@@ -85,7 +85,10 @@ Three outcomes:
 
 - **Settled.** An entry answers this question and nothing since has
   expired it, or the number already sits on a dashboard: **send the link**
-  and stop. A lookup, not an analysis, and the cheapest exit on the map.
+  and stop. A lookup, not an analysis, and the cheapest exit on the map. A
+  number someone needs every week or month is the job of a dashboard data
+  engineering owns, never an analysis repeated each period, so a recurring
+  ask for one that exists gets the link, with that reason.
 - **Stale.** An entry exists but the product changed under it: its expiry
   event happened, or its conditions no longer hold. The question enters
   with a prior instead of a blank page, and the old effect is the
@@ -134,10 +137,9 @@ metric's status lives, as `blocked` or `deferred`, which turns the refusal
 into the floor's backlog rather than losing it. Conditions in
 `defining-metrics`.
 
-The spine ends in one of three ways before any method: the **backlog**
-(nobody decides, or it is decided), **send the link** (answered before, or
-already on a dashboard), or the **floor brief** (the metric or its events
-are not trusted). Everything else continues into the tree.
+The spine ends before any method at the **backlog** (step 0), **send the
+link** (step 1) or the **floor brief** (step 2); everything else continues
+into the tree.
 
 ## The tree the doors join
 
@@ -152,8 +154,7 @@ Read the question's own verbs, and the time they point to.
 - *What, where, how many, who, what happened* → **description**: the
   **analysis brief** (`forming-hypotheses`), which hands back a localised,
   sized hypothesis, never an effect. A new number someone will read on a
-  schedule is the **dashboard brief**; one that already exists is the
-  link.
+  schedule is the **dashboard brief**.
 - *What will it be, how many will we get, where will it land*: one
   metric's value in a window that has not happened yet, wanted so someone
   can set a plan on it (a hiring plan, a budget, a target, stock) → **a
@@ -174,11 +175,13 @@ names a cause. So is a move put down to a suspected change nobody has
 confirmed, a release or a tracking change that "may be related": the
 analysis confirms and scopes the move, then lines it up with what changed.
 A request to size what a change puts at stake (is it worth a quarter, is
-it worth building) is description too: the analysis brief hands back the
-stakes, and the change enters door C if anyone asks what it would do.
-*How many* is description until it points past today: how many signups
-came in last quarter is description; how many will come in next quarter is
-a forecast.
+it worth building) is description too: the analysis brief, written from
+`forming-hypotheses`, hands back the stakes as the ceiling, the
+prior-anchored estimate and the MDE weighed against the cost, and a lift
+the request names is never multiplied through to revenue. The change
+enters door C if anyone asks what it would do. *How many* is description
+until it points past today: how many signups came in last quarter is
+description; how many will come in next quarter is a forecast.
 
 ### Step 4 · Decided once, or continuously?
 
@@ -208,9 +211,7 @@ The only true fork on the map.
   assumptions it rests on.
 - **No comparison group exists and none can be reconstructed**, such as a
   campaign that ran everywhere at once with nothing held back → the exit
-  **no defensible number**: say so, refer the question to whoever owns
-  better data, and offer a holdout design for the next one, if they come
-  before the plan is locked.
+  **no defensible number** (the six exits say what it tells the requester).
 
 Before a launch ships, "can you randomise?" is a choice, not a fact. Push
 the fork upstream: hold out a slice of users, stagger the rollout by
@@ -264,17 +265,16 @@ Each sub-type runs the spine, then takes the first row that holds.
 
 A hypothesis's size is its expected effect with a source: past effects on
 the metric that the lookup found, or an analysis brief's anchored
-estimate. Below the MDE means the most the change could plausibly move
-the metric (its ceiling, or the largest effect on record) is below what
-the surface's traffic can detect. A gap between groups that chose
-themselves is never a size: that is the trap case, and it goes to the
-pre-registration (step 5).
+estimate. A gap between groups that chose themselves is never a size
+(step 5).
 
-## The nine briefs
+## The eight briefs and the return desk
 
-Every final node that is not an exit is a brief for a kind of tool.
-gallop writes the brief, the team's tool does the work, and
-`checking-results` reads the result back.
+Every final node but an exit or the return desk is a brief for a kind of
+tool. gallop writes the brief, the team's tool does the work, and
+`checking-results` reads the result back. Load the skill in the last
+column before writing its brief or answering for it: routing names the
+brief, and that skill holds its template and what the reply must say.
 
 | Final node | Position | Kind of tool | Template in |
 |---|---|---|---|
@@ -322,10 +322,10 @@ with its reason, and stated to the requester plainly.
 - **Send the link**: answered before, or already on a dashboard (step 1).
 - **Noise**: the move sits inside the metric's usual swing (door B).
 - **Too small to test**: the most the change could plausibly move the
-  metric is below the MDE at the traffic the surface can afford. Decide
-  without a test and write that down, or make the change bigger.
-- **Send back**: no mechanism (door C). Nobody can write "if we change X,
-  metric Y moves because Z".
+  metric (its ceiling, or the largest effect on record) is below the MDE
+  at the traffic the surface can afford. Decide without a test and write
+  that down, or make the change bigger.
+- **Send back**: no mechanism (door C), the first rule closing the pass.
 - **No defensible number**: nothing to compare with (step 5). Say so,
   refer the question to whoever owns better data, offer a holdout for the
   next one, and file the refusal through `checking-results`, so the next
