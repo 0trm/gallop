@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="en" data-theme="light">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/gallop.css">
-<link rel="stylesheet" href="../assets/doc.css">
 <title>The method map · gallop</title>
-<meta name="description" content="Product data science on one page: a question enters at exploratory analytics, passes the can-you-randomise fork, and leaves as a decision, with measurement underneath and knowledge across the top.">
+<meta name="description" content="Seven skills on six positions, and the kind of tool each brief goes to.">
 <link rel="canonical" href="https://0trm.dev/gallop/map/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallop">
 <meta property="og:title" content="The method map · gallop">
-<meta property="og:description" content="Product data science on one page: a question enters at exploratory analytics, passes the can-you-randomise fork, and leaves as a decision, with measurement underneath and knowledge across the top.">
+<meta property="og:description" content="Seven skills on six positions, and the kind of tool each brief goes to.">
 <meta property="og:url" content="https://0trm.dev/gallop/map/">
 <meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,152 +37,85 @@
 </script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/gallop.css">
+<link rel="stylesheet" href="../assets/doc.css">
+<style>
+  .secthead .small{margin:0;font-family:var(--sans);font-size:13.5px;line-height:1.55;color:var(--dim)}
+  .secthead a.small:hover{color:var(--fg)}
+  .plate{background:var(--surface);padding:26px var(--gutter) 22px}
+  .plate figure{margin:0}
+  .plate figcaption{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--dim);margin-top:16px;max-width:96ch}
+  .dn{display:none}
+  .scrollhint{display:none;margin:0 0 12px;min-height:30px;align-items:center;font-size:10px;color:var(--dim)}
+  .treefig.fit .scrollhint{visibility:hidden}
+  .fitctl{position:absolute;top:0;right:0;z-index:1;display:inline-flex;align-items:center;gap:8px;
+          padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--dim);cursor:pointer;
+          font-family:var(--sans);text-transform:uppercase;font-size:10px;letter-spacing:.14em;font-weight:600}
+  .fitctl:hover{color:var(--fg);border-color:var(--fg)}
+  .fitctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .fitctl .in{display:none}
+  .fitctl.is-fit .in{display:block}
+  .fitctl.is-fit .out{display:none}
+  .lede{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--body);margin:0;max-width:72ch}
+  .gl{display:flex;gap:10px;align-items:center}
+  .mk{font-family:var(--mono);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .pagehd{grid-template-columns:minmax(300px,.8fr) 1.2fr;align-items:end}
+  .pagehd > div{padding:34px var(--gutter) 32px}
+  .pagehd > div + div{padding-left:20px}
+  .pagehd .kick{margin:0 0 12px}
+  .pagehd h1{font-family:var(--disp);font-size:clamp(34px,3.4vw,46px);font-weight:700;line-height:1.04;margin:0}
+  @media (max-width:1080px){
+    .pagehd{grid-template-columns:1fr}
+    .pagehd > *{border-right:0}
+    .pagehd > div:first-child{padding-bottom:0}
+    .pagehd > div + div{padding-left:var(--gutter)}
+  }
+  @media (max-width:620px){
+    .plate{padding:18px 16px 16px}
+    .pagehd h1{font-size:32px}
+    .pagehd > div{padding:26px 18px 24px}
+    .pagehd > div + div{padding:14px 18px 24px}
+  }
+
+  .mapplate figure{max-width:1200px;margin:0 auto}
+  .ptab2,.wtab{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px}
+  .ptab2 th,.wtab th{text-align:left;text-transform:uppercase;font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line)}
+  .ptab2 td,.wtab td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;color:var(--body)}
+  .ptab2 td:first-child,.ptab2 th:first-child,.wtab td:first-child,.wtab th:first-child{padding-left:var(--gutter)}
+  .ptab2 td:last-child,.ptab2 th:last-child,.wtab td:last-child,.wtab th:last-child{padding-right:var(--gutter)}
+  .ptab2 tr:last-child td,.wtab tr:last-child td{border-bottom:0}
+  .ptab2 .gl{font-weight:700;color:var(--fg);white-space:nowrap}
+  .ptab2 .mk{display:block;font-size:13.5px;margin:0 0 4px}
+  .ptab2 ul{margin:0;padding:0;list-style:none}
+  .ptab2 li{margin:0 0 4px}
+  .ptab2 li b{color:var(--fg)}
+  .ptab2 .k{color:var(--dim)}
+  .wtab td.q{color:var(--fg)}
+  .wtab .mk{font-size:13.5px}
+  .wtab .rt{display:block;font-weight:700;color:var(--fg)}
+  @media (max-width:1080px){
+    .mapplate .dw{display:none}
+    .mapplate .dn{display:block}
+    .mapplate .dn svg{max-width:440px;margin:0 auto}
+  }
+  @media (max-width:760px){
+    .ptab2 thead,.wtab thead{display:none}
+    .ptab2,.ptab2 tbody,.ptab2 tr,.ptab2 td,.wtab,.wtab tbody,.wtab tr,.wtab td{display:block}
+    .ptab2 tr,.wtab tr{padding:14px 18px;border-bottom:1px solid var(--line)}
+    .ptab2 tr:last-child,.wtab tr:last-child{border-bottom:0}
+    .ptab2 td,.wtab td{border:0;padding:2px 0!important}
+    .ptab2 td[data-h]::before,.wtab td[data-h]::before{content:attr(data-h);display:block;margin:10px 0 2px;text-transform:uppercase;font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--dim)}
+  }
+</style>
 <script data-goatcounter="https://gallop.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="../assets/track.js" defer></script>
-<style>
-.desk{display:flex;flex-direction:column;gap:0}
-.desk > .win{border-left:0;border-right:0;border-top:0}
-/* one centred content column; the band rules stay full-bleed. --gutter lives in gallop.css */
-.body{padding:32px var(--gutter) 40px}
-.desk > footer{padding:22px var(--gutter);border-bottom:1px solid var(--line)}
+</head>
+<body>
 
-h1{font-family:var(--f-chrome);font-size:38px;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
-/* prose and headings in Archivo, as doc.css sets them; code, tables and diagram edges stay mono */
-h3{font-family:var(--sans);font-size:19px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
-h4{font-family:var(--sans);font-size:15px;font-weight:700;margin:0 0 6px}
-p{margin:0}
-.lead{font-family:var(--sans);font-size:17px;line-height:1.6;max-width:78ch;color:var(--body)}
-.prose{display:flex;flex-direction:column;gap:16px;max-width:84ch;font-family:var(--sans);color:var(--body)}
-.prose b{color:var(--fg)}
-/* the paragraph that opens a section, before the first module */
-p.intro{font-family:var(--sans);font-size:15px;line-height:1.6;max-width:84ch;margin:0 0 24px;color:var(--body)}
-/* A module label opens a block sitting on the section ground: a hairline
-   above it and the same uppercase label the bands and the foot use, so a
-   section reads as parts rather than one column of text. Cards and notes
-   carry their own border and do not take one. */
-.modlab{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;
-        text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);
-        margin:34px 0 18px;padding-top:20px}
-
-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;padding:0 2px}
-
-/* diagram */
-figure.dg{margin:0;overflow-x:auto;background:var(--surface);
-          border:1px solid var(--line);padding:20px 22px}
-/* 1:1 with the viewBox inside the column; below 900px the figure scrolls sideways rather than shrinking its labels */
-.dg svg{display:block;width:100%;height:auto;min-width:900px}
-.dg text{font-family:var(--f-body);fill:var(--ink)}
-.dg .t-title{font-family:var(--f-chrome);font-size:14px;letter-spacing:.02em}
-.dg .t-sub{font-size:11.5px}
-.dg .t-give{font-size:10.5px;opacity:.62}
-.dg .t-q{font-size:12px}
-.dg .t-edge{font-family:var(--f-mono);font-size:10.5px}
-.dg .t-note{font-size:9.5px;opacity:.62}
-.dg .node{fill:var(--paper);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.dg .sel{fill:var(--vellum);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.dg .path{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
-.dg .feed{stroke:var(--ink);stroke-width:1;fill:none;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
-.dg .head{fill:var(--ink)}
-figcaption{font-family:var(--sans);font-size:13.5px;line-height:1.5;margin-top:20px;max-width:84ch;opacity:.8}
-@media (max-width:640px){ .body{padding:18px} h1{font-size:30px} }
-@media (max-width:960px){
-  /* below the column width the figure scrolls; say so, and keep the hint parked at the left edge */
-  figure.dg::before{content:"scroll sideways for the whole diagram";display:block;position:sticky;left:0;
-                    font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-                    opacity:.55;margin-bottom:6px}
-}
-
-@media print{
-  html,body{background:var(--pasture);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    figure.dg,.callouts li,tr{break-inside:avoid}
-  h3,h4,.sec{break-after:avoid}
-}
-
-@page{ size: A4; margin: 12mm; }
-.hero{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:44px;align-items:baseline}
-.sec{margin:0 0 16px}
-.scrollx{overflow-x:auto}
-.route{width:100%;border-collapse:collapse;font-size:14px;margin-top:0;color:var(--body)}
-.route th{text-align:left;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;
-          text-transform:uppercase;color:var(--dim);padding:0 18px 12px 0;border-bottom:var(--hair);
-          vertical-align:bottom}
-.route td{padding:15px 18px 15px 0;border-bottom:1px solid var(--pasture-shade);vertical-align:top;line-height:1.6}
-.route td:first-child{width:31%}
-.route td:nth-child(2){width:20%;font-weight:700;color:var(--fg)}
-.route tr:last-child td{border-bottom:none}
-.q{font-style:italic}
-.prose a,p.intro a{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:860px){ .hero{grid-template-columns:1fr} }
-
-.dg .key{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.dg .pk{fill:var(--ink)}
-.dg .ps{stroke:var(--ink);stroke-width:1;fill:none}
-.dg .t-title{font-size:15px}
-.dg .t-sub{font-size:12.5px}
-.dg .t-give{font-size:11.5px}
-.dg .t-q{font-size:13px}
-.dg .t-edge{font-size:11.5px}
-.dg .t-note{font-size:10.5px}
-.dg .cont{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
-.dg .co circle{fill:var(--ink)}
-.dg .co text{fill:var(--paper);font-family:var(--f-mono);font-size:11px;font-weight:700}
-.callouts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border:var(--hair)}
-.callouts li{display:flex;gap:14px;padding:16px 18px;border-bottom:var(--hair);border-right:var(--hair);min-width:0}
-.callouts li:nth-child(2n){border-right:0}
-.callouts li:last-child{border-bottom:0}
-.callouts .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);
-             font-family:var(--f-mono);font-size:11px;font-weight:700;display:inline-flex;
-             align-items:center;justify-content:center;margin-top:-2px}
-.callouts h4{font-size:15px;font-weight:700;margin:0 0 6px}
-.callouts p{font-family:var(--sans);font-size:14px;line-height:1.6;margin:0;max-width:84ch;color:var(--body)}
-.callouts .prod{margin-top:9px}
-.callouts .prod span{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;
-                     text-transform:uppercase;color:var(--dim);margin-right:8px}
-.callouts .prod b{font-weight:700;color:var(--fg)}
-@media (max-width:860px){.callouts{grid-template-columns:1fr}.callouts li{border-right:0}}
-.dg .band{fill:var(--pasture);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-/* The big diagram opens at actual width. Fitted to a 1440x900 viewport it ran
-   at 0.69 scale, its notes near 7px, and still started below a 374px header.
-   The top right corner of the plate carries the control that fits it to the
-   screen: the two corner glyphs, drawn in the stroke the theme switch uses,
-   with the words kept on hover. Below 961px the figure scrolls sideways at
-   full size instead. */
-.fitctl{width:24px;height:19px;margin-right:-6px;padding:0;border:0;background:none;
-        display:inline-flex;align-items:center;justify-content:center;
-        cursor:pointer;color:var(--dim)}
-.fitctl svg{display:none;width:16px;height:16px;fill:none;stroke:currentColor;
-            stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.fitctl.is-fit .out{display:block}
-.fitctl:not(.is-fit) .in{display:block}
-.fitctl:hover{color:var(--fg)}
-@media (max-width:960px){.fitctl{display:none}}
-@media (min-width:961px){
-  figure.dg.fit svg{max-height:calc(100vh - 220px);width:auto;max-width:100%;min-width:0;margin:0 auto}
-}
-
-/* the title row carries the page label, so no bar stands above it */
-.hero{align-items:end}
-.hero .kick{margin:0 0 12px}
-figure.dg{position:relative}
-figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
-/* eight callouts, four rows of two */
-@media (min-width:861px){.callouts li:nth-child(7){border-bottom:0}}
-/* the reason column is paragraphs, so it reads in Archivo; questions and routes stay mono */
-.route td:nth-child(3){font-family:var(--sans);font-size:14.5px}
-/* on a phone each routing is a card: the question, the route, the reason */
-@media (max-width:620px){
-  .route thead{display:none}
-  .route,.route tbody,.route tr,.route td{display:block;width:auto!important}
-  .route tr{padding:14px 0;border-bottom:1px solid var(--pasture-shade)}
-  .route tr:last-child{border-bottom:0}
-  .route td{border:0;padding:0}
-  .route td:nth-child(2){margin:8px 0 4px}
-  .route td:nth-child(2)::before{content:"\2192  ";font-family:var(--mono);color:var(--dim);font-weight:400}
-}
-</style>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="band cells nav" aria-label="Site">
-  <a class="wm" href="../" target="_blank" rel="noopener">gallop</a>
+  <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
   <button type="button" class="menu" aria-expanded="false" aria-label="Menu"><span class="bars"></span></button>
   <a href="../map/" aria-current="page" target="_blank" rel="noopener">The map</a>
   <a href="../routing/" target="_blank" rel="noopener">Routing</a>
@@ -200,272 +131,44 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
     </span>
   </span>
 </nav>
+<main id="main">
+<div class="band cells pagehd">
+  <div><p class="lab kick">The map</p><h1>The method map</h1></div>
+  <div><p class="lede">Seven skills on six positions. Routing decides what a question becomes. Three method positions, description, causation and prediction, write briefs for kinds of tool the team already runs. Every brief stands on the measurement floor, and every result comes back to the knowledge ceiling, where the next question starts.</p></div>
+</div>
 
-<main class="desk" id="main">
-
-<section class="win">
-  <div class="body hero">
-    <div>
-      <p class="lab kick">Field guide</p>
-      <h1>The method map</h1>
-    </div>
-    <p class="lead">Product data science on one page. A question enters at the left and leaves as a decision. Measurement is a foundation, not a phase, because what ships changes the data; knowledge is a ceiling, not a report, because what you learn has to outlive the test that produced it.</p>
-  </div>
-</section>
-
-<nav class="toc" aria-label="Contents"><span class="lab">Contents</span><a href="#the-map">The map</a><a href="#legend">The legend</a><a href="#inside-the-box">Inside the box</a><a href="#day-to-day">Day to day</a></nav>
-
-<section class="win" id="the-map">
-  <div class="body">
-    <figure class="dg" id="map-figure"><button type="button" class="fitctl" aria-controls="map-figure" title="Fit to screen" aria-label="Fit to screen"><svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2H2.2V6M10 2.2h3.8V6M6 13.8H2.2V10M10 13.8h3.8V10"/></svg><svg class="in" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 6H6V2.2M13.8 6H10V2.2M2.2 10H6v3.8M13.8 10H10v3.8"/></svg></button><svg viewBox="0 -124 1200 924" role="img" aria-label="The PDS method map: a question enters at exploratory analytics, passes the can-you-randomise diamond into either experimentation or causal inference, and leaves as a decision. Statistical modeling sits below the path as a service layer, a measurement band runs underneath everything, and a knowledge layer band runs across the top, holding what each decision taught and feeding priors back down into the causal work.">
-  <defs>
-    <marker id="m" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"
-      markerUnits="userSpaceOnUse"><polygon points="0,0 9,4 0,8" class="head"/></marker>
-    <pattern id="mx-h" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="pk"/></pattern>
-    <pattern id="mx-v" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="pk"/></pattern>
-    <pattern id="mx-d" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="pk"/></pattern>
-    <pattern id="mx-x" width="4" height="4" patternUnits="userSpaceOnUse">
-      <path d="M0,4 L4,0 M-1,1 L1,-1 M3,5 L5,3" class="ps"/></pattern>
-  </defs>
-
-  <rect x="450" y="60" width="400" height="380" class="cont"/>
-  <text class="t-edge" x="450" y="48">causal study design</text>
-  <text class="t-note" x="590" y="48">split by who assigns treatment</text>
-
-  <rect x="40" y="184" width="210" height="150" class="node"/>
-  <rect x="40" y="184" width="14" height="150" class="key" fill="url(#mx-h)"/>
-  <text class="t-title" x="76" y="212">Exploratory</text>
-  <text class="t-title" x="76" y="231">Analytics</text>
-  <text class="t-sub" x="76" y="256">deep dives · funnels</text>
-  <text class="t-sub" x="76" y="275">segmentation · retention</text>
-  <text class="t-sub" x="76" y="294">root cause · opp sizing</text>
-  <text class="t-give" x="76" y="320">what is happening?</text>
-
-  <polygon points="380,208 458,258 380,308 302,258" class="node"/>
-  <text class="t-q" x="380" y="254" text-anchor="middle">can you</text>
-  <text class="t-q" x="380" y="271" text-anchor="middle">randomise?</text>
-
-  <rect x="475" y="96" width="350" height="120" class="node"/>
-  <rect x="475" y="96" width="14" height="120" class="key" fill="url(#mx-v)"/>
-  <text class="t-title" x="511" y="126">Experimentation</text>
-  <text class="t-give" x="511" y="147">you control assignment</text>
-  <text class="t-sub" x="511" y="174">A/B · switchback · power</text>
-  <text class="t-sub" x="511" y="194">sequential tests · HTE</text>
-
-  <rect x="475" y="300" width="350" height="120" class="node"/>
-  <rect x="475" y="300" width="14" height="120" class="key" fill="url(#mx-x)"/>
-  <text class="t-title" x="511" y="330">Causal Inference</text>
-  <text class="t-give" x="511" y="351">assignment already happened</text>
-  <text class="t-sub" x="511" y="378">synthetic control · DiD</text>
-  <text class="t-sub" x="511" y="398">matching · IV · ITS</text>
-
-  <rect x="475" y="520" width="350" height="120" class="node"/>
-  <rect x="475" y="520" width="14" height="120" class="key" fill="url(#mx-d)"/>
-  <text class="t-title" x="511" y="550">Statistical Modeling</text>
-  <text class="t-sub" x="511" y="573">regression · forecasting</text>
-  <text class="t-sub" x="511" y="593">simulation · optimization</text>
-  <text class="t-sub" x="511" y="613">ML · uplift models</text>
-
-  <ellipse cx="1070" cy="258" rx="90" ry="46" class="sel"/>
-  <text class="t-title" x="1070" y="254" text-anchor="middle">Decision</text>
-  <text class="t-sub" x="1070" y="274" text-anchor="middle">ship · kill · reallocate</text>
-
-  <line x1="250" y1="259" x2="300" y2="259" class="path" marker-end="url(#m)"/>
-  <text class="t-note" x="275" y="251" text-anchor="middle">hypothesis</text>
-
-  <polyline points="380,208 380,156 473,156" class="path" marker-end="url(#m)"/>
-  <text class="t-edge" x="390" y="190">yes</text>
-  <polyline points="380,308 380,360 473,360" class="path" marker-end="url(#m)"/>
-  <text class="t-edge" x="390" y="330">no</text>
-
-  <polyline points="825,156 940,156 940,258" class="path"/>
-  <polyline points="825,360 940,360 940,258" class="path"/>
-  <line x1="940" y1="258" x2="978" y2="258" class="path" marker-end="url(#m)"/>
-  <text class="t-edge" x="901" y="148" text-anchor="middle">effect size</text>
-  <text class="t-edge" x="901" y="352" text-anchor="middle">effect size</text>
-
-  <line x1="620" y1="520" x2="620" y2="446" class="feed" marker-end="url(#m)"/>
-  <text class="t-note" x="634" y="486">supplies estimators</text>
-
-  <polyline points="825,580 1030,580 1030,306" class="path" marker-end="url(#m)"/>
-  <text class="t-note" x="1020" y="600" text-anchor="end">automates the decision</text>
-
-  <rect x="40" y="-100" width="1120" height="62" class="band"/>
-  <rect x="40" y="-100" width="14" height="62" class="key" style="fill:var(--paper)"/>
-  <text class="t-title" x="80" y="-62">Knowledge Layer</text>
-  <text class="t-sub" x="350" y="-72">knowledge repo &#183; one searchable entry per question &#183; losses written up like wins</text>
-  <text class="t-sub" x="350" y="-50">prior store &#183; per-metric effect distribution &#183; what a realistic MDE actually is</text>
-  <text class="t-note" x="1158" y="-110" text-anchor="end">written by every decision, read before the next question</text>
-
-  <polyline points="1070,212 1070,-36" class="feed" marker-end="url(#m)"/>
-  <text class="t-note" x="1084" y="120">what we learned</text>
-  <polyline points="140,-36 140,182" class="feed" marker-end="url(#m)"/>
-  <text class="t-note" x="154" y="-14">what we already believe</text>
-  <text class="t-note" x="400" y="-14" text-anchor="middle">what ships changes the data</text>
-  <line x1="760" y1="-36" x2="760" y2="58" class="feed" marker-end="url(#m)"/>
-  <text class="t-note" x="746" y="-14" text-anchor="end">priors: sizing and shrinkage</text>
-
-  <rect x="40" y="700" width="1120" height="62" class="band"/>
-  <rect x="40" y="700" width="14" height="62" class="key" style="fill:var(--ink)"/>
-  <text class="t-title" x="80" y="738">Measurement Framework</text>
-  <text class="t-sub" x="350" y="728">north-star &amp; core metrics · event instrumentation</text>
-  <text class="t-sub" x="350" y="750">source-of-truth reporting · the definition of success</text>
-  <line x1="140" y1="700" x2="140" y2="668" class="feed" marker-end="url(#m)"/>
-  <line x1="450" y1="700" x2="450" y2="668" class="feed" marker-end="url(#m)"/>
-  <line x1="760" y1="700" x2="760" y2="668" class="feed" marker-end="url(#m)"/>
-  <text class="t-note" x="1158" y="688" text-anchor="end">consumed by every box above</text>
-  <g class="co"><circle cx="40" cy="184" r="11"/><text x="40" y="188" text-anchor="middle">1</text></g>
-  <g class="co"><circle cx="380" cy="196" r="11"/><text x="380" y="200" text-anchor="middle">2</text></g>
-  <g class="co"><circle cx="475" cy="96" r="11"/><text x="475" y="100" text-anchor="middle">3</text></g>
-  <g class="co"><circle cx="475" cy="300" r="11"/><text x="475" y="304" text-anchor="middle">4</text></g>
-  <g class="co"><circle cx="475" cy="520" r="11"/><text x="475" y="524" text-anchor="middle">5</text></g>
-  <g class="co"><circle cx="1070" cy="212" r="11"/><text x="1070" y="216" text-anchor="middle">6</text></g>
-  <g class="co"><circle cx="40" cy="-100" r="11"/><text x="40" y="-96" text-anchor="middle">7</text></g>
-  <g class="co"><circle cx="40" cy="700" r="11"/><text x="40" y="704" text-anchor="middle">8</text></g>
-</svg>
+<div class="band" id="the-map">
+  <div class="plate mapplate">
+    <figure>
+      <div class="dw"><svg viewBox="-1 -1 1002 722" class="tv" role="img" aria-label="The method map. Routing, the skill routing-questions, sends a question through three doors and the spine to a brief or to one of six exits. Three method positions write briefs: description (forming-hypotheses: the analysis brief for a product analytics notebook, the dashboard brief for a BI tool), causation (designing-experiments: the pre-registration for an experimentation platform; choosing-causal-designs: the design brief for a causal inference notebook) and prediction (building-models: the forecast brief for a forecasting notebook, the scenario brief for a planning model, the model brief for an ML platform or bluML). Every brief stands on the measurement floor, where defining-metrics writes the floor brief for a semantic layer or tracking plan. Every result comes back to the knowledge ceiling, where checking-results runs the return desk and files into the knowledge base and prior store that the next lookup reads."><defs><marker id="mw-ah" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="ink"/></marker><pattern id="mw-desc" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="ink"/></pattern><pattern id="mw-exp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="ink"/></pattern><pattern id="mw-pred" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="ink"/></pattern><pattern id="mw-cau" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="inkl"/></pattern></defs><rect class="bx" x="0" y="0" width="1000" height="70"/><rect class="g-ceil" x="0" y="0" width="14" height="70"/><text class="tt" x="30" y="27">The knowledge ceiling</text><a href="../skills/checking-results/" target="_blank" rel="noopener"><text class="sk" x="30" y="52">checking-results</text></a><text class="b" x="300" y="27">Return desk</text><text class="dm" x="300" y="45">each result held to its brief, then filed as a belief,</text><text class="dm" x="300" y="60">a knowledge entry and a prior record</text><text class="tl" x="984" y="27" text-anchor="end">files into</text><text class="tk" x="984" y="45" text-anchor="end">knowledge base, prior store</text><text class="tl" x="735" y="116">the team's tools</text><rect class="bx" x="300" y="132" width="380" height="124"/><rect class="g-pat" x="300" y="132" width="14" height="124" fill="url(#mw-desc)"/><text class="tt" x="328" y="156">Description</text><a href="../skills/forming-hypotheses/" target="_blank" rel="noopener"><text class="sk" x="328" y="182">forming-hypotheses</text></a><rect class="g-pat" x="328" y="204" width="12" height="12" fill="url(#mw-desc)"/><text class="b" x="348" y="214">Analysis brief</text><rect class="g-pat" x="328" y="228" width="12" height="12" fill="url(#mw-desc)"/><text class="b" x="348" y="238">Dashboard brief</text><rect class="bx" x="300" y="274" width="380" height="154"/><rect class="g-pat" x="300" y="274" width="14" height="154" fill="url(#mw-exp)"/><text class="tt" x="328" y="298">Causation</text><a href="../skills/designing-experiments/" target="_blank" rel="noopener"><text class="sk" x="328" y="324">designing-experiments</text></a><rect class="g-pat" x="328" y="346" width="12" height="12" fill="url(#mw-exp)"/><text class="b" x="348" y="356">Pre-registration</text><a href="../skills/choosing-causal-designs/" target="_blank" rel="noopener"><text class="sk" x="328" y="378">choosing-causal-designs</text></a><rect class="g-pat" x="328" y="400" width="12" height="12" fill="url(#mw-cau)"/><text class="b" x="348" y="410">Design brief</text><rect class="bx" x="300" y="446" width="380" height="148"/><rect class="g-pat" x="300" y="446" width="14" height="148" fill="url(#mw-pred)"/><text class="tt" x="328" y="470">Prediction</text><a href="../skills/building-models/" target="_blank" rel="noopener"><text class="sk" x="328" y="496">building-models</text></a><rect class="g-pat" x="328" y="518" width="12" height="12" fill="url(#mw-pred)"/><text class="b" x="348" y="528">Forecast brief</text><rect class="g-pat" x="328" y="542" width="12" height="12" fill="url(#mw-pred)"/><text class="b" x="348" y="552">Scenario brief</text><rect class="g-pat" x="328" y="566" width="12" height="12" fill="url(#mw-pred)"/><text class="b" x="348" y="576">Model brief</text><path class="lk" marker-end="url(#mw-ah)" d="M500 210H732"/><rect class="bx" x="735" y="197" width="235" height="26"/><text class="tk" x="745" y="214">product analytics notebook</text><path class="lk" marker-end="url(#mw-ah)" d="M500 234H732"/><rect class="bx" x="735" y="221" width="235" height="26"/><text class="tk" x="745" y="238">BI tool, owned by data engineering</text><path class="lk" marker-end="url(#mw-ah)" d="M500 352H732"/><rect class="bx" x="735" y="339" width="235" height="26"/><text class="tk" x="745" y="356">experimentation platform</text><path class="lk" marker-end="url(#mw-ah)" d="M500 406H732"/><rect class="bx" x="735" y="393" width="235" height="26"/><text class="tk" x="745" y="410">causal inference notebook</text><path class="lk" marker-end="url(#mw-ah)" d="M500 524H732"/><rect class="bx" x="735" y="511" width="235" height="26"/><text class="tk" x="745" y="528">forecasting notebook</text><path class="lk" marker-end="url(#mw-ah)" d="M500 548H732"/><rect class="bx" x="735" y="535" width="235" height="26"/><text class="tk" x="745" y="552">planning model</text><path class="lk" marker-end="url(#mw-ah)" d="M500 572H732"/><rect class="bx" x="735" y="559" width="235" height="26"/><text class="tk" x="745" y="576">ML platform, or bluML</text><path class="lk" d="M970 210H986"/><path class="lk" d="M970 234H986"/><path class="lk" d="M970 352H986"/><path class="lk" d="M970 406H986"/><path class="lk" d="M970 524H986"/><path class="lk" d="M970 548H986"/><path class="lk" d="M970 572H986"/><path class="lk" marker-end="url(#mw-ah)" d="M986 572V73"/><text class="mo" x="978" y="100" text-anchor="end">results come back</text><rect class="bx" x="0" y="150" width="230" height="150"/><rect class="g-ceil" x="0" y="150" width="14" height="150"/><path class="lk" d="M0 225.0H14"/><text class="tt" x="28" y="176">Routing</text><a href="../skills/routing-questions/" target="_blank" rel="noopener"><text class="sk" x="28" y="200">routing-questions</text></a><text class="dm" x="28" y="228">three doors · the spine</text><text class="dm" x="28" y="245">the route record</text><text class="dm" x="28" y="262">a brief, or an exit</text><path class="lk" d="M230 210H262"/><path class="lk" d="M262 162V476"/><path class="lk" marker-end="url(#mw-ah)" d="M262 162H297"/><path class="lk" marker-end="url(#mw-ah)" d="M262 304H297"/><path class="lk" marker-end="url(#mw-ah)" d="M262 476H297"/><path class="ds" marker-end="url(#mw-ah)" d="M60 70V147"/><text class="mo" x="70" y="104">the lookup reads</text><text class="mo" x="70" y="118">what was filed</text><path class="lg" marker-end="url(#mw-ah)" d="M115 300V331"/><rect class="bxe" x="0" y="334" width="230" height="92"/><text class="b" x="14" y="356">six exits, no tool</text><text class="dm" x="14" y="376">backlog · send the link · noise</text><text class="dm" x="14" y="392">too small to test · send back</text><text class="dm" x="14" y="408">no defensible number</text><rect class="bx" x="0" y="650" width="1000" height="70"/><rect class="g-floor" x="0" y="650" width="14" height="70"/><text class="tt" x="30" y="677">The measurement floor</text><a href="../skills/defining-metrics/" target="_blank" rel="noopener"><text class="sk" x="30" y="702">defining-metrics</text></a><rect class="g-floor" x="300" y="667" width="12" height="12"/><text class="b" x="320" y="677">Floor brief</text><text class="dm" x="300" y="695">a metric as a computation, a source of truth,</text><text class="dm" x="300" y="710">a dated status, and how it will be gamed</text><text class="tl" x="984" y="677" text-anchor="end">the team's tool</text><text class="tk" x="984" y="695" text-anchor="end">semantic layer, tracking plan</text><path class="lk" marker-end="url(#mw-ah)" d="M246 280V647"/><text class="mo" x="254" y="638">not trusted</text><path class="ds" marker-end="url(#mw-ah)" d="M410 650V597"/><path class="ds" marker-end="url(#mw-ah)" d="M550 650V597"/><text class="mo" x="560" y="628">every brief stands on it</text></svg></div>
+      <div class="dn"><svg viewBox="-1 -1 362 1052" class="tv" role="img" aria-label="The method map. Routing, the skill routing-questions, sends a question through three doors and the spine to a brief or to one of six exits. Three method positions write briefs: description (forming-hypotheses: the analysis brief for a product analytics notebook, the dashboard brief for a BI tool), causation (designing-experiments: the pre-registration for an experimentation platform; choosing-causal-designs: the design brief for a causal inference notebook) and prediction (building-models: the forecast brief for a forecasting notebook, the scenario brief for a planning model, the model brief for an ML platform or bluML). Every brief stands on the measurement floor, where defining-metrics writes the floor brief for a semantic layer or tracking plan. Every result comes back to the knowledge ceiling, where checking-results runs the return desk and files into the knowledge base and prior store that the next lookup reads."><defs><marker id="mn-ah" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="ink"/></marker><pattern id="mn-desc" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="ink"/></pattern><pattern id="mn-exp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="ink"/></pattern><pattern id="mn-pred" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="ink"/></pattern><pattern id="mn-cau" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="inkl"/></pattern></defs><rect class="bx" x="0" y="0" width="360" height="112"/><rect class="g-ceil" x="0" y="0" width="12" height="112"/><text class="tt" x="24" y="22">The knowledge ceiling</text><a href="../skills/checking-results/" target="_blank" rel="noopener"><text class="sk" x="24" y="44">checking-results</text></a><text class="dm" x="24" y="64">the return desk: each result held to its</text><text class="dm" x="24" y="79">brief, then filed as a belief, a knowledge</text><text class="dm" x="24" y="94">entry and a prior record</text><rect class="bx" x="44" y="156" width="272" height="84"/><rect class="g-ceil" x="44" y="156" width="12" height="84"/><path class="lk" d="M44 198.0H56"/><text class="tt" x="68" y="178">Routing</text><a href="../skills/routing-questions/" target="_blank" rel="noopener"><text class="sk" x="68" y="200">routing-questions</text></a><text class="dm" x="68" y="222">three doors · the spine · the route record</text><path class="ds" marker-end="url(#mn-ah)" d="M22 112V198H41"/><text class="mo" x="30" y="134">the lookup reads what was filed</text><path class="lg" marker-end="url(#mn-ah)" d="M180.0 240V261"/><rect class="bxe" x="44" y="264" width="272" height="58"/><text class="b" x="58" y="284">or six exits, no tool</text><text class="dm" x="58" y="301">backlog · send the link · noise · too small</text><text class="dm" x="58" y="316">to test · send back · no defensible number</text><path class="lk" d="M44 218H22"/><rect class="bx" x="44" y="352" width="272" height="142"/><rect class="g-pat" x="44" y="352" width="12" height="142" fill="url(#mn-desc)"/><text class="tt" x="68" y="374">Description</text><a href="../skills/forming-hypotheses/" target="_blank" rel="noopener"><text class="sk" x="68" y="396">forming-hypotheses</text></a><rect class="g-pat" x="68" y="410" width="12" height="12" fill="url(#mn-desc)"/><text class="b" x="88" y="420">Analysis brief</text><text class="tk" x="88" y="436">for the product analytics notebook</text><rect class="g-pat" x="68" y="450" width="12" height="12" fill="url(#mn-desc)"/><text class="b" x="88" y="460">Dashboard brief</text><text class="tk" x="88" y="476">for the BI tool, owned by data engineering</text><path class="lk" marker-end="url(#mn-ah)" d="M22 374H41"/><rect class="bx" x="44" y="510" width="272" height="168"/><rect class="g-pat" x="44" y="510" width="12" height="168" fill="url(#mn-exp)"/><text class="tt" x="68" y="532">Causation</text><a href="../skills/designing-experiments/" target="_blank" rel="noopener"><text class="sk" x="68" y="554">designing-experiments</text></a><rect class="g-pat" x="68" y="568" width="12" height="12" fill="url(#mn-exp)"/><text class="b" x="88" y="578">Pre-registration</text><text class="tk" x="88" y="594">for the experimentation platform</text><a href="../skills/choosing-causal-designs/" target="_blank" rel="noopener"><text class="sk" x="68" y="620">choosing-causal-designs</text></a><rect class="g-pat" x="68" y="634" width="12" height="12" fill="url(#mn-cau)"/><text class="b" x="88" y="644">Design brief</text><text class="tk" x="88" y="660">for the causal inference notebook</text><path class="lk" marker-end="url(#mn-ah)" d="M22 532H41"/><rect class="bx" x="44" y="694" width="272" height="182"/><rect class="g-pat" x="44" y="694" width="12" height="182" fill="url(#mn-pred)"/><text class="tt" x="68" y="716">Prediction</text><a href="../skills/building-models/" target="_blank" rel="noopener"><text class="sk" x="68" y="738">building-models</text></a><rect class="g-pat" x="68" y="752" width="12" height="12" fill="url(#mn-pred)"/><text class="b" x="88" y="762">Forecast brief</text><text class="tk" x="88" y="778">for the forecasting notebook</text><rect class="g-pat" x="68" y="792" width="12" height="12" fill="url(#mn-pred)"/><text class="b" x="88" y="802">Scenario brief</text><text class="tk" x="88" y="818">for the planning model</text><rect class="g-pat" x="68" y="832" width="12" height="12" fill="url(#mn-pred)"/><text class="b" x="88" y="842">Model brief</text><text class="tk" x="88" y="858">for the ML platform, or bluML</text><path class="lk" marker-end="url(#mn-ah)" d="M22 716H41"/><path class="lk" d="M22 218V716"/><path class="lk" marker-end="url(#mn-ah)" d="M316 846H346V115"/><text class="mo" x="338" y="494.0" text-anchor="middle" transform="rotate(-90 338 494.0)">results come back</text><path class="ds" marker-end="url(#mn-ah)" d="M180.0 922V879"/><text class="mo" x="188.0" y="912">every brief stands on it</text><rect class="bx" x="0" y="922" width="360" height="128"/><rect class="g-floor" x="0" y="922" width="12" height="128"/><text class="tt" x="24" y="944">The measurement floor</text><a href="../skills/defining-metrics/" target="_blank" rel="noopener"><text class="sk" x="24" y="966">defining-metrics</text></a><rect class="g-floor" x="24" y="980" width="12" height="12"/><text class="b" x="44" y="990">Floor brief</text><text class="tk" x="44" y="1006">for the semantic layer, tracking plan</text><text class="dm" x="24" y="1026">a metric as a computation, a source of truth,</text><text class="dm" x="24" y="1041">a dated status, and how it will be gamed</text></svg></div>
+      <figcaption>Each skill name is a link. The tools are named by kind, never by vendor: a team's stack profile, kept in its own files, names its own tool for each kind, and a brief names that tool. gallop writes the briefs and the return desk; the tools do the computing.</figcaption>
     </figure>
   </div>
-</section>
+</div>
 
-<section class="win" id="legend">
-  <div class="bar"><span class="close"></span><h2>2 · the legend</h2></div>
-  <div class="body">
-    <h3 class="sec">The eight objects, and what each one produces</h3>
-    <p class="intro">The map has six labelled objects, one decision point, two kinds of arrow, and two bands. Read left to right and you are following the life of a single question. Read top to bottom and you are moving down a stack: a memory runs across the top, the main path sits in the middle, a support layer sits under it, and a foundation sits under that.</p>
-    <ol class="callouts">
-      <li><span class="n">1</span><div><h4>Exploratory analytics</h4><p>Deep dives, funnels, segmentation, retention, root cause, opportunity sizing. The box states its own question: <span class='q'>what is happening?</span></p><p class="prod"><span>produces</span><b>A hypothesis worth testing.</b></p></div></li>
-      <li><span class="n">2</span><div><h4>Can you randomise?</h4><p>The only diamond on the map, so the only true fork. Everything upstream is one path; everything downstream splits on this answer.</p><p class="prod"><span>produces</span><b>A routing decision: yes or no.</b></p></div></li>
-      <li><span class="n">3</span><div><h4>Experimentation</h4><p>The one box where you decide who is treated, so the comparison is built before the data exists. Power it before launch, not after.</p><p class="prod"><span>produces</span><b>An effect size.</b></p></div></li>
-      <li><span class="n">4</span><div><h4>Causal inference</h4><p>A launch, a policy or a region already decided who was treated. The design recovers a comparison the data does not hand you, and states the assumption it cannot test.</p><p class="prod"><span>produces</span><b>An effect size.</b></p></div></li>
-      <li><span class="n">5</span><div><h4>Statistical modeling</h4><p>Forecasts, rankings, allocations, and the estimators the causal designs run on: below the main path, not on it.</p><p class="prod"><span>produces</span><b>Estimators, and automated decisions.</b></p></div></li>
-      <li><span class="n">6</span><div><h4>Decision</h4><p>Ship, kill, reallocate. An ellipse because it is a terminal state, not another activity.</p><p class="prod"><span>produces</span><b>A change to the product, and new data.</b></p></div></li>
-      <li><span class="n">7</span><div><h4>Knowledge layer</h4><p>Two halves. The knowledge repo is prose: one entry per question, holding the design, the number, the decision and what you would do differently. The prior store is a table: for each metric, the distribution of effects the last hundred tests produced. Not a stage; a memory, and the only object on the map that gets more valuable the longer a team runs it.</p><p class="prod"><span>produces</span><b>A prior, a realistic MDE, and a question you do not have to ask again.</b></p></div></li>
-      <li><span class="n">8</span><div><h4>Measurement framework</h4><p>The band underneath everything: north-star and core metrics, event instrumentation, the source of truth, the definition of success.</p><p class="prod"><span>produces</span><b>A number the rest of the map can stand on.</b></p></div></li>
-    </ol>
-  </div>
-</section>
+<div class="band" id="positions">
+  <div class="secthead"><p class="lab">Six positions, seven skills</p><a class="small" href="../skills/" target="_blank" rel="noopener">Browse the skills &rarr;</a></div>
+  <div class="scrollx" role="region" aria-label="The six positions" tabindex="0"><table class="ptab2"><thead><tr><th>Position</th><th>Asks</th><th>Skill</th><th>Writes</th><th>Hands back</th></tr></thead><tbody><tr><td data-h="Position"><span class="gl"><span class="pg pg-route" aria-hidden="true"></span>Routing</span></td><td data-h="Asks">Who decides what, what is already known, whether the metric can be trusted, and which method the question needs</td><td data-h="Skill"><a class="mk" href="../skills/routing-questions/" target="_blank" rel="noopener">routing-questions</a></td><td data-h="Writes"><ul><li><b>The route record</b>, <span class="k">in the team's issue tracker</span></li></ul></td><td data-h="Hands back">A route record, and the brief to write or the exit to take</td></tr><tr><td data-h="Position"><span class="gl"><span class="pg pg-floor" aria-hidden="true"></span>The measurement floor</span></td><td data-h="Asks">Whether a number can be trusted: its computation, its source of truth, its status on a date</td><td data-h="Skill"><a class="mk" href="../skills/defining-metrics/" target="_blank" rel="noopener">defining-metrics</a></td><td data-h="Writes"><ul><li><b>Floor brief</b>, <span class="k">for the semantic layer, tracking plan</span></li></ul></td><td data-h="Hands back">A metric with a dated status; the parked question resumes</td></tr><tr><td data-h="Position"><span class="gl"><span class="pg pg-desc" aria-hidden="true"></span>Description</span></td><td data-h="Asks">What happened, where, and how big</td><td data-h="Skill"><a class="mk" href="../skills/forming-hypotheses/" target="_blank" rel="noopener">forming-hypotheses</a></td><td data-h="Writes"><ul><li><b>Analysis brief</b>, <span class="k">for the product analytics notebook</span></li><li><b>Dashboard brief</b>, <span class="k">for the BI tool, owned by data engineering</span></li></ul></td><td data-h="Hands back">A localised, sized hypothesis, never an effect</td></tr><tr><td data-h="Position"><span class="gl"><span class="pg pg-exp" aria-hidden="true"></span>Causation</span></td><td data-h="Asks">Did this change cause that</td><td data-h="Skill"><a class="mk" href="../skills/designing-experiments/" target="_blank" rel="noopener">designing-experiments</a><a class="mk" href="../skills/choosing-causal-designs/" target="_blank" rel="noopener">choosing-causal-designs</a></td><td data-h="Writes"><ul><li><b>Pre-registration</b>, <span class="k">for the experimentation platform</span></li><li><b>Design brief</b>, <span class="k">for the causal inference notebook</span></li></ul></td><td data-h="Hands back">An effect with its interval and the assumptions it rests on, or no defensible number</td></tr><tr><td data-h="Position"><span class="gl"><span class="pg pg-pred" aria-hidden="true"></span>Prediction</span></td><td data-h="Asks">What will happen, and who gets what</td><td data-h="Skill"><a class="mk" href="../skills/building-models/" target="_blank" rel="noopener">building-models</a></td><td data-h="Writes"><ul><li><b>Forecast brief</b>, <span class="k">for the forecasting notebook</span></li><li><b>Scenario brief</b>, <span class="k">for the planning model</span></li><li><b>Model brief</b>, <span class="k">for the ML platform, or bluML</span></li></ul></td><td data-h="Hands back">A forecast, a plan's range, or a model and the test that measures its impact</td></tr><tr><td data-h="Position"><span class="gl"><span class="pg pg-ceil" aria-hidden="true"></span>The knowledge ceiling</span></td><td data-h="Asks">Did the result meet its brief, and what did it teach</td><td data-h="Skill"><a class="mk" href="../skills/checking-results/" target="_blank" rel="noopener">checking-results</a></td><td data-h="Writes"><ul><li><b>Return desk</b>, <span class="k">for the knowledge base, prior store</span></li></ul></td><td data-h="Hands back">A belief, a knowledge entry and a prior record, which the next lookup reads</td></tr></tbody></table></div>
+</div>
 
-<section class="win" id="inside-the-box">
-  <div class="bar"><span class="close"></span><h2>3 · inside the box</h2></div>
-  <div class="body">
-    <h3 class="sec">What is inside the experimentation box</h3>
-    <p class="intro">The map draws experimentation as one rectangle, which is honest at two tests a quarter and misleading at two hundred. The rectangle contains six steps, and five of them have a way of handing back a wrong number without the report looking any different. An experimentation platform is the thing that makes those five steps configuration instead of craft, and the reason mature teams describe themselves as running a learning system rather than running tests.</p>
-
-    <figure class="dg"><svg viewBox="0 0 1200 342" role="img" aria-label="The experiment lifecycle: idea, design, assignment, logging, analysis, decision, running left to right. A knowledge layer band across the top supplies priors to design and shrinkage to analysis, and is written back to by the decision. A dashed container marks design through analysis as the part a platform automates.">
-  <defs>
-    <marker id="m2" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"
-      markerUnits="userSpaceOnUse"><polygon points="0,0 9,4 0,8" class="head"/></marker>
-  </defs>
-
-  <rect x="40" y="20" width="1120" height="62" class="band"/>
-  <rect x="40" y="20" width="14" height="62" class="key" style="fill:var(--paper)"/>
-  <text class="t-title" x="80" y="58">Knowledge Layer</text>
-  <text class="t-sub" x="350" y="48">prior store &#183; what this metric has actually done, over the last hundred tests</text>
-  <text class="t-sub" x="350" y="70">knowledge repo &#183; what was already tried, and what it taught</text>
-
-  <rect x="233" y="140" width="734" height="166" class="cont"/>
-  <text class="t-edge" x="233" y="326">what the platform automates</text>
-
-  <rect x="61" y="170" width="158" height="120" class="node"/>
-  <text class="t-title" x="75" y="198">Idea</text>
-  <text class="t-sub" x="75" y="224">Problem &#183; Mechanism</text>
-  <text class="t-sub" x="75" y="244">Metric &#183; Prior</text>
-  <text class="t-give" x="75" y="272">mechanism, not a guess</text>
-  <rect x="245" y="170" width="158" height="120" class="node"/>
-  <text class="t-title" x="259" y="198">Design</text>
-  <text class="t-sub" x="259" y="224">MDE &#183; duration</text>
-  <text class="t-sub" x="259" y="244">power &#183; guardrails</text>
-  <text class="t-give" x="259" y="272">sized from the priors</text>
-  <rect x="429" y="170" width="158" height="120" class="node"/>
-  <text class="t-title" x="443" y="198">Assignment</text>
-  <text class="t-sub" x="443" y="224">flags &#183; randomiser</text>
-  <text class="t-sub" x="443" y="244">holdouts &#183; layers</text>
-  <text class="t-give" x="443" y="272">one test per surface</text>
-  <rect x="613" y="170" width="158" height="120" class="node"/>
-  <text class="t-title" x="627" y="198">Logging</text>
-  <text class="t-sub" x="627" y="224">exposure events</text>
-  <text class="t-sub" x="627" y="244">did this user see B?</text>
-  <text class="t-give" x="627" y="272">the most common bug</text>
-  <rect x="797" y="170" width="158" height="120" class="node"/>
-  <text class="t-title" x="811" y="198">Analysis</text>
-  <text class="t-sub" x="811" y="224">CUPED &#183; SRM &#183; CATE</text>
-  <text class="t-sub" x="811" y="244">sequential p-values</text>
-  <text class="t-give" x="811" y="272">shrunk toward the prior</text>
-  <rect x="981" y="170" width="158" height="120" class="node"/>
-  <text class="t-title" x="995" y="198">Decision</text>
-  <text class="t-sub" x="995" y="224">ship &#183; kill</text>
-  <text class="t-sub" x="995" y="244">guardrail rollback</text>
-  <text class="t-give" x="995" y="272">a rollback is a result</text>
-
-  <line x1="219" y1="230" x2="243" y2="230" class="path" marker-end="url(#m2)"/>
-  <line x1="403" y1="230" x2="427" y2="230" class="path" marker-end="url(#m2)"/>
-  <line x1="587" y1="230" x2="611" y2="230" class="path" marker-end="url(#m2)"/>
-  <line x1="771" y1="230" x2="795" y2="230" class="path" marker-end="url(#m2)"/>
-  <line x1="955" y1="230" x2="979" y2="230" class="path" marker-end="url(#m2)"/>
-
-  <line x1="324" y1="84" x2="324" y2="168" class="feed" marker-end="url(#m2)"/>
-  <text class="t-note" x="338" y="112">prior &#183; MDE</text>
-  <line x1="876" y1="84" x2="876" y2="168" class="feed" marker-end="url(#m2)"/>
-  <text class="t-note" x="890" y="112">shrinkage</text>
-  <line x1="1060" y1="168" x2="1060" y2="84" class="feed" marker-end="url(#m2)"/>
-  <text class="t-note" x="1074" y="112">what it taught</text>
-</svg>
-      <figcaption>The chain runs left to right. The knowledge layer feeds it twice and is written by it once, which is the whole difference between a team that runs tests and a team that accumulates. The dashed container marks what a mature platform does for you: sizing, assignment, logging and analysis are configuration rather than judgment, and the two steps outside it are the two nobody can automate.</figcaption>
-    </figure>
-
-    <h4 class="modlab">Where each step breaks</h4>
-    <div class="prose">
-      <p>Each of the six steps has its own way of handing back a wrong number, and the corrections are the
-      skills, not the map. <a href="../skills/designing-experiments/" target="_blank" rel="noopener"><b>designing-experiments</b></a> covers
-      the four choices that cannot be repaired after launch, with the MDE taken from the prior store.
-      <a href="../skills/reading-experiments/" target="_blank" rel="noopener"><b>reading-experiments</b></a> covers whether the result is a
-      result: SRM, exposure, the sequential bound, CUPED, shrinkage.</p>
-    </div>
-  </div>
-</section>
-
-<section class="win" id="day-to-day">
-  <div class="bar"><span class="close"></span><h2>4 · day to day</h2></div>
-  <div class="body">
-    <h3 class="sec">Using the map day to day</h3>
-    <p class="intro">Search the knowledge layer before you scope anything. Either the question is settled and you
-    hand back the entry, or the prior store gives you the effect size this metric has historically moved by,
-    which is what turns the MDE from a wish into a number. The lookup costs a minute and the test costs a
-    sprint. Then route the question, and underneath all of it ask whether you trust the metric at all: if you
-    do not, the measurement framework is the actual work.</p>
-    <h4 class="modlab">Worked routings</h4>
-    <div class="scrollx">
-    <table class="route">
-      <thead><tr><th>The question as it arrives</th><th>Routes to</th><th>Why, and what you get back</th></tr></thead>
-      <tbody>
-        <tr><td class="q">"Mobile checkout conversion dropped four points last month. What happened?"</td><td>Exploratory analytics</td><td>Pure description, no intervention proposed. Funnel and segmentation work until the drop localises to a step, a platform, a cohort. Output is a hypothesis, which then enters the diamond.</td></tr>
-        <tr><td class="q">"Does the new one-page checkout increase completion?"</td><td>Experimentation</td><td>You control who sees which checkout, so randomise. Power the test before you launch it, not after. Output is an effect size with a confidence interval, and the decision is ship or kill.</td></tr>
-        <tr><td class="q">"We rolled the new pricing page out to all users in March. Did it help?"</td><td>Causal inference</td><td>Assignment already happened and it was not random; everyone got it at once. That is an interrupted time series, or DiD against a comparable unaffected market. Output is still an effect size, with assumptions you must state.</td></tr>
-        <tr><td class="q">"Users who enable notifications retain better. Should we push everyone to enable them?"</td><td>Experimentation</td><td>The trap case. The observed gap is self-selection, not effect: engaged users enable notifications. Randomise the prompt, not the outcome. If you truly cannot, matching or IV in the causal inference box, with the bias acknowledged.</td></tr>
-        <tr><td class="q">"Which of our twelve million users should get the win-back discount this week?"</td><td>Statistical modeling</td><td>A decision made repeatedly at volume, so it belongs to the automation arrow. An uplift model ranks who is moved by the discount, not who is likely to return anyway. Validate the model itself with an experiment.</td></tr>
-        <tr><td class="q">"Does the new courier bonus increase deliveries completed?"</td><td>Experimentation, redesigned</td><td>Randomising couriers is the obvious move and it is wrong: pay one courier more and they take the jobs a control courier would have taken, so the control group is treated through the back door and the effect looks larger than it is. Randomise time or city rather than people. Switchback or cluster, decided before launch, because no sample size fixes interference.</td></tr>
-        <tr><td class="q">"Didn't we try something like this two years ago?"</td><td>Knowledge layer</td><td>A lookup, not an analysis. The entry says what was tested, what the effect was, and what has changed since. If it predates the redesign it is a prior rather than an answer: it sharpens the next test, sets a realistic expectation, and stops the team arguing from memory.</td></tr>
-        <tr><td class="q">"Our activation number differs in two dashboards and nobody trusts either."</td><td>Measurement framework</td><td>Not a stage on the path, a foundation crack. Fix the definition of success and the source of truth first; every analysis built on top of it inherits the error invisibly.</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-</section>
-
-
+<div class="band" id="worked">
+  <div class="secthead"><p class="lab">Worked routings</p><p class="small">as routing-questions states them</p></div>
+  <div class="scrollx" role="region" aria-label="Worked routings" tabindex="0"><table class="wtab"><thead><tr><th>The question as it arrives</th><th>Door</th><th>Route</th><th>Why</th></tr></thead><tbody><tr><td class="q" data-h="The question">&ldquo;Mobile checkout conversion dropped four points. What happened?&rdquo;</td><td data-h="Door">B · metric moved</td><td data-h="Route"><span class="rt">analysis brief</span> <a class="mk" href="../skills/forming-hypotheses/" target="_blank" rel="noopener">forming-hypotheses</a></td><td data-h="Why">Pure what-happened, outside the usual swing. The floor first, then funnel and segment until it localises; a sized hypothesis comes back</td></tr><tr><td class="q" data-h="The question">&ldquo;Does the one-page checkout increase completion?&rdquo;</td><td data-h="Door">C · launch planned</td><td data-h="Route"><span class="rt">pre-registration</span> <a class="mk" href="../skills/designing-experiments/" target="_blank" rel="noopener">designing-experiments</a></td><td data-h="Why">You control who sees which checkout</td></tr><tr><td class="q" data-h="The question">&ldquo;We rolled new pricing to everyone in March. Did it help?&rdquo;</td><td data-h="Door">C · launch shipped</td><td data-h="Route"><span class="rt">design brief</span> <a class="mk" href="../skills/choosing-causal-designs/" target="_blank" rel="noopener">choosing-causal-designs</a></td><td data-h="Why">Assignment already happened, non-randomly</td></tr><tr><td class="q" data-h="The question">&ldquo;Users with notifications retain better. Push everyone to enable?&rdquo;</td><td data-h="Door">C · hypothesis</td><td data-h="Route"><span class="rt">pre-registration</span> <a class="mk" href="../skills/designing-experiments/" target="_blank" rel="noopener">designing-experiments</a></td><td data-h="Why">The trap case: the gap is self-selection, never the size; randomise the prompt, not the outcome</td></tr><tr><td class="q" data-h="The question">&ldquo;Which users get the win-back discount this week?&rdquo;</td><td data-h="Door">A · product question</td><td data-h="Route"><span class="rt">model brief</span> <a class="mk" href="../skills/building-models/" target="_blank" rel="noopener">building-models</a></td><td data-h="Why">Decided continuously at volume; uplift, not propensity; the impact is an experiment</td></tr><tr><td class="q" data-h="The question">&ldquo;Didn't we try this two years ago?&rdquo;</td><td data-h="Door">A · product question</td><td data-h="Route"><span class="rt">the lookup</span></td><td data-h="Why">An entry, or a prior. Not an analysis</td></tr><tr><td class="q" data-h="The question">&ldquo;Our activation number differs across two dashboards.&rdquo;</td><td data-h="Door">A · measurement request</td><td data-h="Route"><span class="rt">floor brief</span> <a class="mk" href="../skills/defining-metrics/" target="_blank" rel="noopener">defining-metrics</a></td><td data-h="Why">A foundation crack; everything above it inherits the error</td></tr><tr><td class="q" data-h="The question">&ldquo;What did the summer campaign do? It ran everywhere.&rdquo;</td><td data-h="Door">C · launch shipped</td><td data-h="Route"><span class="rt">exit: no defensible number</span></td><td data-h="Why">No comparison group. Say so; refer out; offer a holdout for the next one</td></tr><tr><td class="q" data-h="The question">&ldquo;Do users in cities use us differently than rural users?&rdquo;</td><td data-h="Door">A · product question</td><td data-h="Route"><span class="rt">the backlog</span></td><td data-h="Why">It came up in a meeting; nobody decides anything differently on the answer</td></tr><tr><td class="q" data-h="The question">&ldquo;How many trial signups will we get next quarter? The hiring plan is set on it.&rdquo;</td><td data-h="Door">A · product question</td><td data-h="Route"><span class="rt">forecast brief</span> <a class="mk" href="../skills/building-models/" target="_blank" rel="noopener">building-models</a></td><td data-h="Why">A forecast a plan rests on: a point and an interval under no change; step 4 is not asked</td></tr></tbody></table></div>
+</div>
 </main>
 
 <footer class="band cells foot">
   <div>
     <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
-    <p>Route the question before it becomes an analysis. Product data science as
-    agent skills.</p>
+    <p>Route the question, write the brief, file what it taught. Product data
+    science as agent skills.</p>
   </div>
   <div>
     <p class="lab">Read</p>
     <a href="../map/" target="_blank" rel="noopener">The method map</a>
     <a href="../routing/" target="_blank" rel="noopener">Routing</a>
-    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge layer</a>
+    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge ceiling</a>
     <a href="../loop/" target="_blank" rel="noopener">The loop</a>
   </div>
   <div>
@@ -482,19 +185,20 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
 </footer>
 
 <script>
-  (function () {
-    document.querySelectorAll(".fitctl").forEach(function (b) {
-      var fig = document.getElementById(b.getAttribute("aria-controls"));
-      if (!fig) return;
-      b.addEventListener("click", function () {
-        var fit = fig.classList.toggle("fit");
-        var label = fit ? "Show at actual size" : "Fit to screen";
-        b.classList.toggle("is-fit", fit);
-        b.setAttribute("title", label);
-        b.setAttribute("aria-label", label);
+  document.querySelectorAll(".snip .copy, .codecopy .copy").forEach(function (b) {
+    if (!navigator.clipboard) { b.hidden = true; return; }
+    b.addEventListener("click", function () {
+      var box = b.closest(".snip, .codecopy");
+      var pre = box.querySelector("pre").cloneNode(true);
+      pre.querySelectorAll(".p").forEach(function (g) { g.remove(); });
+      // a prompt snippet loses the space its glyph left; a code block keeps its indentation
+      var text = box.classList.contains("snip") ? pre.textContent.replace(/^ /gm, "") : pre.textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = "Copy"; }, 1600);
       });
     });
-  })();
+  });
   (function () {
     var nav = document.querySelector(".nav"), btn = nav && nav.querySelector(".menu");
     if (!btn) return;
@@ -506,6 +210,46 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
     nav.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
     });
+  })();
+  (function () {
+    // a link into a reference document lands on a collapsed block, which the
+    // browser scrolls to and leaves shut. Open the one being pointed at.
+    function openTarget() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === "DETAILS" && !el.open) {
+        el.open = true;
+        el.scrollIntoView();
+      }
+    }
+    addEventListener("hashchange", openTarget);
+    openTarget();
+  })();
+  (function () {
+    // the contents mark the section the reader is in: the last heading to have
+    // crossed the top of the viewport, rechecked on a frame rather than on
+    // every scroll event.
+    var rail = document.querySelector(".rail");
+    if (!rail) return;
+    var links = [].slice.call(rail.querySelectorAll("a"));
+    var heads = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    });
+    var queued = false;
+    function mark() {
+      queued = false;
+      var at = -1;   // above the first heading nothing is marked
+      for (var j = 0; j < heads.length; j++) {
+        if (heads[j] && heads[j].getBoundingClientRect().top <= 96) at = j;
+      }
+      links.forEach(function (a, k) {
+        if (k === at) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    addEventListener("scroll", function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, {passive: true});
+    mark();
   })();
   (function () {
     var root = document.documentElement;

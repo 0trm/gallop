@@ -1,65 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 560" role="group" aria-label="The skills placed on the method map: checking-results on the knowledge layer across the top, defining-metrics on the measurement framework across the bottom, routing-questions at the entry before the can-you-randomise diamond, designing-experiments on the experimentation box, choosing-causal-designs on the causal inference box, forming-hypotheses on the exploratory analytics box below routing, reached by the description exit and returning a hypothesis, and building-models on the statistical modeling box below the path, with a dashed arrow up into causal inference because modeling supplies its estimators.">
+<svg viewBox="-1 -1 1002 722" class="tv" role="img" aria-label="The method map. Routing, the skill routing-questions, sends a question through three doors and the spine to a brief or to one of six exits. Three method positions write briefs: description (forming-hypotheses: the analysis brief for a product analytics notebook, the dashboard brief for a BI tool), causation (designing-experiments: the pre-registration for an experimentation platform; choosing-causal-designs: the design brief for a causal inference notebook) and prediction (building-models: the forecast brief for a forecasting notebook, the scenario brief for a planning model, the model brief for an ML platform or bluML). Every brief stands on the measurement floor, where defining-metrics writes the floor brief for a semantic layer or tracking plan. Every result comes back to the knowledge ceiling, where checking-results runs the return desk and files into the knowledge base and prior store that the next lookup reads." xmlns="http://www.w3.org/2000/svg">
 <style>
-text{font-family:Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;fill:#FFFFFF}
-.dimt{fill:rgba(255,255,255,.55)}
-.t-title{font-size:14px;font-weight:600}
-.t-q{font-size:11.5px}
-.t-edge{font-family:"Courier Prime",ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;fill:rgba(255,255,255,.55)}
-.sk{font-family:"Courier Prime",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700}
-.ax{stroke:rgba(255,255,255,.34);fill:none;stroke-width:1}
-.dash{stroke-dasharray:4 3}
-.dot{fill:#FFFFFF}
-.node{fill:none;stroke:#FFFFFF;stroke-width:1}
+svg.tv{display:block;width:100%;height:auto}
+svg.tv text{font-family:Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;fill:#FFFFFF}
+svg.tv .b{font-weight:700}
+svg.tv .tt{font-size:13.5px;font-weight:700}
+svg.tv .tl{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;fill:rgba(255,255,255,.55)}
+svg.tv .zl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+svg.tv .dm,svg.tv .tk,svg.tv .nt{fill:rgba(255,255,255,.55)}
+svg.tv .tk{font-size:11px}
+svg.tv .nt{font-size:10.5px}
+svg.tv .mo{font-family:"Courier Prime",ui-monospace,Menlo,Consolas,monospace;font-size:11px}
+svg.tv .sk{font-family:"Courier Prime",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+svg.tv .ul{text-decoration:underline;text-underline-offset:3px}
+svg.tv .lg{stroke:rgba(255,255,255,.32);stroke-width:1;fill:none}
+svg.tv .lk{stroke:#FFFFFF;stroke-width:1;fill:none}
+svg.tv .ds{stroke:#FFFFFF;stroke-width:1;fill:none;stroke-dasharray:4 3}
+svg.tv .bx{fill:none;stroke:#FFFFFF;stroke-width:1}
+svg.tv .bxe{fill:none;stroke:#FFFFFF;stroke-width:1;stroke-dasharray:4 3}
+svg.tv .bxs{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.32);stroke-width:1}
+svg.tv .ink{fill:#FFFFFF}
+svg.tv .inkl{stroke:#FFFFFF;stroke-width:1;fill:none}
+svg.tv .g-floor{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:1}
+svg.tv .g-ceil{fill:none;stroke:#FFFFFF;stroke-width:1}
+svg.tv .g-pat{stroke:#FFFFFF;stroke-width:1}
+svg.tv a:hover .bx,svg.tv a:hover .bxe{fill:rgba(255,255,255,.07)}
+svg.tv a:hover .sk,svg.tv a:hover text.b{fill:rgba(255,255,255,.55)}
 </style>
-<defs><marker id="sm" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="dot"/></marker><pattern id="ph" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="dot"/></pattern><pattern id="pv" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="dot"/></pattern><pattern id="pd" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="dot"/></pattern><pattern id="px" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="ax"/></pattern></defs>
-<rect class="node" x="40" y="20" width="760" height="56"/>
-<rect class="node" x="40" y="20" width="12" height="56"/>
-<text x="64" y="44" class="t-title" text-anchor="start">Knowledge layer</text>
-<text x="64" y="64" class="dimt" text-anchor="start">the ceiling: what each decision taught, and the prior it left</text>
-<a href="https://0trm.dev/gallop/skills/checking-results/"><text class="sk" x="780" y="53" text-anchor="end">checking-results</text></a>
-<rect class="node" x="40" y="484" width="760" height="56"/>
-<rect class="dot" x="40" y="484" width="12" height="56"/>
-<text x="64" y="508" class="t-title" text-anchor="start">Measurement framework</text>
-<text x="64" y="528" class="dimt" text-anchor="start">the floor: the definition of success, and whether the number can be trusted</text>
-<a href="https://0trm.dev/gallop/skills/defining-metrics/"><text class="sk" x="780" y="517" text-anchor="end">defining-metrics</text></a>
-<rect class="node" x="40" y="168" width="260" height="108"/>
-<text x="64" y="196" class="t-title" text-anchor="start">Routing</text>
-<a href="https://0trm.dev/gallop/skills/routing-questions/"><text class="sk" x="64" y="220" text-anchor="start">routing-questions</text></a>
-<text x="64" y="240" class="dimt" text-anchor="start">one decision, one lookup,</text>
-<text x="64" y="258" class="dimt" text-anchor="start">three questions, one gate</text>
-<rect class="node" x="40" y="352" width="260" height="88"/>
-<rect class="node" x="40" y="352" width="12" height="88" style="fill:url(#ph)"/>
-<text x="64" y="380" class="t-title" text-anchor="start">Exploratory analytics</text>
-<a href="https://0trm.dev/gallop/skills/forming-hypotheses/"><text class="sk" x="64" y="404" text-anchor="start">forming-hypotheses</text></a>
-<text x="64" y="424" class="dimt" text-anchor="start">the question, localised and sized</text>
-<polygon class="node" points="356,222 420,182 484,222 420,262"/>
-<text x="420" y="218" class="t-q" text-anchor="middle">can you</text>
-<text x="420" y="233" class="t-q" text-anchor="middle">randomise?</text>
-<rect class="node" x="540" y="120" width="260" height="88"/>
-<rect class="node" x="540" y="120" width="12" height="88" style="fill:url(#pv)"/>
-<text x="564" y="148" class="t-title" text-anchor="start">Experimentation</text>
-<a href="https://0trm.dev/gallop/skills/designing-experiments/"><text class="sk" x="564" y="172" text-anchor="start">designing-experiments</text></a>
-<rect class="node" x="540" y="236" width="260" height="88"/>
-<rect class="node" x="540" y="236" width="12" height="88" style="fill:url(#px)"/>
-<text x="564" y="264" class="t-title" text-anchor="start">Causal inference</text>
-<a href="https://0trm.dev/gallop/skills/choosing-causal-designs/"><text class="sk" x="564" y="288" text-anchor="start">choosing-causal-designs</text></a>
-<text x="564" y="308" class="dimt" text-anchor="start">the comparison, recovered</text>
-<rect class="node" x="540" y="352" width="260" height="88"/>
-<rect class="node" x="540" y="352" width="12" height="88" style="fill:url(#pd)"/>
-<text x="564" y="380" class="t-title" text-anchor="start">Statistical modeling</text>
-<a href="https://0trm.dev/gallop/skills/building-models/"><text class="sk" x="564" y="404" text-anchor="start">building-models</text></a>
-<text x="564" y="424" class="dimt" text-anchor="start">the decision, made at volume</text>
-<path class="ax" marker-end="url(#sm)" d="M300 222H353"/>
-<path class="ax" marker-end="url(#sm)" d="M484 222H504Q512 222 512 214V172Q512 164 520 164H537"/>
-<path class="ax" marker-end="url(#sm)" d="M484 222H504Q512 222 512 230V272Q512 280 520 280H537"/>
-<text x="506" y="197" class="t-edge" text-anchor="end">yes</text>
-<text x="506" y="255" class="t-edge" text-anchor="end">no</text>
-<path class="ax dash" marker-end="url(#sm)" d="M420 76V179"/>
-<path class="ax dash" marker-end="url(#sm)" d="M420 484V265"/>
-<path class="ax dash" marker-end="url(#sm)" d="M670 208V233"/>
-<path class="ax dash" marker-end="url(#sm)" d="M670 352V327"/>
-<path class="ax" marker-end="url(#sm)" d="M120 276V349"/>
-<path class="ax dash" marker-end="url(#sm)" d="M220 352V279"/>
-<text x="112" y="318" class="t-edge" text-anchor="end">description</text>
-<text x="228" y="318" class="t-edge" text-anchor="start">hypothesis</text>
-</svg>
+<defs><marker id="md-ah" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="ink"/></marker><pattern id="md-desc" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="ink"/></pattern><pattern id="md-exp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="ink"/></pattern><pattern id="md-pred" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="ink"/></pattern><pattern id="md-cau" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="inkl"/></pattern></defs><rect class="bx" x="0" y="0" width="1000" height="70"/><rect class="g-ceil" x="0" y="0" width="14" height="70"/><text class="tt" x="30" y="27">The knowledge ceiling</text><text class="sk" x="30" y="52">checking-results</text><text class="b" x="300" y="27">Return desk</text><text class="dm" x="300" y="45">each result held to its brief, then filed as a belief,</text><text class="dm" x="300" y="60">a knowledge entry and a prior record</text><text class="tl" x="984" y="27" text-anchor="end">files into</text><text class="tk" x="984" y="45" text-anchor="end">knowledge base, prior store</text><text class="tl" x="735" y="116">the team's tools</text><rect class="bx" x="300" y="132" width="380" height="124"/><rect class="g-pat" x="300" y="132" width="14" height="124" fill="url(#md-desc)"/><text class="tt" x="328" y="156">Description</text><text class="sk" x="328" y="182">forming-hypotheses</text><rect class="g-pat" x="328" y="204" width="12" height="12" fill="url(#md-desc)"/><text class="b" x="348" y="214">Analysis brief</text><rect class="g-pat" x="328" y="228" width="12" height="12" fill="url(#md-desc)"/><text class="b" x="348" y="238">Dashboard brief</text><rect class="bx" x="300" y="274" width="380" height="154"/><rect class="g-pat" x="300" y="274" width="14" height="154" fill="url(#md-exp)"/><text class="tt" x="328" y="298">Causation</text><text class="sk" x="328" y="324">designing-experiments</text><rect class="g-pat" x="328" y="346" width="12" height="12" fill="url(#md-exp)"/><text class="b" x="348" y="356">Pre-registration</text><text class="sk" x="328" y="378">choosing-causal-designs</text><rect class="g-pat" x="328" y="400" width="12" height="12" fill="url(#md-cau)"/><text class="b" x="348" y="410">Design brief</text><rect class="bx" x="300" y="446" width="380" height="148"/><rect class="g-pat" x="300" y="446" width="14" height="148" fill="url(#md-pred)"/><text class="tt" x="328" y="470">Prediction</text><text class="sk" x="328" y="496">building-models</text><rect class="g-pat" x="328" y="518" width="12" height="12" fill="url(#md-pred)"/><text class="b" x="348" y="528">Forecast brief</text><rect class="g-pat" x="328" y="542" width="12" height="12" fill="url(#md-pred)"/><text class="b" x="348" y="552">Scenario brief</text><rect class="g-pat" x="328" y="566" width="12" height="12" fill="url(#md-pred)"/><text class="b" x="348" y="576">Model brief</text><path class="lk" marker-end="url(#md-ah)" d="M500 210H732"/><rect class="bx" x="735" y="197" width="235" height="26"/><text class="tk" x="745" y="214">product analytics notebook</text><path class="lk" marker-end="url(#md-ah)" d="M500 234H732"/><rect class="bx" x="735" y="221" width="235" height="26"/><text class="tk" x="745" y="238">BI tool, owned by data engineering</text><path class="lk" marker-end="url(#md-ah)" d="M500 352H732"/><rect class="bx" x="735" y="339" width="235" height="26"/><text class="tk" x="745" y="356">experimentation platform</text><path class="lk" marker-end="url(#md-ah)" d="M500 406H732"/><rect class="bx" x="735" y="393" width="235" height="26"/><text class="tk" x="745" y="410">causal inference notebook</text><path class="lk" marker-end="url(#md-ah)" d="M500 524H732"/><rect class="bx" x="735" y="511" width="235" height="26"/><text class="tk" x="745" y="528">forecasting notebook</text><path class="lk" marker-end="url(#md-ah)" d="M500 548H732"/><rect class="bx" x="735" y="535" width="235" height="26"/><text class="tk" x="745" y="552">planning model</text><path class="lk" marker-end="url(#md-ah)" d="M500 572H732"/><rect class="bx" x="735" y="559" width="235" height="26"/><text class="tk" x="745" y="576">ML platform, or bluML</text><path class="lk" d="M970 210H986"/><path class="lk" d="M970 234H986"/><path class="lk" d="M970 352H986"/><path class="lk" d="M970 406H986"/><path class="lk" d="M970 524H986"/><path class="lk" d="M970 548H986"/><path class="lk" d="M970 572H986"/><path class="lk" marker-end="url(#md-ah)" d="M986 572V73"/><text class="mo" x="978" y="100" text-anchor="end">results come back</text><rect class="bx" x="0" y="150" width="230" height="150"/><rect class="g-ceil" x="0" y="150" width="14" height="150"/><path class="lk" d="M0 225.0H14"/><text class="tt" x="28" y="176">Routing</text><text class="sk" x="28" y="200">routing-questions</text><text class="dm" x="28" y="228">three doors · the spine</text><text class="dm" x="28" y="245">the route record</text><text class="dm" x="28" y="262">a brief, or an exit</text><path class="lk" d="M230 210H262"/><path class="lk" d="M262 162V476"/><path class="lk" marker-end="url(#md-ah)" d="M262 162H297"/><path class="lk" marker-end="url(#md-ah)" d="M262 304H297"/><path class="lk" marker-end="url(#md-ah)" d="M262 476H297"/><path class="ds" marker-end="url(#md-ah)" d="M60 70V147"/><text class="mo" x="70" y="104">the lookup reads</text><text class="mo" x="70" y="118">what was filed</text><path class="lg" marker-end="url(#md-ah)" d="M115 300V331"/><rect class="bxe" x="0" y="334" width="230" height="92"/><text class="b" x="14" y="356">six exits, no tool</text><text class="dm" x="14" y="376">backlog · send the link · noise</text><text class="dm" x="14" y="392">too small to test · send back</text><text class="dm" x="14" y="408">no defensible number</text><rect class="bx" x="0" y="650" width="1000" height="70"/><rect class="g-floor" x="0" y="650" width="14" height="70"/><text class="tt" x="30" y="677">The measurement floor</text><text class="sk" x="30" y="702">defining-metrics</text><rect class="g-floor" x="300" y="667" width="12" height="12"/><text class="b" x="320" y="677">Floor brief</text><text class="dm" x="300" y="695">a metric as a computation, a source of truth,</text><text class="dm" x="300" y="710">a dated status, and how it will be gamed</text><text class="tl" x="984" y="677" text-anchor="end">the team's tool</text><text class="tk" x="984" y="695" text-anchor="end">semantic layer, tracking plan</text><path class="lk" marker-end="url(#md-ah)" d="M246 280V647"/><text class="mo" x="254" y="638">not trusted</text><path class="ds" marker-end="url(#md-ah)" d="M410 650V597"/><path class="ds" marker-end="url(#md-ah)" d="M550 650V597"/><text class="mo" x="560" y="628">every brief stands on it</text></svg>
