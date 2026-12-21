@@ -2,7 +2,8 @@
 # Every check main must pass, in one command:  bash scripts/check.sh
 #
 # Runs from a fresh clone on Ubuntu or macOS with no secrets. Its one network
-# use is installing requirements.txt into .venv when markdown-it is missing.
+# use is installing requirements.txt into .venv when the pinned markdown-it-py
+# is missing.
 # Every check runs even after one fails; the summary lists each failure and
 # the script exits 1 if there is any. The Stop hook (.claude/hooks/on-stop.sh)
 # and CI (.github/workflows/pages.yml) run this same file.
@@ -33,11 +34,18 @@ run() {
   echo
 }
 
-# The site build needs markdown-it-py at the pinned version.
+# The site build needs markdown-it-py at the version requirements.txt pins:
+# another version can render the pages differently. A Python that already has
+# that version is used as it is.
+want=$(sed -n 's/^markdown-it-py==\([^[:space:]]*\).*/\1/p' requirements.txt)
+has_pin() {
+  "$1" -c 'import sys; from importlib.metadata import version
+sys.exit(version("markdown-it-py") != sys.argv[1])' "$want" 2>/dev/null
+}
 PY=python3
 [ -x .venv/bin/python ] && PY=.venv/bin/python
-if ! "$PY" -c 'import markdown_it' 2>/dev/null; then
-  echo "== setup: markdown-it is missing, installing requirements.txt into .venv"
+if ! has_pin "$PY"; then
+  echo "== setup: markdown-it-py $want is missing, installing requirements.txt into .venv"
   if python3 -m venv .venv && .venv/bin/python -m pip install --quiet \
       --disable-pip-version-check -r requirements.txt; then
     PY=.venv/bin/python
