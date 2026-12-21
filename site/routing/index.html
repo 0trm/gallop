@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="en" data-theme="light">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/gallop.css">
-<link rel="stylesheet" href="../assets/doc.css">
 <title>Routing · gallop</title>
-<meta name="description" content="One decision, one lookup, three questions and one gate, asked before you open a query editor. Each exit names what you hand back.">
+<meta name="description" content="Every route in gallop on one page: three doors, the spine, and each branch to its brief, the return desk or an exit.">
 <link rel="canonical" href="https://0trm.dev/gallop/routing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallop">
 <meta property="og:title" content="Routing · gallop">
-<meta property="og:description" content="One decision, one lookup, three questions and one gate, asked before you open a query editor. Each exit names what you hand back.">
+<meta property="og:description" content="Every route in gallop on one page: three doors, the spine, and each branch to its brief, the return desk or an exit.">
 <meta property="og:url" content="https://0trm.dev/gallop/routing/">
 <meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,144 +37,146 @@
 </script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/gallop.css">
+<link rel="stylesheet" href="../assets/doc.css">
+<style>
+  .secthead .small{margin:0;font-family:var(--sans);font-size:13.5px;line-height:1.55;color:var(--dim)}
+  .secthead a.small:hover{color:var(--fg)}
+  .plate{background:var(--surface);padding:26px var(--gutter) 22px}
+  .plate figure{margin:0}
+  .plate figcaption{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--dim);margin-top:16px;max-width:96ch}
+  .dn{display:none}
+  .scrollhint{display:none;margin:0 0 12px;min-height:30px;align-items:center;font-size:10px;color:var(--dim)}
+  .treefig.fit .scrollhint{visibility:hidden}
+  .fitctl{position:absolute;top:0;right:0;z-index:1;display:inline-flex;align-items:center;gap:8px;
+          padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--dim);cursor:pointer;
+          font-family:var(--sans);text-transform:uppercase;font-size:10px;letter-spacing:.14em;font-weight:600}
+  .fitctl:hover{color:var(--fg);border-color:var(--fg)}
+  .fitctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .fitctl .in{display:none}
+  .fitctl.is-fit .in{display:block}
+  .fitctl.is-fit .out{display:none}
+  .lede{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--body);margin:0;max-width:72ch}
+  .gl{display:flex;gap:10px;align-items:center}
+  .mk{font-family:var(--mono);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .pagehd{grid-template-columns:minmax(300px,.8fr) 1.2fr;align-items:end}
+  .pagehd > div{padding:34px var(--gutter) 32px}
+  .pagehd > div + div{padding-left:20px}
+  .pagehd .kick{margin:0 0 12px}
+  .pagehd h1{font-family:var(--disp);font-size:clamp(34px,3.4vw,46px);font-weight:700;line-height:1.04;margin:0}
+  @media (max-width:1080px){
+    .pagehd{grid-template-columns:1fr}
+    .pagehd > *{border-right:0}
+    .pagehd > div:first-child{padding-bottom:0}
+    .pagehd > div + div{padding-left:var(--gutter)}
+  }
+  @media (max-width:620px){
+    .plate{padding:18px 16px 16px}
+    .pagehd h1{font-size:32px}
+    .pagehd > div{padding:26px 18px 24px}
+    .pagehd > div + div{padding:14px 18px 24px}
+  }
+
+  .treeplate{padding:24px var(--gutter) 26px;background:var(--surface)}
+  .treefig{margin:0;position:relative}
+  .treefig .tw{overflow-x:auto;overscroll-behavior-x:contain}
+  .treefig.fit .tw svg{max-height:calc(100vh - 90px);width:auto;max-width:100%;min-width:0;margin:0 auto}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:18px 0 0;padding:0;list-style:none;font-family:var(--sans);font-size:13.5px;color:var(--body)}
+  .legend li{display:flex;align-items:center;gap:8px}
+  .legend .re{font-family:var(--mono);font-weight:700}
+  .treenote{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--dim);margin:14px 0 0;max-width:96ch}
+  .tlist{display:none}
+  .btab{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px}
+  .btab th{text-align:left;text-transform:uppercase;font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line)}
+  .btab td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;color:var(--body)}
+  .btab td:first-child,.btab th:first-child{padding-left:var(--gutter)}
+  .btab td:last-child,.btab th:last-child{padding-right:var(--gutter)}
+  .btab tr:last-child td{border-bottom:0}
+  .btab .nm{font-weight:700;color:var(--fg);white-space:nowrap}
+  .btab .from{display:block;margin-top:6px;font-size:12.5px;color:var(--dim)}
+  .btab .mk{font-size:13.5px}
+  .btab tr:target td{background:var(--wash)}
+  .btab ul{margin:0;padding:0;list-style:none}
+  .btab li{position:relative;padding-left:13px;margin:2px 0}
+  .btab li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;background:var(--fg)}
+  .bexits{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bexits > div{padding:14px 16px 16px}
+  .bexits > div:target{background:var(--wash)}
+  .bexits .lab{display:flex;gap:8px;align-items:center;margin:0 0 6px;color:var(--dim)}
+  .bexits b{font-family:var(--sans);font-size:15px}
+  .bexits p.w{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--body);margin:4px 0 0}
+  .bexits p.f{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--dim);margin:8px 0 0}
+  .anplate{padding:24px var(--gutter) 26px;background:var(--surface)}
+  .anplate figure{margin:0}
+  .anplate .dn svg{max-width:440px;margin:0 auto}
+  @media (max-width:1080px){
+    .treefig .tw svg{min-width:1000px}
+    .treefig.fit .tw svg{min-width:0;width:100%;max-height:none}
+    .scrollhint{display:flex}
+    .bexits{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .bexits > div{border-bottom:1px solid var(--line)}
+    .bexits > div:nth-child(3n){border-right:0}
+    .bexits > div:nth-last-child(-n+3){border-bottom:0}
+    .anplate .dw{display:none}
+    .anplate .dn{display:block}
+  }
+  @media (max-width:620px){
+    .treeplate,.anplate{padding:16px}
+    .treefig,.scrollhint{display:none}
+    .tlist{display:block}
+    .btab thead{display:none}
+    .btab,.btab tbody,.btab tr,.btab td{display:block}
+    .btab tr{padding:14px 18px;border-bottom:1px solid var(--line)}
+    .btab tr:last-child{border-bottom:0}
+    .btab td{border:0;padding:2px 0!important}
+    .btab td.ps::before,.btab td.fo::before,.btab td.wb::before,.btab td.ms::before{display:block;margin:10px 0 2px;text-transform:uppercase;font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--dim)}
+    .btab td.ps::before{content:"Position"}
+    .btab td.fo::before{content:"For"}
+    .btab td.wb::before{content:"Written by"}
+    .btab td.ms::before{content:"Must show"}
+    .bexits{grid-template-columns:1fr 1fr}
+    .bexits > div{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .bexits > div:nth-child(2n){border-right:0}
+    .bexits > div:nth-child(3n){border-right:1px solid var(--line)}
+    .bexits > div:nth-child(6n){border-right:0}
+    .bexits > div:nth-last-child(-n+2){border-bottom:0}
+    .bexits > div:nth-last-child(3){border-bottom:1px solid var(--line)}
+  }
+  /* the tree as a list, for a phone */
+  .tlist .tl-spine{border:1px solid var(--line-2);background:var(--wash);padding:12px 14px 6px;margin:0 0 18px}
+  .tlist .tl-spine .lab{color:var(--dim);margin:0 0 6px}
+  .tlist ol{margin:0;padding:0;list-style:none}
+  .tlist ol li{padding:8px 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:14px;line-height:1.45;color:var(--body)}
+  .tlist ol li:first-child{border-top:0}
+  .tlist ol b{font-family:var(--mono);color:var(--fg);margin-right:8px}
+  .tlist .door{margin:0 0 20px}
+  .tlist .dh{border:1px solid var(--fg);background:var(--bg);padding:12px 14px}
+  .tlist .dh h3{font-family:var(--sans);font-size:16px;font-weight:700;margin:0}
+  .tlist .dh .lab{color:var(--dim);margin:4px 0 6px;font-size:10px}
+  .tlist .dh p{font-family:var(--sans);font-size:14px;line-height:1.45;margin:0;color:var(--body)}
+  .tlist .sub{margin:10px 0 0 14px;border-left:1px solid var(--line-2);padding-left:12px}
+  .tlist .sub > p{font-family:var(--sans);font-size:14.5px;font-weight:700;margin:0 0 4px}
+  .tlist .sub > p span{font-weight:400;color:var(--dim);font-size:13px;margin-left:6px}
+  .tlist .sub ul{margin:0;padding:0;list-style:none}
+  .tlist .sub li{padding:7px 0;border-top:1px solid var(--line)}
+  .tlist .sub li:first-child{border-top:0}
+  .tlist .c{display:block;font-family:var(--mono);font-size:13px;line-height:1.4}
+  .tlist .n{display:block;font-family:var(--sans);font-size:12.5px;color:var(--dim);margin-top:2px}
+  .tlist .to{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:4px 9px;border:1px solid var(--fg);
+             font-family:var(--sans);font-size:13.5px;font-weight:700;background:var(--bg)}
+  .tlist .to.ex{border-style:dashed}
+  .tlist .to .tk{font-weight:400;color:var(--dim);font-size:12px}
+  .tlist .to.go{border:0;padding:0;background:none;font-family:var(--mono);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+</style>
 <script data-goatcounter="https://gallop.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="../assets/track.js" defer></script>
-<style>
-.desk{display:flex;flex-direction:column;gap:0}
-.desk > .win{border-left:0;border-right:0;border-top:0}
-/* one centred content column; the band rules stay full-bleed. --gutter lives in gallop.css */
-.body{padding:32px var(--gutter) 40px}
-.desk > footer{padding:22px var(--gutter);border-bottom:1px solid var(--line)}
+</head>
+<body>
 
-h1{font-family:var(--f-chrome);font-size:38px;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
-/* prose and headings in Archivo, as doc.css sets them; code, tables and diagram edges stay mono */
-h3{font-family:var(--sans);font-size:19px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
-p{margin:0}
-.lead{font-family:var(--sans);font-size:17px;line-height:1.6;max-width:78ch;color:var(--body)}
-.cap{font-family:var(--sans);font-size:14px;line-height:1.6;max-width:84ch;color:var(--body)}
-.cap b{color:var(--fg)}
-.mark{background:var(--vellum);padding:0 3px}
-
-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;padding:0 2px}
-
-/* diagram */
-figure.dg{margin:0;overflow-x:auto;background:var(--surface);
-          border:1px solid var(--line);padding:20px 22px}
-/* 1:1 with the viewBox inside the column; below 900px the figure scrolls sideways rather than shrinking its labels */
-.dg svg{display:block;width:100%;height:auto;min-width:900px}
-.dg text{font-family:var(--f-body);fill:var(--ink)}
-.dg .t-title{font-family:var(--f-chrome);font-size:14px;letter-spacing:.02em}
-.dg .t-sub{font-size:11.5px}
-.dg .t-give{font-size:10.5px;opacity:.62}
-.dg .t-q{font-size:12px}
-.dg .t-edge{font-family:var(--f-mono);font-size:10.5px}
-.dg .t-note{font-size:9.5px;opacity:.62}
-.dg .node{fill:var(--paper);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.dg .sel{fill:var(--vellum);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.dg .path{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
-.dg .feed{stroke:var(--ink);stroke-width:1;fill:none;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
-.dg .head{fill:var(--ink)}
-@media (max-width:640px){ .body{padding:18px} h1{font-size:30px} }
-@media (max-width:960px){
-  /* below the column width the figure scrolls; say so, and keep the hint parked at the left edge */
-  figure.dg::before{content:"scroll sideways for the whole diagram";display:block;position:sticky;left:0;
-                    font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-                    opacity:.55;margin-bottom:6px}
-}
-
-@media print{
-  html,body{background:var(--pasture);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    figure.dg,.band,.warn,.opts li,tr{break-inside:avoid}
-  h3{break-after:avoid}
-}
-
-.hero{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:44px;align-items:baseline}
-
-
-.meth{width:100%;border-collapse:collapse;font-size:14px}
-.meth th{text-align:left;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;
-         text-transform:uppercase;color:var(--dim);padding:0 0 10px;border-bottom:var(--hair)}
-.meth td{padding:12px 14px 12px 0;border-bottom:1px solid var(--pasture-shade);vertical-align:top;
-         line-height:1.6;color:var(--body)}
-/* the method name is the second cell; the first has held the shape since that column was added */
-.meth td:nth-child(2){font-weight:700;color:var(--fg);padding-right:20px}
-.meth tr:last-child td{border-bottom:none}
-.meth .pic{width:64px;padding-right:20px}
-.pict{width:56px;height:28px;display:block}
-.pict .s{stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round}
-.pict .d{stroke:var(--ink);fill:none;stroke-width:1;stroke-dasharray:3 2}
-.pict .w{stroke:var(--ink);fill:none;stroke-width:1;opacity:.4}
-.pict .f{fill:var(--ink)}
-.pict .o{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
-.pict text{font-family:var(--f-body);font-size:7px;fill:var(--ink)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.warn{display:flex;gap:16px;align-items:flex-start;margin-top:20px;padding-top:18px;
-      border-top:1px solid var(--pasture-shade)}
-.opts{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
-.opts li{display:flex;gap:12px;font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--body)}
-.opts li::before{content:"";flex:0 0 7px;height:7px;background:var(--ink);margin-top:8px}
-
-@media (max-width:880px){ .hero{grid-template-columns:1fr} }
-
-.dg .t-title{font-size:15px}
-.dg .t-sub{font-size:12.5px}
-.dg .t-give{font-size:11.5px}
-.dg .t-q{font-size:13px}
-.dg .t-edge{font-size:11.5px}
-.dg .t-note{font-size:10.5px}
-/* the numbered marks on the last diamond's two exits, and the notes they point to */
-.dg .mk circle{fill:var(--ink)}
-.dg .mk text{fill:var(--paper);font-family:var(--f-mono);font-size:12px;font-weight:700}
-.notes{display:flex;flex-direction:column;margin-top:28px;border-top:var(--hair)}
-.note{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:var(--hair)}
-.note:last-child{border-bottom:0;padding-bottom:0}
-.tag{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.tag .num{width:22px;height:22px;border-radius:50%;background:var(--fg);color:var(--bg);font-family:var(--f-mono);
-          font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.tag .e{font-family:var(--f-mono);font-size:12.5px}
-.tag .to{font-family:var(--sans);font-size:12px;color:var(--dim)}
-.leaf{min-width:0}
-@media (max-width:880px){ .note{grid-template-columns:1fr;gap:14px} }
-.dg .band{fill:var(--pasture);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-/* The big diagram opens at actual width. Fitted to a 1440x900 viewport it ran
-   at 0.75 scale, its notes near 8px, and still started below a 321px header.
-   The top right corner of the plate carries the control that fits it to the
-   screen: the two corner glyphs, drawn in the stroke the theme switch uses,
-   with the words kept on hover. Below 961px the figure scrolls sideways at
-   full size instead. */
-.fitctl{width:24px;height:19px;margin-right:-6px;padding:0;border:0;background:none;
-        display:inline-flex;align-items:center;justify-content:center;
-        cursor:pointer;color:var(--dim)}
-.fitctl svg{display:none;width:16px;height:16px;fill:none;stroke:currentColor;
-            stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.fitctl.is-fit .out{display:block}
-.fitctl:not(.is-fit) .in{display:block}
-.fitctl:hover{color:var(--fg)}
-@media (max-width:960px){.fitctl{display:none}}
-@media (min-width:961px){
-  figure.dg.fit svg{max-height:calc(100vh - 220px);width:auto;max-width:100%;min-width:0;margin:0 auto}
-}
-
-/* the title row carries the page label, so no bar stands above it */
-.hero{align-items:end}
-.hero .kick{margin:0 0 12px}
-figure.dg{position:relative}
-figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
-.meth td:nth-child(3){font-family:var(--sans);font-size:14.5px}
-/* on a phone: each method as the shape and name, then when to use it at full width */
-@media (max-width:620px){
-  .meth,.meth tbody{display:block}
-  .meth thead{display:none}
-  .meth tr{display:grid;grid-template-columns:64px 1fr;padding:12px 0;border-bottom:1px solid var(--pasture-shade)}
-  .meth tr:last-child{border-bottom:0}
-  .meth td{display:block;border:0;padding:0}
-  .meth td.pic{grid-row:1 / span 2}
-  .meth td:nth-child(3){grid-column:2;margin-top:4px}
-}
-</style>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="band cells nav" aria-label="Site">
-  <a class="wm" href="../" target="_blank" rel="noopener">gallop</a>
+  <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
   <button type="button" class="menu" aria-expanded="false" aria-label="Menu"><span class="bars"></span></button>
   <a href="../map/" target="_blank" rel="noopener">The map</a>
   <a href="../routing/" aria-current="page" target="_blank" rel="noopener">Routing</a>
@@ -192,187 +192,52 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
     </span>
   </span>
 </nav>
+<main id="main">
+<div class="band cells pagehd">
+  <div><p class="lab kick">Routing</p><h1>Every route,<br>on one page</h1></div>
+  <div><p class="lede">A question enters one of three doors: the door's first question leads, and its second names the sub-type. Every sub-type runs the spine, then takes the first of its branches that holds. Each branch ends at a brief for a kind of tool, the return desk, an exit that needs no tool, or a way back into another sub-type.</p></div>
+</div>
 
-<main class="desk" id="main">
-
-<section class="win">
-  <div class="body hero">
-    <div>
-      <p class="lab kick">Routing</p>
-      <h1>Run this on<br>every question</h1>
-    </div>
-    <p class="lead">One decision, one lookup, three questions and one gate, asked before you open a query editor. Each exit names what you hand back.</p>
-  </div>
-</section>
-
-<section class="win">
-  <div class="body">
-    <figure class="dg" id="algorithm-figure"><button type="button" class="fitctl" aria-controls="algorithm-figure" title="Fit to screen" aria-label="Fit to screen"><svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2H2.2V6M10 2.2h3.8V6M6 13.8H2.2V10M10 13.8h3.8V10"/></svg><svg class="in" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 6H6V2.2M13.8 6H10V2.2M2.2 10H6v3.8M13.8 10H10v3.8"/></svg></button><svg viewBox="0 -124 1300 1044" role="img" aria-label="The routing algorithm: a question is checked against the knowledge layer, then asked who decides what on the answer, then passes one metric gate and three questions, exiting to one of four methods, all of which end at a decision that changes the data the next question arrives in and writes what it taught back to the knowledge layer.">
-  <defs>
-    <marker id="ah" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"
-      markerUnits="userSpaceOnUse"><polygon points="0,0 9,4 0,8" class="head"/></marker>
-  </defs>
-
-  <rect x="40" y="-100" width="1220" height="62" class="band"/>
-  <text class="t-title" x="80" y="-62">Knowledge Layer</text>
-  <text class="t-sub" x="360" y="-72">knowledge repo &#183; what was already tried on this surface, wins and losses alike</text>
-  <text class="t-sub" x="360" y="-50">prior store &#183; what this metric has actually moved by, so the MDE is a number</text>
-  <text class="t-note" x="1258" y="-110" text-anchor="end">read before the question is scoped, written when the decision is made</text>
-
-  <line x1="190" y1="-36" x2="190" y2="22" class="feed" marker-end="url(#ah)"/>
-  <text class="t-note" x="204" y="-8">settled, stale, or new? and what is the prior?</text>
-
-  <rect x="86" y="24" width="208" height="40" rx="20" class="node"/>
-  <text class="t-title" x="190" y="50" text-anchor="middle">a question arrives</text>
-
-  <polygon points="190,82 342,126 190,170 38,126" class="node"/>
-    <text class="t-q" x="190" y="122" text-anchor="middle">who decides what,</text>
-    <text class="t-q" x="190" y="139" text-anchor="middle">on this answer?</text>
-  <polygon points="190,222 342,266 190,310 38,266" class="node"/>
-    <text class="t-q" x="190" y="262" text-anchor="middle">do I trust the metric</text>
-    <text class="t-q" x="190" y="279" text-anchor="middle">and the definition of success?</text>
-  <polygon points="190,362 342,406 190,450 38,406" class="node"/>
-    <text class="t-q" x="190" y="402" text-anchor="middle">is this description,</text>
-    <text class="t-q" x="190" y="419" text-anchor="middle">a forecast, or a change?</text>
-  <polygon points="190,502 342,546 190,590 38,546" class="node"/>
-    <text class="t-q" x="190" y="542" text-anchor="middle">is the decision made once,</text>
-    <text class="t-q" x="190" y="559" text-anchor="middle">or continuously?</text>
-  <polygon points="190,662 342,706 190,750 38,706" class="node"/>
-    <text class="t-q" x="190" y="702" text-anchor="middle">who assigned</text>
-    <text class="t-q" x="190" y="719" text-anchor="middle">the treatment?</text>
-
-  <rect x="530" y="84" width="360" height="84" class="node"/>
-    <text class="t-title" x="566" y="112">Backlog</text>
-    <text class="t-sub" x="566" y="133">nobody decides on it, or it is already decided</text>
-    <text class="t-give" x="566" y="152">hands back: a backlog line, not a method</text>
-  <rect x="530" y="224" width="360" height="84" class="node"/>
-    <text class="t-title" x="566" y="252">Measurement Framework</text>
-    <text class="t-sub" x="566" y="273">fix the definition, the source of truth, the registry</text>
-    <text class="t-give" x="566" y="292">hands back: a number the rest of the map can stand on</text>
-  <rect x="530" y="364" width="360" height="84" class="node"/>
-    <text class="t-title" x="566" y="392">Exploratory Analytics</text>
-    <text class="t-sub" x="566" y="413">deep dives · funnels · segmentation · opp sizing</text>
-    <text class="t-give" x="566" y="432">hands back: a hypothesis</text>
-  <rect x="530" y="504" width="360" height="84" class="node"/>
-    <text class="t-title" x="566" y="532">Statistical Modeling</text>
-    <text class="t-sub" x="566" y="553">forecast · optimizer · uplift model</text>
-    <text class="t-give" x="566" y="572">hands back: a forecast, a ranking, an allocation</text>
-  <rect x="530" y="612" width="360" height="80" class="node"/>
-    <text class="t-title" x="566" y="640">Experimentation</text>
-    <text class="t-sub" x="566" y="661">A/B · switchback · power · sequential · HTE</text>
-    <text class="t-give" x="566" y="680">hands back: an effect size</text>
-  <rect x="530" y="720" width="360" height="80" class="node"/>
-    <text class="t-title" x="566" y="748">Causal Inference</text>
-    <text class="t-sub" x="566" y="769">match the method to how assignment happened</text>
-    <text class="t-give" x="566" y="788">hands back: an effect size, plus its assumptions</text>
-
-  <ellipse cx="1150" cy="706" rx="96" ry="46" class="sel"/>
-  <text class="t-title" x="1150" y="701" text-anchor="middle">Decision</text>
-  <text class="t-sub" x="1150" y="721" text-anchor="middle">ship · kill · reallocate</text>
-
-  <line x1="190" y1="64" x2="190" y2="80" class="path" marker-end="url(#ah)"/>
-  <line x1="190" y1="170" x2="190" y2="220" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="202" y="198">a named choice</text>
-
-  <line x1="342" y1="126" x2="528" y2="126" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="437" y="117" text-anchor="middle">none, or made</text>
-  <text class="t-note" x="437" y="143" text-anchor="middle">unless the lookup settles it</text>
-  <line x1="190" y1="310" x2="190" y2="360" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="202" y="338">yes</text>
-  <line x1="190" y1="450" x2="190" y2="500" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="202" y="492">a change</text>
-  <line x1="190" y1="590" x2="190" y2="660" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="202" y="621">once</text>
-  <text class="t-note" x="202" y="636">one ship-or-kill call</text>
-
-  <line x1="342" y1="266" x2="528" y2="266" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="437" y="257" text-anchor="middle">no</text>
-  <line x1="342" y1="406" x2="528" y2="406" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="437" y="397" text-anchor="middle">description</text>
-  <text class="t-note" x="437" y="423" text-anchor="middle">what · where · how many · who</text>
-  <polyline points="304,417 304,516 528,516" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="437" y="509" text-anchor="middle">a forecast</text>
-  <text class="t-note" x="437" y="493" text-anchor="middle">how many will we get · for a plan</text>
-  <line x1="342" y1="546" x2="528" y2="546" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="437" y="537" text-anchor="middle">continuously</text>
-  <text class="t-note" x="437" y="563" text-anchor="middle">per user · per day · at volume</text>
-
-  <polyline points="342,706 372,706 372,652 528,652" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="450" y="645" text-anchor="middle">you can, or could have</text>
-  <polyline points="342,706 372,706 372,760 528,760" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="450" y="753" text-anchor="middle">it already happened</text>
-  <g class="mk"><circle cx="450" cy="672" r="10"/><text x="450" y="676.5" text-anchor="middle">1</text></g>
-  <g class="mk"><circle cx="450" cy="780" r="10"/><text x="450" y="784.5" text-anchor="middle">2</text></g>
-
-  <polyline points="890,652 1010,652 1010,706" class="path"/>
-  <polyline points="890,760 1010,760 1010,706" class="path"/>
-  <line x1="1010" y1="706" x2="1050" y2="706" class="path" marker-end="url(#ah)"/>
-  <text class="t-edge" x="950" y="645" text-anchor="middle">effect size</text>
-  <text class="t-edge" x="950" y="753" text-anchor="middle">effect size</text>
-
-  <line x1="570" y1="588" x2="570" y2="610" class="feed" marker-end="url(#ah)"/>
-  <text class="t-note" x="584" y="604">a model that acts on users still needs an experiment to prove it moves anything</text>
-
-  <polyline points="610,448 610,476 208,476" class="feed" marker-end="url(#ah)"/>
-  <text class="t-note" x="622" y="470">a hypothesis is a change question, so it re-enters here</text>
-
-  <polyline points="1150,752 1150,876 18,876 18,44 84,44" class="feed" marker-end="url(#ah)"/>
-  <text class="t-note" x="620" y="868" text-anchor="middle">what ships changes the data, so the next question enters a different world</text>
-
-  <line x1="1150" y1="660" x2="1150" y2="-36" class="feed" marker-end="url(#ah)"/>
-  <text class="t-note" x="1164" y="440">what we learned</text>
-</svg>
+<div class="band" id="tree">
+  <div class="treeplate">
+    <figure class="treefig" id="tree-figure">
+      <button type="button" class="fitctl" aria-controls="tree-figure" aria-pressed="false"><svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2H2.2V6M10 2.2h3.8V6M6 13.8H2.2V10M10 13.8h3.8V10"/></svg><svg class="in" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 6H6V2.2M13.8 6H10V2.2M2.2 10H6v3.8M13.8 10H10v3.8"/></svg><span class="t">Fit to screen</span></button>
+      <p class="lab scrollhint">Scroll sideways, or fit the tree to the screen</p>
+      <div class="tw"><svg viewBox="-1 -1 1222 1554" class="tv" role="img" aria-label="Every route in gallop, read left to right. A question enters one of three doors; the door&#x27;s first question leads and its second names the sub-type. Every sub-type runs the spine of decision, lookup and trust, which can end the route at the backlog, send the link or a floor brief. Then each sub-type takes the first of its branches that holds, ending at one of eight briefs, the return desk, one of six exits, or a way back into another sub-type."><defs><marker id="t-ah" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="ink"/></marker><pattern id="t-desc" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="ink"/></pattern><pattern id="t-exp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="ink"/></pattern><pattern id="t-pred" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="ink"/></pattern><pattern id="t-cau" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="inkl"/></pattern></defs><rect class="bx" x="0" y="84" width="236" height="38" rx="19"/><text class="tt" x="118" y="108" text-anchor="middle">a question from a product team</text><path class="lk" d="M14 122V1185.0"/><path class="lk" marker-end="url(#t-ah)" d="M14 368.0H27"/><g id="t-door-a"><rect class="bx" x="30" y="322.0" width="214" height="92"/><text class="tt" x="44" y="346.0">A · An ask</text><text class="tl" x="44" y="363.0">value of information</text><text x="44" y="381.0">Who decides what?</text><text class="dm" x="44" y="398.0">then: what did they name?</text></g><path class="lk" marker-end="url(#t-ah)" d="M244 368.0H266V294.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M244 368.0H266V428.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M244 368.0H266V502.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M14 683.0H27"/><g id="t-door-b"><rect class="bx" x="30" y="637.0" width="214" height="92"/><text class="tt" x="44" y="661.0">B · A number</text><text class="tl" x="44" y="678.0">measurement validity</text><text x="44" y="696.0">Is the number real?</text><text class="dm" x="44" y="713.0">then: does it carry a cause?</text></g><path class="lk" marker-end="url(#t-ah)" d="M244 683.0H266V596.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M244 683.0H266V730.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M14 1185.0H27"/><g id="t-door-c"><rect class="bx" x="30" y="1130.5" width="214" height="109"/><text class="tt" x="44" y="1154.5">C · A change</text><text class="tl" x="44" y="1171.5">identification</text><text x="44" y="1189.5">Who assigns it, and where</text><text x="44" y="1206.5">Does its effect come from?</text><text class="dm" x="44" y="1223.5">then: how real is it?</text></g><path class="lk" marker-end="url(#t-ah)" d="M244 1185.0H266V924.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M244 1185.0H266V1118.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M244 1185.0H266V1292.0H289"/><path class="lk" marker-end="url(#t-ah)" d="M244 1185.0H266V1446.0H289"/><g id="t-a-product"><rect class="bx" x="292" y="271.0" width="200" height="46"/><text class="b" x="306" y="290.0" style="font-size:13px">Product question</text><text class="dm" x="306" y="307.0" style="font-size:11px">named nothing</text></g><g id="t-a-solution"><rect class="bx" x="292" y="405.0" width="200" height="46"/><text class="b" x="306" y="424.0" style="font-size:13px">Solution request</text><text class="dm" x="306" y="441.0" style="font-size:11px">named a method: ask why</text></g><g id="t-a-measurement"><rect class="bx" x="292" y="479.0" width="200" height="46"/><text class="b" x="306" y="498.0" style="font-size:13px">Measurement request</text><text class="dm" x="306" y="515.0" style="font-size:11px">named a metric</text></g><g id="t-b-moved"><rect class="bx" x="292" y="573.0" width="200" height="46"/><text class="b" x="306" y="592.0" style="font-size:13px">Metric moved</text><text class="dm" x="306" y="609.0" style="font-size:11px">no cause attached</text></g><g id="t-b-claim"><rect class="bx" x="292" y="707.0" width="200" height="46"/><text class="b" x="306" y="726.0" style="font-size:13px">Result or claim</text><text class="dm" x="306" y="743.0" style="font-size:11px">a cause attached</text></g><g id="t-c-whatif"><rect class="bx" x="292" y="901.0" width="200" height="46"/><text class="b" x="306" y="920.0" style="font-size:13px">1 · What-if</text><text class="dm" x="306" y="937.0" style="font-size:11px">imagined</text></g><g id="t-c-hypothesis"><rect class="bx" x="292" y="1095.0" width="200" height="46"/><text class="b" x="306" y="1114.0" style="font-size:13px">2 · Hypothesis</text><text class="dm" x="306" y="1131.0" style="font-size:11px">proposed</text></g><g id="t-c-planned"><rect class="bx" x="292" y="1269.0" width="200" height="46"/><text class="b" x="306" y="1288.0" style="font-size:13px">3 · Launch planned</text><text class="dm" x="306" y="1305.0" style="font-size:11px">planned</text></g><g id="t-c-shipped"><rect class="bx" x="292" y="1423.0" width="200" height="46"/><text class="b" x="306" y="1442.0" style="font-size:13px">4 · Launch shipped</text><text class="dm" x="306" y="1459.0" style="font-size:11px">by us, or done to us</text></g><path class="lg" d="M492 294.0H512V234.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 294.0H512V274.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 294.0H512V314.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 294.0H512V354.0H896" /><path class="lg" d="M492 428.0H512V408.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 428.0H512V448.0H896" /><path class="lg" d="M492 502.0H512V502.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 596.0H512V576.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 596.0H512V616.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 730.0H512V670.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 730.0H512V710.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 730.0H512V750.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 730.0H512V790.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 924.0H512V864.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 924.0H512V904.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 924.0H512V944.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 924.0H512V984.0H896" /><path class="lg" d="M492 1118.0H512V1038.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1118.0H512V1078.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1118.0H512V1118.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1118.0H512V1158.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1118.0H512V1198.0H896" /><path class="lg" d="M492 1292.0H512V1252.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1292.0H512V1292.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1292.0H512V1332.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1446.0H512V1386.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1446.0H512V1426.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1446.0H512V1466.0H896" marker-end="url(#t-ah)"/><path class="lg" d="M492 1446.0H512V1506.0H896" marker-end="url(#t-ah)"/><rect class="bxs" x="532" y="180" width="26" height="1346"/><text class="tl" x="524" y="196" text-anchor="end">spine</text><path class="lk" d="M545 180V164H1118"/><path class="lk" marker-end="url(#t-ah)" d="M694 164V145"/><text class="mo" x="600" y="76"><tspan class="b">decision</tspan><tspan dx="8" class="dm">who decides what?</tspan></text><a href="#exit-backlog"><rect class="bxe" x="600" y="86" width="188" height="56"/><text class="tl" x="612" y="106">exit</text><text class="b" x="644" y="106">backlog</text><text class="nt" x="612" y="124">none, or already made,</text><text class="nt" x="612" y="137">and the lookup settles nothing</text></a><path class="lk" marker-end="url(#t-ah)" d="M906 164V145"/><text class="mo" x="812" y="76"><tspan class="b">lookup</tspan><tspan dx="8" class="dm">answered before?</tspan></text><a href="#exit-link"><rect class="bxe" x="812" y="86" width="188" height="56"/><text class="tl" x="824" y="106">exit</text><text class="b" x="856" y="106">send the link</text><text class="nt" x="824" y="124">settled, or on a dashboard</text><text class="nt" x="824" y="137">stale goes on with a prior</text></a><path class="lk" marker-end="url(#t-ah)" d="M1118 164V145"/><text class="mo" x="1024" y="76"><tspan class="b">trust</tspan><tspan dx="8" class="dm">do I trust the metric?</tspan></text><a href="#brief-floor"><rect class="bx" x="1024" y="86" width="191" height="56"/><rect class="g-floor" x="1024" y="86" width="11" height="56"/><text class="b" x="1046" y="106">Floor brief</text><text class="nt" x="1046" y="124">not trusted: parked,</text><text class="nt" x="1046" y="137">resumes at step 3</text></a><text class="nt" x="572" y="200">every sub-type runs the spine, then takes the first of its branches that holds</text><text class="mo" x="574" y="228.0">description, once</text><a href="#brief-analysis"><rect class="bx" x="900" y="220.0" width="312" height="28"/><rect class="g-pat" x="900" y="220.0" width="11" height="28" fill="url(#t-desc)"/><text x="922" y="238.0"><tspan class="b" style="font-size:12.5px">Analysis brief</tspan><tspan dx="8" class="tk">product analytics notebook</tspan></text></a><text class="mo" x="574" y="268.0">a number read on a schedule</text><a href="#brief-dashboard"><rect class="bx" x="900" y="260.0" width="312" height="28"/><rect class="g-pat" x="900" y="260.0" width="11" height="28" fill="url(#t-desc)"/><text x="922" y="278.0"><tspan class="b" style="font-size:12.5px">Dashboard brief</tspan><tspan dx="8" class="tk">BI tool, owned by data engineering</tspan></text></a><text class="mo" x="574" y="308.0">what will happen</text><a href="#brief-forecast"><rect class="bx" x="900" y="300.0" width="312" height="28"/><rect class="g-pat" x="900" y="300.0" width="11" height="28" fill="url(#t-pred)"/><text x="922" y="318.0"><tspan class="b" style="font-size:12.5px">Forecast brief</tspan><tspan dx="8" class="tk">forecasting notebook</tspan></text></a><text class="mo" x="574" y="348.0">what a change would do</text><text class="nt" x="574" y="368.0">at the stage the change has reached</text><a href="#t-door-c"><text class="mo" x="900" y="358.0"><tspan class="b">&#8617;</tspan><tspan dx="6" class="ul">into door C</tspan></text></a><text class="mo" x="574" y="402.0">a decision repeated at volume</text><text class="nt" x="574" y="422.0">ask why until the decision shows</text><a href="#brief-model"><rect class="bx" x="900" y="394.0" width="312" height="28"/><rect class="g-pat" x="900" y="394.0" width="11" height="28" fill="url(#t-pred)"/><text x="922" y="412.0"><tspan class="b" style="font-size:12.5px">Model brief</tspan><tspan dx="8" class="tk">ML platform, or bluML</tspan></text></a><text class="mo" x="574" y="442.0">anything else</text><a href="#t-a-product"><text class="mo" x="900" y="452.0"><tspan class="b">&#8617;</tspan><tspan dx="6" class="ul">re-enters as a product question</tspan></text></a><text class="mo" x="574" y="496.0">a decision reads it</text><text class="nt" x="574" y="516.0">track it, define it, or two numbers disagree</text><a href="#brief-floor"><rect class="bx" x="900" y="488.0" width="312" height="28"/><rect class="g-floor" x="900" y="488.0" width="11" height="28"/><text x="922" y="506.0"><tspan class="b" style="font-size:12.5px">Floor brief</tspan><tspan dx="8" class="tk">semantic layer, tracking plan</tspan></text></a><text class="mo" x="574" y="570.0">inside the usual swing</text><a href="#exit-noise"><rect class="bxe" x="900" y="562.0" width="312" height="28"/><text x="914" y="580.0"><tspan class="tl">exit</tspan><tspan dx="8" class="b" style="font-size:12.5px">noise</tspan></text></a><text class="mo" x="574" y="610.0">outside it</text><text class="nt" x="574" y="630.0">often ends in a hypothesis for door C</text><a href="#brief-analysis"><rect class="bx" x="900" y="602.0" width="312" height="28"/><rect class="g-pat" x="900" y="602.0" width="11" height="28" fill="url(#t-desc)"/><text x="922" y="620.0"><tspan class="b" style="font-size:12.5px">Analysis brief</tspan><tspan dx="8" class="tk">product analytics notebook</tspan></text></a><text class="mo" x="574" y="664.0">ran under a brief</text><text class="nt" x="574" y="684.0">held to that brief's must-show lines</text><a href="#brief-desk"><rect class="bx" x="900" y="656.0" width="312" height="28"/><rect class="g-ceil" x="900" y="656.0" width="11" height="28"/><text x="922" y="674.0"><tspan class="b" style="font-size:12.5px">Return desk</tspan><tspan dx="8" class="tk">knowledge base, prior store</tspan></text></a><text class="mo" x="574" y="704.0">no brief, and seen after a launch</text><a href="#brief-design"><rect class="bx" x="900" y="696.0" width="312" height="28"/><rect class="g-pat" x="900" y="696.0" width="11" height="28" fill="url(#t-cau)"/><text x="922" y="714.0"><tspan class="b" style="font-size:12.5px">Design brief</tspan><tspan dx="8" class="tk">causal inference notebook</tspan></text></a><text class="mo" x="574" y="744.0">an offline model score</text><text class="nt" x="574" y="764.0">of an online test</text><a href="#brief-prereg"><rect class="bx" x="900" y="736.0" width="312" height="28"/><rect class="g-pat" x="900" y="736.0" width="11" height="28" fill="url(#t-exp)"/><text x="922" y="754.0"><tspan class="b" style="font-size:12.5px">Pre-registration</tspan><tspan dx="8" class="tk">experimentation platform</tspan></text></a><text class="mo" x="574" y="784.0">nothing to compare with</text><a href="#exit-nonumber"><rect class="bxe" x="900" y="776.0" width="312" height="28"/><text x="914" y="794.0"><tspan class="tl">exit</tspan><tspan dx="8" class="b" style="font-size:12.5px">no defensible number</tspan></text></a><text class="mo" x="574" y="858.0">a target with no lever</text><a href="#brief-forecast"><rect class="bx" x="900" y="850.0" width="312" height="28"/><rect class="g-pat" x="900" y="850.0" width="11" height="28" fill="url(#t-pred)"/><text x="922" y="868.0"><tspan class="b" style="font-size:12.5px">Forecast brief</tspan><tspan dx="8" class="tk">forecasting notebook</tspan></text></a><text class="mo" x="574" y="898.0">the effect has a source</text><text class="nt" x="574" y="918.0">or a range that flips the plan</text><a href="#brief-scenario"><rect class="bx" x="900" y="890.0" width="312" height="28"/><rect class="g-pat" x="900" y="890.0" width="11" height="28" fill="url(#t-pred)"/><text x="922" y="908.0"><tspan class="b" style="font-size:12.5px">Scenario brief</tspan><tspan dx="8" class="tk">planning model</tspan></text></a><text class="mo" x="574" y="938.0">the lever is reset every period</text><text class="nt" x="574" y="958.0">an allocation</text><a href="#brief-model"><rect class="bx" x="900" y="930.0" width="312" height="28"/><rect class="g-pat" x="900" y="930.0" width="11" height="28" fill="url(#t-pred)"/><text x="922" y="948.0"><tspan class="b" style="font-size:12.5px">Model brief</tspan><tspan dx="8" class="tk">ML platform, or bluML</tspan></text></a><text class="mo" x="574" y="978.0">no source, and the plan can wait</text><a href="#t-c-hypothesis"><text class="mo" x="900" y="988.0"><tspan class="b">&#8617;</tspan><tspan dx="6" class="ul">into 2 · hypothesis</tspan></text></a><text class="mo" x="574" y="1032.0">no mechanism</text><a href="#exit-sendback"><rect class="bxe" x="900" y="1024.0" width="312" height="28"/><text x="914" y="1042.0"><tspan class="tl">exit</tspan><tspan dx="8" class="b" style="font-size:12.5px">send back</tspan></text></a><text class="mo" x="574" y="1072.0">no size yet</text><text class="nt" x="574" y="1092.0">a ceiling and a prior-anchored estimate</text><a href="#brief-analysis"><rect class="bx" x="900" y="1064.0" width="312" height="28"/><rect class="g-pat" x="900" y="1064.0" width="11" height="28" fill="url(#t-desc)"/><text x="922" y="1082.0"><tspan class="b" style="font-size:12.5px">Analysis brief</tspan><tspan dx="8" class="tk">product analytics notebook</tspan></text></a><text class="mo" x="574" y="1112.0">below the MDE</text><a href="#exit-small"><rect class="bxe" x="900" y="1104.0" width="312" height="28"/><text x="914" y="1122.0"><tspan class="tl">exit</tspan><tspan dx="8" class="b" style="font-size:12.5px">too small to test</tspan></text></a><text class="mo" x="574" y="1152.0">above it, and decided per user</text><text class="nt" x="574" y="1172.0">uplift</text><a href="#brief-model"><rect class="bx" x="900" y="1144.0" width="312" height="28"/><rect class="g-pat" x="900" y="1144.0" width="11" height="28" fill="url(#t-pred)"/><text x="922" y="1162.0"><tspan class="b" style="font-size:12.5px">Model brief</tspan><tspan dx="8" class="tk">ML platform, or bluML</tspan></text></a><text class="mo" x="574" y="1192.0">above it</text><a href="#t-c-planned"><text class="mo" x="900" y="1202.0"><tspan class="b">&#8617;</tspan><tspan dx="6" class="ul">becomes 3 · launch planned</tspan></text></a><text class="mo" x="574" y="1246.0">no exposure log</text><text class="nt" x="574" y="1266.0">log exposure first</text><a href="#brief-floor"><rect class="bx" x="900" y="1238.0" width="312" height="28"/><rect class="g-floor" x="900" y="1238.0" width="11" height="28"/><text x="922" y="1256.0"><tspan class="b" style="font-size:12.5px">Floor brief</tspan><tspan dx="8" class="tk">semantic layer, tracking plan</tspan></text></a><text class="mo" x="574" y="1286.0">a flag or a holdout</text><a href="#brief-prereg"><rect class="bx" x="900" y="1278.0" width="312" height="28"/><rect class="g-pat" x="900" y="1278.0" width="11" height="28" fill="url(#t-exp)"/><text x="922" y="1296.0"><tspan class="b" style="font-size:12.5px">Pre-registration</tspan><tspan dx="8" class="tk">experimentation platform</tspan></text></a><text class="mo" x="574" y="1326.0">ships to everyone at once</text><text class="nt" x="574" y="1346.0">written before launch</text><a href="#brief-design"><rect class="bx" x="900" y="1318.0" width="312" height="28"/><rect class="g-pat" x="900" y="1318.0" width="11" height="28" fill="url(#t-cau)"/><text x="922" y="1336.0"><tspan class="b" style="font-size:12.5px">Design brief</tspan><tspan dx="8" class="tk">causal inference notebook</tspan></text></a><text class="mo" x="574" y="1380.0">it changed the measurement</text><text class="nt" x="574" y="1400.0">record the break</text><a href="#brief-floor"><rect class="bx" x="900" y="1372.0" width="312" height="28"/><rect class="g-floor" x="900" y="1372.0" width="11" height="28"/><text x="922" y="1390.0"><tspan class="b" style="font-size:12.5px">Floor brief</tspan><tspan dx="8" class="tk">semantic layer, tracking plan</tspan></text></a><text class="mo" x="574" y="1420.0">a comparison exists</text><text class="nt" x="574" y="1440.0">and a booked read</text><a href="#brief-design"><rect class="bx" x="900" y="1412.0" width="312" height="28"/><rect class="g-pat" x="900" y="1412.0" width="11" height="28" fill="url(#t-cau)"/><text x="922" y="1430.0"><tspan class="b" style="font-size:12.5px">Design brief</tspan><tspan dx="8" class="tk">causal inference notebook</tspan></text></a><text class="mo" x="574" y="1460.0">none</text><text class="nt" x="574" y="1480.0">a holdout next time</text><a href="#exit-nonumber"><rect class="bxe" x="900" y="1452.0" width="312" height="28"/><text x="914" y="1470.0"><tspan class="tl">exit</tspan><tspan dx="8" class="b" style="font-size:12.5px">no defensible number</tspan></text></a><text class="mo" x="574" y="1500.0">how it is used</text><text class="nt" x="574" y="1520.0">a booked usage read, on its own route record</text><a href="#brief-analysis"><rect class="bx" x="900" y="1492.0" width="312" height="28"/><rect class="g-pat" x="900" y="1492.0" width="11" height="28" fill="url(#t-desc)"/><text x="922" y="1510.0"><tspan class="b" style="font-size:12.5px">Analysis brief</tspan><tspan dx="8" class="tk">product analytics notebook</tspan></text></a></svg></div>
     </figure>
-    <div class="notes">
-      <section class="note">
-        <p class="tag"><span class="num" aria-hidden="true">1</span><span class="e">you can, or could have</span><span class="to">into Experimentation</span></p>
-        <div class="leaf">
-          <h3>Before it ships, it is a choice</h3>
-          <p class="cap">Once it has launched, <span class="mark">can you randomise?</span> is a fact about the past. Asked early, it is a design decision you still own:</p>
-          <ul class="opts">
-            <li>hold out a slice of users</li>
-            <li>stagger the rollout by market or by cohort</li>
-            <li>randomise the prompt, not the feature</li>
-          </ul>
-        </div>
-      </section>
-      <section class="note">
-        <p class="tag"><span class="num" aria-hidden="true">2</span><span class="e">it already happened</span><span class="to">into Causal Inference</span></p>
-        <div class="leaf">
-          <h3>Pick the method by how assignment happened</h3>
-          <table class="meth">
-            <thead><tr><th class="pic"><span class="sr">Shape</span></th><th>Method</th><th>Use it when</th></tr></thead>
-            <tbody>
-              <tr><td class="pic"><svg class="pict" viewBox="0 0 56 28" aria-hidden="true"><path class="s" d="M3 19H26M26 9H53"/><path class="d" d="M26 3V25"/></svg></td><td>ITS</td><td>one unit, one switch date, no untreated twin</td></tr>
-              <tr><td class="pic"><svg class="pict" viewBox="0 0 56 28" aria-hidden="true"><path class="w" d="M3 22L53 18"/><path class="s" d="M3 16L26 13M26 6L53 2"/><path class="d" d="M26 13L53 10"/><path class="d" d="M26 2V26"/></svg></td><td>DiD</td><td>treated and untreated units, both seen before and after</td></tr>
-              <tr><td class="pic"><svg class="pict" viewBox="0 0 56 28" aria-hidden="true"><path class="w" d="M3 8L26 10L53 12M3 22L26 20L53 21M3 17L26 15L53 18"/><path class="s" d="M3 14L26 13L53 4"/><path class="d" d="M26 13L53 14"/><path class="d" d="M26 2V26"/></svg></td><td>Synthetic control</td><td>one treated unit, many untreated ones to blend</td></tr>
-              <tr><td class="pic"><svg class="pict" viewBox="0 0 56 28" aria-hidden="true"><circle class="f" cx="14" cy="6" r="2.6"/><circle class="f" cx="14" cy="14" r="2.6"/><circle class="f" cx="14" cy="22" r="2.6"/><circle class="o" cx="42" cy="8" r="2.6"/><circle class="o" cx="42" cy="15" r="2.6"/><circle class="o" cx="42" cy="23" r="2.6"/><path class="w" d="M17 6L39 8M17 14L39 15M17 22L39 23"/></svg></td><td>Matching</td><td>groups differ on things you can actually observe</td></tr>
-              <tr><td class="pic"><svg class="pict" viewBox="0 0 56 28" aria-hidden="true"><circle class="o" cx="8" cy="18" r="5"/><circle class="o" cx="28" cy="18" r="5"/><circle class="o" cx="48" cy="18" r="5"/><text x="8" y="20.5" text-anchor="middle">Z</text><text x="28" y="20.5" text-anchor="middle">X</text><text x="48" y="20.5" text-anchor="middle">Y</text><path class="s" d="M13 18H22M33 18H42"/><circle class="o" cx="38" cy="5" r="3.5"/><path class="d" d="M35 7L30 13M41 7L46 13"/></svg></td><td>IV</td><td>something shifted uptake without touching the outcome</td></tr>
-            </tbody>
-          </table>
-          <div class="warn">
-            <p class="cap">If none of these fit, you do not have a comparison group. Say that out loud rather than shipping the number anyway.</p>
-          </div>
-        </div>
-      </section>
-    </div>
+    <div class="tlist"><div class="tl-spine"><p class="lab">The spine, for every sub-type</p><ol><li><b>decision</b>who decides what? exit: <a href="#exit-backlog">backlog</a>, when nobody decides, or it is already decided, and the lookup settles nothing</li><li><b>lookup</b>answered before? exit: <a href="#exit-link">send the link</a>, when settled, or already on a dashboard; a stale entry goes on with a prior</li><li><b>trust</b>do I trust the metric? <a href="#brief-floor">floor brief</a>, when not trusted: the question is parked and resumes at step 3</li></ol></div><div class="door" id="l-door-a"><div class="dh"><h3>A &middot; An ask</h3><p class="lab">Value of information</p><p>Who decides what? Then: what did they name?</p></div><div class="sub" id="l-a-product"><p>Product question<span>named nothing</span></p><ul><li><span class="c">description, once</span><a class="to" href="#brief-analysis"><span class="pg pg-desc" aria-hidden="true"></span>Analysis brief<span class="tk">product analytics notebook</span></a></li><li><span class="c">a number read on a schedule</span><a class="to" href="#brief-dashboard"><span class="pg pg-desc" aria-hidden="true"></span>Dashboard brief<span class="tk">BI tool, owned by data engineering</span></a></li><li><span class="c">what will happen</span><a class="to" href="#brief-forecast"><span class="pg pg-pred" aria-hidden="true"></span>Forecast brief<span class="tk">forecasting notebook</span></a></li><li><span class="c">what a change would do</span><span class="n">at the stage the change has reached</span><a class="to go" href="#l-door-c">&#8617; into door C</a></li></ul></div><div class="sub" id="l-a-solution"><p>Solution request<span>named a method: ask why</span></p><ul><li><span class="c">a decision repeated at volume</span><span class="n">ask why until the decision shows</span><a class="to" href="#brief-model"><span class="pg pg-pred" aria-hidden="true"></span>Model brief<span class="tk">ML platform, or bluML</span></a></li><li><span class="c">anything else</span><a class="to go" href="#l-a-product">&#8617; re-enters as a product question</a></li></ul></div><div class="sub" id="l-a-measurement"><p>Measurement request<span>named a metric</span></p><ul><li><span class="c">a decision reads it</span><span class="n">track it, define it, or two numbers disagree</span><a class="to" href="#brief-floor"><span class="pg pg-floor" aria-hidden="true"></span>Floor brief<span class="tk">semantic layer, tracking plan</span></a></li></ul></div></div><div class="door" id="l-door-b"><div class="dh"><h3>B &middot; A number</h3><p class="lab">Measurement validity</p><p>Is the number real? Then: does it carry a cause?</p></div><div class="sub" id="l-b-moved"><p>Metric moved<span>no cause attached</span></p><ul><li><span class="c">inside the usual swing</span><a class="to ex" href="#exit-noise"><span class="pg pg-exit" aria-hidden="true"></span>exit: noise</a></li><li><span class="c">outside it</span><span class="n">often ends in a hypothesis for door C</span><a class="to" href="#brief-analysis"><span class="pg pg-desc" aria-hidden="true"></span>Analysis brief<span class="tk">product analytics notebook</span></a></li></ul></div><div class="sub" id="l-b-claim"><p>Result or claim<span>a cause attached</span></p><ul><li><span class="c">ran under a brief</span><span class="n">held to that brief's must-show lines</span><a class="to" href="#brief-desk"><span class="pg pg-ceil" aria-hidden="true"></span>Return desk<span class="tk">knowledge base, prior store</span></a></li><li><span class="c">no brief, and seen after a launch</span><a class="to" href="#brief-design"><span class="pg pg-cau" aria-hidden="true"></span>Design brief<span class="tk">causal inference notebook</span></a></li><li><span class="c">an offline model score</span><span class="n">of an online test</span><a class="to" href="#brief-prereg"><span class="pg pg-exp" aria-hidden="true"></span>Pre-registration<span class="tk">experimentation platform</span></a></li><li><span class="c">nothing to compare with</span><a class="to ex" href="#exit-nonumber"><span class="pg pg-exit" aria-hidden="true"></span>exit: no defensible number</a></li></ul></div></div><div class="door" id="l-door-c"><div class="dh"><h3>C &middot; A change</h3><p class="lab">Identification</p><p>Who assigns it, and where does its effect come from? Then: how real is it?</p></div><div class="sub" id="l-c-whatif"><p>1 · What-if<span>imagined</span></p><ul><li><span class="c">a target with no lever</span><a class="to" href="#brief-forecast"><span class="pg pg-pred" aria-hidden="true"></span>Forecast brief<span class="tk">forecasting notebook</span></a></li><li><span class="c">the effect has a source</span><span class="n">or a range that flips the plan</span><a class="to" href="#brief-scenario"><span class="pg pg-pred" aria-hidden="true"></span>Scenario brief<span class="tk">planning model</span></a></li><li><span class="c">the lever is reset every period</span><span class="n">an allocation</span><a class="to" href="#brief-model"><span class="pg pg-pred" aria-hidden="true"></span>Model brief<span class="tk">ML platform, or bluML</span></a></li><li><span class="c">no source, and the plan can wait</span><a class="to go" href="#l-c-hypothesis">&#8617; into 2 · hypothesis</a></li></ul></div><div class="sub" id="l-c-hypothesis"><p>2 · Hypothesis<span>proposed</span></p><ul><li><span class="c">no mechanism</span><a class="to ex" href="#exit-sendback"><span class="pg pg-exit" aria-hidden="true"></span>exit: send back</a></li><li><span class="c">no size yet</span><span class="n">a ceiling and a prior-anchored estimate</span><a class="to" href="#brief-analysis"><span class="pg pg-desc" aria-hidden="true"></span>Analysis brief<span class="tk">product analytics notebook</span></a></li><li><span class="c">below the MDE</span><a class="to ex" href="#exit-small"><span class="pg pg-exit" aria-hidden="true"></span>exit: too small to test</a></li><li><span class="c">above it, and decided per user</span><span class="n">uplift</span><a class="to" href="#brief-model"><span class="pg pg-pred" aria-hidden="true"></span>Model brief<span class="tk">ML platform, or bluML</span></a></li><li><span class="c">above it</span><a class="to go" href="#l-c-planned">&#8617; becomes 3 · launch planned</a></li></ul></div><div class="sub" id="l-c-planned"><p>3 · Launch planned<span>planned</span></p><ul><li><span class="c">no exposure log</span><span class="n">log exposure first</span><a class="to" href="#brief-floor"><span class="pg pg-floor" aria-hidden="true"></span>Floor brief<span class="tk">semantic layer, tracking plan</span></a></li><li><span class="c">a flag or a holdout</span><a class="to" href="#brief-prereg"><span class="pg pg-exp" aria-hidden="true"></span>Pre-registration<span class="tk">experimentation platform</span></a></li><li><span class="c">ships to everyone at once</span><span class="n">written before launch</span><a class="to" href="#brief-design"><span class="pg pg-cau" aria-hidden="true"></span>Design brief<span class="tk">causal inference notebook</span></a></li></ul></div><div class="sub" id="l-c-shipped"><p>4 · Launch shipped<span>by us, or done to us</span></p><ul><li><span class="c">it changed the measurement</span><span class="n">record the break</span><a class="to" href="#brief-floor"><span class="pg pg-floor" aria-hidden="true"></span>Floor brief<span class="tk">semantic layer, tracking plan</span></a></li><li><span class="c">a comparison exists</span><span class="n">and a booked read</span><a class="to" href="#brief-design"><span class="pg pg-cau" aria-hidden="true"></span>Design brief<span class="tk">causal inference notebook</span></a></li><li><span class="c">none</span><span class="n">a holdout next time</span><a class="to ex" href="#exit-nonumber"><span class="pg pg-exit" aria-hidden="true"></span>exit: no defensible number</a></li><li><span class="c">how it is used</span><span class="n">a booked usage read, on its own route record</span><a class="to" href="#brief-analysis"><span class="pg pg-desc" aria-hidden="true"></span>Analysis brief<span class="tk">product analytics notebook</span></a></li></ul></div></div></div>
+    <ul class="legend"><li><span class="pg pg-floor" aria-hidden="true"></span>the measurement floor</li><li><span class="pg pg-desc" aria-hidden="true"></span>description</li><li><span class="pg pg-exp" aria-hidden="true"></span><span class="pg pg-cau" aria-hidden="true"></span>causation</li><li><span class="pg pg-pred" aria-hidden="true"></span>prediction</li><li><span class="pg pg-ceil" aria-hidden="true"></span>the knowledge ceiling</li><li><span class="pg pg-exit" aria-hidden="true"></span>exit, no tool</li><li><span class="re">&#8617;</span>back into another sub-type</li></ul>
+    <p class="treenote">A request that fits no row walks the tree the doors join: description, a forecast or a change; decided once or continuously; who assigns it. One door can open two questions: a launch asks both whether it worked and how it is used, so it gets two route records, each with its own brief.</p>
   </div>
-</section>
+</div>
 
+<div class="band" id="briefs">
+  <div class="secthead"><p class="lab">Eight briefs and the return desk</p><p class="small">each brief for a kind of tool your team already runs</p></div>
+  <div class="scrollx" role="region" aria-label="The briefs and what each must show" tabindex="0"><table class="btab"><thead><tr><th>Final node</th><th>Position</th><th>For</th><th>Written by</th><th>Must show</th></tr></thead><tbody><tr id="brief-floor"><td><span class="gl nm"><span class="pg pg-floor" aria-hidden="true"></span>Floor brief</span><span class="from">from the spine &middot; trust; A &middot; measurement request; C &middot; 3 launch planned; C &middot; 4 launch shipped</span></td><td class="ps">The measurement floor</td><td class="fo">semantic layer, tracking plan</td><td class="wb"><a class="mk" href="../skills/defining-metrics/" target="_blank" rel="noopener">defining-metrics</a></td><td class="ms"><ul><li>the number rebuilt from the text alone, matching</li><li>two numbers: the difference that explains the gap, and the one definition kept</li><li>validated end to end, with enough history to know its variance</li><li>a break: its date and size, where every later read sees it</li><li>the status it leaves, dated: trusted, provisional or deprecated</li></ul></td></tr><tr id="brief-analysis"><td><span class="gl nm"><span class="pg pg-desc" aria-hidden="true"></span>Analysis brief</span><span class="from">from A &middot; product question; B &middot; metric moved; C &middot; 2 hypothesis; C &middot; 4 launch shipped</span></td><td class="ps">Description</td><td class="fo">product analytics notebook</td><td class="wb"><a class="mk" href="../skills/forming-hypotheses/" target="_blank" rel="noopener">forming-hypotheses</a></td><td class="ms"><ul><li>the floor checks, run before any story</li><li>mix and rate summing to the change, and the funnel step that carries it</li><li>every cut counted, beside the false-discovery adjustment</li><li>sizing: the ceiling, the anchored estimate, the MDE at this traffic</li><li>a verdict, with no effect size claimed</li><li>a hypothesis: if we change X, metric Y moves by about Z, because W</li></ul></td></tr><tr id="brief-dashboard"><td><span class="gl nm"><span class="pg pg-desc" aria-hidden="true"></span>Dashboard brief</span><span class="from">from A &middot; product question</span></td><td class="ps">Description</td><td class="fo">BI tool, owned by data engineering</td><td class="wb"><a class="mk" href="../skills/forming-hypotheses/" target="_blank" rel="noopener">forming-hypotheses</a></td><td class="ms"><ul><li>each tile names the decision it serves</li><li>only trusted definitions, each linked to where it is defined</li><li>alerts that fire at the stated swing</li><li>a review booked on the retire-by date</li></ul></td></tr><tr id="brief-prereg"><td><span class="gl nm"><span class="pg pg-exp" aria-hidden="true"></span>Pre-registration</span><span class="from">from B &middot; result or claim; C &middot; 3 launch planned</span></td><td class="ps">Causation</td><td class="fo">experimentation platform</td><td class="wb"><a class="mk" href="../skills/designing-experiments/" target="_blank" rel="noopener">designing-experiments</a></td><td class="ms"><ul><li>sample ratio within the intended split, exposure equal across arms</li><li>guardrails read before the primary metric</li><li>the effect and its interval under the licence actually held</li><li>the registered segment only</li><li>the effect shrunk toward this metric's past effects, beside the raw one</li></ul></td></tr><tr id="brief-design"><td><span class="gl nm"><span class="pg pg-cau" aria-hidden="true"></span>Design brief</span><span class="from">from B &middot; result or claim; C &middot; 3 launch planned; C &middot; 4 launch shipped</span></td><td class="ps">Causation</td><td class="fo">causal inference notebook</td><td class="wb"><a class="mk" href="../skills/choosing-causal-designs/" target="_blank" rel="noopener">choosing-causal-designs</a></td><td class="ms"><ul><li>the counterfactual in one sentence, and the data that stands in for it</li><li>the identifying assumption in the requester's words</li><li>the falsification checks the design lists, run and passed</li><li>the threat the design cannot exclude</li><li>the effect with its interval</li></ul></td></tr><tr id="brief-forecast"><td><span class="gl nm"><span class="pg pg-pred" aria-hidden="true"></span>Forecast brief</span><span class="from">from A &middot; product question; C &middot; 1 what-if</span></td><td class="ps">Prediction</td><td class="fo">forecasting notebook</td><td class="wb"><a class="mk" href="../skills/building-models/" target="_blank" rel="noopener">building-models</a></td><td class="ms"><ul><li>a point and an interval per period, assuming nothing changes</li><li>the interval widening with the horizon</li><li>the error against the seasonal naive; at 1 or above, the naive is the forecast</li><li>each known change outside the forecast, never folded into it</li><li>below several full seasons: the naive, and the history a model needs</li></ul></td></tr><tr id="brief-scenario"><td><span class="gl nm"><span class="pg pg-pred" aria-hidden="true"></span>Scenario brief</span><span class="from">from C &middot; 1 what-if</span></td><td class="ps">Prediction</td><td class="fo">planning model</td><td class="wb"><a class="mk" href="../skills/building-models/" target="_blank" rel="noopener">building-models</a></td><td class="ms"><ul><li>the no-change forecast and each lever's effect side by side, never blended</li><li>every effect labelled with its source</li><li>for each assumption, the value at which the plan changes</li><li>the assumed effect to measure first</li><li>competing levers as overlapping or as alternatives, never added</li></ul></td></tr><tr id="brief-model"><td><span class="gl nm"><span class="pg pg-pred" aria-hidden="true"></span>Model brief</span><span class="from">from A &middot; solution request; C &middot; 1 what-if; C &middot; 2 hypothesis</span></td><td class="ps">Prediction</td><td class="fo">ML platform, or bluML</td><td class="wb"><a class="mk" href="../skills/building-models/" target="_blank" rel="noopener">building-models</a></td><td class="ms"><ul><li>fit before a cutoff, scored after it, with a gap the length of the label horizon</li><li>every feature that separates the outcome on its own, explained or removed</li><li>precision at the operating point against the base rate, as a lift</li><li>calibration, if scores are read as probabilities</li><li>for uplift, the Qini curve on randomised rows</li><li>the model against the current rule, on the same rows</li><li>a launch test against the current rule, with a permanent holdout when it runs continuously</li><li>below the volume bar: a written rule, and the volume a model needs</li></ul></td></tr><tr id="brief-desk"><td><span class="gl nm"><span class="pg pg-ceil" aria-hidden="true"></span>Return desk</span><span class="from">from B &middot; result or claim</span></td><td class="ps">The knowledge ceiling</td><td class="fo">knowledge base, prior store</td><td class="wb"><a class="mk" href="../skills/checking-results/" target="_blank" rel="noopener">checking-results</a></td><td class="ms"><ul><li>each of the brief's must-show lines, met or answered none with a reason</li><li>a verdict: clears the rule, misses it, no result, or salvaged</li><li>the belief: the lever, the shrunk size, the conditions, the expiry event</li><li>a knowledge entry, with losses, nulls and refusals written like wins</li><li>a prior record, except for a provisional metric, a one-off forecast, an offline score or a scenario miss</li></ul></td></tr></tbody></table></div>
+</div>
 
+<div class="band" id="exits">
+  <div class="secthead"><p class="lab">Six exits</p><p class="small">a final node with no brief, stated to the requester plainly</p></div>
+  <div class="cells bexits"><div id="exit-backlog"><p class="lab"><span class="pg pg-exit" aria-hidden="true"></span>Exit</p><b>Backlog</b><p class="w">nobody decides anything differently on the answer, or the decision is already made</p><p class="f">from the spine &middot; decision, after the lookup</p></div><div id="exit-link"><p class="lab"><span class="pg pg-exit" aria-hidden="true"></span>Exit</p><b>Send the link</b><p class="w">answered before, or already on a dashboard</p><p class="f">from the spine &middot; lookup</p></div><div id="exit-noise"><p class="lab"><span class="pg pg-exit" aria-hidden="true"></span>Exit</p><b>Noise</b><p class="w">the move sits inside the metric's usual swing</p><p class="f">from B &middot; metric moved</p></div><div id="exit-small"><p class="lab"><span class="pg pg-exit" aria-hidden="true"></span>Exit</p><b>Too small to test</b><p class="w">the most the change could move the metric is below the MDE at the traffic the surface can afford</p><p class="f">from C &middot; 2 hypothesis</p></div><div id="exit-sendback"><p class="lab"><span class="pg pg-exit" aria-hidden="true"></span>Exit</p><b>Send back</b><p class="w">no mechanism: nobody can write if we change X, metric Y moves because Z</p><p class="f">from C &middot; 2 hypothesis</p></div><div id="exit-nonumber"><p class="lab"><span class="pg pg-exit" aria-hidden="true"></span>Exit</p><b>No defensible number</b><p class="w">nothing to compare with: say so, offer a holdout for the next one, file the refusal</p><p class="f">from B &middot; result or claim; C &middot; 4 launch shipped</p></div></div>
+</div>
+
+<div class="band" id="shape">
+  <div class="secthead"><p class="lab">Every brief, one shape</p><p class="small">and the loop that files what it taught</p></div>
+  <div class="anplate"><figure><div class="dw"><svg viewBox="-1 -1 1217 202" class="tv" role="img" aria-label="Every brief has one shape: the shared header (route, decision, known, trust, read-back), what it gathers, and what the output must show. The team&#x27;s tool runs it. The return desk holds the output to the brief&#x27;s own must-show lines; every verdict is filed as a belief, a knowledge entry and a prior record, which the next lookup reads; no result goes back to its brief."><defs><marker id="aw-ah" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="ink"/></marker><pattern id="aw-desc" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="ink"/></pattern><pattern id="aw-exp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="ink"/></pattern><pattern id="aw-pred" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="ink"/></pattern><pattern id="aw-cau" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="inkl"/></pattern></defs><rect class="bx" x="0" y="40" width="186" height="70"/><text class="b" x="14" y="62" style="font-size:12.5px">Shared header</text><text class="dm" x="14" y="80">route · decision · known</text><text class="dm" x="14" y="95">trust · read-back</text><path class="lk" marker-end="url(#aw-ah)" d="M186 75H201"/><rect class="bx" x="204" y="40" width="186" height="70"/><text class="b" x="218" y="62" style="font-size:12.5px">Gathers</text><text class="dm" x="218" y="80">what the method needs</text><text class="dm" x="218" y="95">before anyone starts</text><path class="lk" marker-end="url(#aw-ah)" d="M390 75H405"/><rect class="bx" x="408" y="40" width="186" height="70"/><text class="b" x="422" y="62" style="font-size:12.5px">Must show</text><text class="dm" x="422" y="80">the list the output</text><text class="dm" x="422" y="95">will be held to</text><path class="lk" marker-end="url(#aw-ah)" d="M594 75H609"/><rect class="bxe" x="612" y="40" width="186" height="70"/><text class="b" x="626" y="62" style="font-size:12.5px">The team's tool</text><text class="dm" x="626" y="80">runs it; gallop</text><text class="dm" x="626" y="95">computes nothing</text><path class="lk" marker-end="url(#aw-ah)" d="M798 75H813"/><rect class="bx" x="816" y="40" width="186" height="70"/><text class="b" x="830" y="62" style="font-size:12.5px">Return desk</text><text class="dm" x="830" y="80">holds the output to</text><text class="dm" x="830" y="95">the brief's own list</text><path class="lk" marker-end="url(#aw-ah)" d="M1002 75H1017"/><rect class="bx" x="1020" y="40" width="186" height="70"/><text class="b" x="1034" y="62" style="font-size:12.5px">Filed</text><text class="dm" x="1034" y="80">belief · knowledge entry</text><text class="dm" x="1034" y="95">prior record</text><path class="lk" marker-end="url(#aw-ah)" d="M909 110V140H501V113"/><text class="mo" x="705" y="134" text-anchor="middle">no result: back to its brief</text><path class="ds" marker-end="url(#aw-ah)" d="M1113 110V180H93V113"/><text class="nt" x="603" y="174" text-anchor="middle">what is filed is what the next lookup reads: the Known line of the next brief</text><text class="tl" x="0" y="22">the brief, as gallop writes it</text><path class="lg" d="M0 30H594"/><text class="tl" x="612" y="22">outside gallop</text><path class="lg" d="M612 30H798"/><text class="tl" x="816" y="22">back at gallop</text><path class="lg" d="M816 30H1206"/></svg></div><div class="dn"><svg viewBox="-1 -1 362 568" class="tv" role="img" aria-label="Every brief has one shape: the shared header (route, decision, known, trust, read-back), what it gathers, and what the output must show. The team&#x27;s tool runs it. The return desk holds the output to the brief&#x27;s own must-show lines; every verdict is filed as a belief, a knowledge entry and a prior record, which the next lookup reads; no result goes back to its brief."><defs><marker id="an-ah" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7z" class="ink"/></marker><pattern id="an-desc" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" class="ink"/></pattern><pattern id="an-exp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" class="ink"/></pattern><pattern id="an-pred" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="1" class="ink"/></pattern><pattern id="an-cau" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" class="inkl"/></pattern></defs><text class="tl" x="40" y="12">the brief, as gallop writes it</text><rect class="bx" x="40" y="22" width="280" height="58"/><text class="b" x="54" y="44" style="font-size:12.5px">Shared header</text><text class="dm" x="54" y="62">route · decision · known · trust · read-back</text><path class="lk" marker-end="url(#an-ah)" d="M180.0 80V107"/><rect class="bx" x="40" y="110" width="280" height="58"/><text class="b" x="54" y="132" style="font-size:12.5px">Gathers</text><text class="dm" x="54" y="150">what the method needs before anyone starts</text><path class="lk" marker-end="url(#an-ah)" d="M180.0 168V195"/><rect class="bx" x="40" y="198" width="280" height="58"/><text class="b" x="54" y="220" style="font-size:12.5px">Must show</text><text class="dm" x="54" y="238">the list the output will be held to</text><path class="lk" marker-end="url(#an-ah)" d="M180.0 256V267"/><text class="tl" x="40" y="282">outside gallop</text><rect class="bxe" x="40" y="292" width="280" height="58"/><text class="b" x="54" y="314" style="font-size:12.5px">The team's tool</text><text class="dm" x="54" y="332">runs it; gallop computes nothing</text><path class="lk" marker-end="url(#an-ah)" d="M180.0 350V361"/><text class="tl" x="40" y="376">back at gallop</text><rect class="bx" x="40" y="386" width="280" height="58"/><text class="b" x="54" y="408" style="font-size:12.5px">Return desk</text><text class="dm" x="54" y="426">holds the output to the brief's own list</text><path class="lk" marker-end="url(#an-ah)" d="M180.0 444V471"/><rect class="bx" x="40" y="474" width="280" height="58"/><text class="b" x="54" y="496" style="font-size:12.5px">Filed</text><text class="dm" x="54" y="514">belief · knowledge entry · prior record</text><path class="lk" marker-end="url(#an-ah)" d="M40 415H20V227H37"/><text class="mo" x="14" y="352.0" transform="rotate(-90 14 352.0)">no result: back to its brief</text><path class="ds" marker-end="url(#an-ah)" d="M320 503H342V51H323"/><text class="nt" x="360" y="558" text-anchor="end">what is filed is what the next lookup reads</text></svg></div></figure></div>
+</div>
 </main>
 
 <footer class="band cells foot">
   <div>
     <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
-    <p>Route the question before it becomes an analysis. Product data science as
-    agent skills.</p>
+    <p>Route the question, write the brief, file what it taught. Product data
+    science as agent skills.</p>
   </div>
   <div>
     <p class="lab">Read</p>
     <a href="../map/" target="_blank" rel="noopener">The method map</a>
     <a href="../routing/" target="_blank" rel="noopener">Routing</a>
-    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge layer</a>
+    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge ceiling</a>
     <a href="../loop/" target="_blank" rel="noopener">The loop</a>
   </div>
   <div>
@@ -389,19 +254,20 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
 </footer>
 
 <script>
-  (function () {
-    document.querySelectorAll(".fitctl").forEach(function (b) {
-      var fig = document.getElementById(b.getAttribute("aria-controls"));
-      if (!fig) return;
-      b.addEventListener("click", function () {
-        var fit = fig.classList.toggle("fit");
-        var label = fit ? "Show at actual size" : "Fit to screen";
-        b.classList.toggle("is-fit", fit);
-        b.setAttribute("title", label);
-        b.setAttribute("aria-label", label);
+  document.querySelectorAll(".snip .copy, .codecopy .copy").forEach(function (b) {
+    if (!navigator.clipboard) { b.hidden = true; return; }
+    b.addEventListener("click", function () {
+      var box = b.closest(".snip, .codecopy");
+      var pre = box.querySelector("pre").cloneNode(true);
+      pre.querySelectorAll(".p").forEach(function (g) { g.remove(); });
+      // a prompt snippet loses the space its glyph left; a code block keeps its indentation
+      var text = box.classList.contains("snip") ? pre.textContent.replace(/^ /gm, "") : pre.textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = "Copy"; }, 1600);
       });
     });
-  })();
+  });
   (function () {
     var nav = document.querySelector(".nav"), btn = nav && nav.querySelector(".menu");
     if (!btn) return;
@@ -413,6 +279,46 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
     nav.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
     });
+  })();
+  (function () {
+    // a link into a reference document lands on a collapsed block, which the
+    // browser scrolls to and leaves shut. Open the one being pointed at.
+    function openTarget() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === "DETAILS" && !el.open) {
+        el.open = true;
+        el.scrollIntoView();
+      }
+    }
+    addEventListener("hashchange", openTarget);
+    openTarget();
+  })();
+  (function () {
+    // the contents mark the section the reader is in: the last heading to have
+    // crossed the top of the viewport, rechecked on a frame rather than on
+    // every scroll event.
+    var rail = document.querySelector(".rail");
+    if (!rail) return;
+    var links = [].slice.call(rail.querySelectorAll("a"));
+    var heads = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    });
+    var queued = false;
+    function mark() {
+      queued = false;
+      var at = -1;   // above the first heading nothing is marked
+      for (var j = 0; j < heads.length; j++) {
+        if (heads[j] && heads[j].getBoundingClientRect().top <= 96) at = j;
+      }
+      links.forEach(function (a, k) {
+        if (k === at) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    addEventListener("scroll", function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, {passive: true});
+    mark();
   })();
   (function () {
     var root = document.documentElement;
@@ -436,5 +342,19 @@ figure.dg .fitctl{position:absolute;top:10px;right:12px;margin:0;z-index:1}
   })();
 </script>
 
+<script>
+  /* the tree at its own size scrolls sideways below 1080px; fitted, it takes
+     the width (or, on a wide screen, the height) of the window instead */
+  document.querySelectorAll(".fitctl").forEach(function (b) {
+    var fig = document.getElementById(b.getAttribute("aria-controls"));
+    var label = b.querySelector(".t");
+    b.addEventListener("click", function () {
+      var fit = fig.classList.toggle("fit");
+      b.classList.toggle("is-fit", fit);
+      b.setAttribute("aria-pressed", String(fit));
+      label.textContent = fit ? "Actual size" : "Fit to screen";
+    });
+  });
+</script>
 </body>
 </html>
