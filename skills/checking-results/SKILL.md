@@ -1,0 +1,229 @@
+---
+name: checking-results
+description: "The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and the prior record. Never computes. Use when a test finishes or someone reports a lift, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it, when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year."
+---
+
+# Checking results
+
+The knowledge ceiling on the map, and the return desk for every brief
+gallop writes. A brief is written before the work, with a must-show list;
+the team's tool does the work; the result comes back here and is held to
+that list, in a fixed order, with the checks before the number. Then it is
+filed: the belief, the knowledge entry and the prior record. The filing is
+what the next question's lookup reads, which is how the loop closes.
+
+This skill computes nothing. It reads what the tool returned against the
+lines the brief set, and names any line the result does not meet. The
+return desk's template: [templates/return-desk.md](templates/return-desk.md).
+
+## 0 · Which brief did it run under?
+
+Find the brief on the route record, and its decision rule, verbatim. The
+rule is read first and the result last: reading the number before the rule
+is how the rule gets reinterpreted to fit the number. Write the filing's
+skeleton before looking at the result.
+
+- **A pre-registration**: steps 1 to 5, in order.
+- **Any other brief**: step 6, against that brief's must-show lines.
+- **No brief**: the number is a claim, not a result. It arrives at routing
+  door B as a result or claim, and is checked against what its brief would
+  have required. Say so first, because every check below
+  weakens without a commitment made before the data: a test with no
+  registered segment has no segment to read, and an effect with no
+  decision rule decides nothing.
+
+## 1 · The trust gate, before any effect
+
+Two checks, and a failure at either stops the reading: no result exists.
+The cause taxonomy and the exposure cases:
+[reference/trust-gate.md](reference/trust-gate.md).
+
+- **Sample ratio.** The result shows assignment counts per arm tested
+  against the intended split at alpha 0.001. A 0.4% imbalance at a
+  million units looks like nothing on a dashboard and is a broken test.
+  There is no correction: a biased assignment is not a smaller sample, it
+  is a different population per arm.
+- **Exposure.** Did the variant reach anyone, at the same rate in both
+  arms? Differential exposure is a trigger bug and invalidates the
+  comparison. Uniform under-exposure dilutes the effect toward zero; the
+  result shows the diluted and the scaled numbers, each labelled.
+
+## 2 · Guardrails before the primary
+
+The guardrails are read first, in the pre-registration's order. A win on
+the primary with a guardrail breach is a rollback, not a trade-off
+discussion, because the trade was made when the guardrail was registered.
+A rollback triggered by a guardrail is the system working, and it is filed
+like any other result.
+
+## 3 · The effect, under the licence actually held
+
+The interval is read under the design that actually ran, not the one that
+was planned:
+
+- **Fixed horizon, and nobody looked early**: the plain interval stands.
+- **Peeked without a sequential design**: the nominal p-value is broken
+  (daily peeking roughly triples the false positive rate) and the effect is
+  selected on noise. The result shows the effect against always-valid
+  bounds, labelled salvaged, not as designed.
+- **Sequential by design**: read against the pre-declared boundary. A
+  day-three crossing of an always-valid bound is a licensed stop.
+
+**Variance reduction** is valid only when the covariate was fully
+determined before the first unit was exposed and defined the same way for
+every unit, units with no history included. A covariate whose window
+overlaps the test subtracts part of the true effect: the one failure that
+biases the estimate rather than weakening it. The result shows the
+covariate's window ending before first exposure, one adjustment pooled
+across arms, and the correlation over all units, not only those with
+history. A triggered analysis changes the population the number is about,
+and says which.
+
+**A null is an interval, not a zero.** "No difference" when the MDE was
+1.4pp means "we could not have seen less than 1.4pp". The interval and the
+MDE are shown every time; an underpowered null read as a kill is as wrong
+as a noise spike read as a win.
+
+**Novelty.** When the daily effect trends down across the run, the
+horizon-end average overstates the long run. A decay slower than the run
+is invisible to any test the team can afford; a long-term holdback is the
+only instrument, worth recommending when the decision is expensive and the
+mechanism plausibly runs on novelty.
+
+## 4 · The registered segment
+
+Read the one segment the pre-registration named. Not the other eleven the
+platform offers: with eleven cuts at alpha 0.05, a "significant" segment
+is the expected outcome under a true null. Anything interesting in an
+unregistered cut is a hypothesis for the next test, filed as one.
+
+## 5 · Shrunk toward what this metric does
+
+Raw winners are inflated: a result is reported because it crossed a
+threshold, and crossing selects the draws noise pushed up. The planning
+number is the effect shrunk toward what this metric's past effects have
+been, shown beside the raw effect and its interval, each labelled. The
+shrunk number is the one written back. Why it works, the preconditions,
+and what to say when there is no history:
+[reference/shrinkage.md](reference/shrinkage.md).
+
+The past effects come from the prior store when the team keeps one, or
+from the prior records at the foot of the knowledge entries for this
+metric. With fewer than three comparable past effects in the same unit,
+the result is labelled unshrunk, and the raw number is never the forecast.
+
+## 6 · The other briefs
+
+Every other brief is held to its own must-show lines, read in the order
+the brief lists them. A line the output does not meet sends it back to the
+tool with that line named; the result is not checked until every line is
+met or answered "none" with a reason.
+
+| Brief | Held to, first | Comes back as |
+|---|---|---|
+| Floor brief | the number rebuilt from the text alone; the status it leaves, dated | the parked question resumes at routing step 3; no prior record |
+| Analysis brief | the floor checks run before any story; the cuts counted; no effect size claimed | a hypothesis goes to routing door C at stage 2; anything else is filed |
+| Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at routing door B as a metric moved |
+| Design brief | the four statements, then the effect with its interval | filed under its own design, never as an experiment |
+| Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
+| Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |
+| Model brief | out of time, leakage screened, lift at the operating point | the launch test comes back as a pre-registration's result |
+
+Three refusals hold across them. A forecast error is not an effect size.
+An offline model score is not an experiment result. A miss against a
+scenario mixes every lever's error with the forecast's, and reads no
+lever's effect.
+
+## The verdict
+
+One of four, stated plainly with the decision rule beside it:
+
+- **Passes and clears the rule** → the decision the rule names; file it.
+- **Passes and misses the rule** → kill or iterate; file it. Nulls are
+  filed with the same care as wins.
+- **No result** → the trust gate failed, or the output cannot meet a
+  must-show line. Back to its brief: diagnose, fix, rerun. Filed too: a
+  broken test is a lesson about the pipeline.
+- **Salvaged** (peeked without licence, diluted exposure) → a labelled,
+  weaker number with its caveat in the same sentence, and a note that the
+  next design fixes the licence.
+
+If the rule and the human decision diverge, both are recorded and why:
+that divergence is information about the rule.
+
+## The belief
+
+The result's number dies with the ticket. What survives is one sentence:
+not "variant B won, +2.1% on checkout completion" but "this product
+responds to friction removal at the payment step, worth about two points,
+and it held for six weeks". It carries:
+
+- **The lever**, generalised one step beyond the variant tested: "friction
+  at payment", not "all friction everywhere".
+- **The magnitude**, shrunk, as an expectation for planning.
+- **The conditions** it held under: season, mix, market, ramp.
+- **The expiry event**, named concretely ("expires if the checkout flow is
+  redesigned"), because a stale belief keeps answering a question nobody
+  asked again.
+
+If the metric is a proxy, one more sentence: the **proxy bridge**, what
+this result is assumed to be worth in the outcome the team actually cares
+about, so the assumption doing the work is written where it can be
+checked.
+
+## The knowledge entry
+
+One entry per question, in the team's knowledge base:
+[templates/knowledge-entry.md](templates/knowledge-entry.md). It holds the
+question, the decision it unblocked, the brief and design, the number, the
+belief, and what the team would do differently. It is attached to the
+question, not the feature ticket: tickets get archived; the question is
+what someone searches for in a year, and it is what routing's lookup
+reads. Losses, nulls, broken tests and refusals are written with the care
+of wins: an archive of wins is a marketing document, and an archive of
+what did not work stops the team paying twice for the same lesson.
+
+## The prior record
+
+The write that makes the next test cheaper. One record per effect,
+appended, never edited:
+
+```json
+{"id": "2026-09-signup-form-simplify", "metric": "activation_rate",
+ "date": "2026-09-03", "surface": "signup", "design": "experiment",
+ "effect": 0.0021, "unit": "pp", "se": 0.0009, "n_per_arm": 41000,
+ "decision": "ship",
+ "conditions": "September traffic mix, pre-redesign flow",
+ "expires_on": "signup flow redesign"}
+```
+
+When the team keeps a prior store, the record is appended there. When it
+does not, the same fields go at the foot of the knowledge entry, where the
+next lookup and the next MDE read them. Rules every record follows:
+
+- **The shrunk effect** is recorded, with its standard error. Recording
+  raw winners re-inflates the history that exists to deflate them.
+- **Nulls and losses are recorded too.** A history of wins alone is a
+  prior that says everything works; the true prior mean is near zero and
+  only the losses keep it there.
+- **Corrections supersede.** A later reanalysis adds a new record with
+  `supersedes`; nothing is edited.
+- **The design is named as it ran**: an interrupted time series is
+  recorded as `its`, so later sizing can weight it accordingly.
+- **Some results write no record.** A number from a provisional metric is
+  a hypothesis, not a decision: it states its expiry and writes neither a
+  record nor a knowledge entry. A forecast made once has no effect size:
+  its entry holds the forecast, its interval and the plan it set, and the
+  actual goes beside them when the window closes. An offline model score
+  and a miss against a scenario are not effects.
+
+## Done, defined
+
+The ticket closes when the result has been held to its brief, the verdict
+and the decision (ship, kill, iterate, rollback, no measurement) are
+written on the question by name, the belief is in the knowledge entry with
+its expiry event, and the prior record is appended where the team keeps
+its history. A forecast made once closes with the knowledge entry alone.
+The loop this closes is the one object in the system that gains value the
+longer it runs: measure the quarter by decisions produced and entries
+filed, not by wins.
