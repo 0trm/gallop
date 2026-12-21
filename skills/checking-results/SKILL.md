@@ -215,7 +215,9 @@ responds to friction removal at the payment step, worth about two points,
 and it held for six weeks". It carries:
 
 - **The lever**, generalised one step beyond the variant tested: "friction
-  at payment", not "all friction everywhere".
+  at payment", not "all friction everywhere". Read the sentence without
+  the feature's own name: if it stops making sense, it names the variant
+  ("the new card form") and not the lever.
 - **The magnitude**, shrunk, as an expectation for planning.
 - **The conditions** it held under: season, mix, market, ramp.
 - **The expiry event**, named concretely ("expires if the checkout flow is

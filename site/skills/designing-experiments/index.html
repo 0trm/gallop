@@ -254,9 +254,11 @@ anyone is looking.</li>
 <h2 id="choice-4-the-decision-rule-before-launch">Choice 4 · The decision rule, before launch</h2>
 <p>Written on the ticket before traffic starts, in the form: <em>if the interval
 excludes X, we ship; otherwise we do not.</em> X is a number the decider
-confirmed. Beside the rule goes one sentence in the decider's own words, saying which
-result means ship and which means do not, and who or what produces the
-interval. Plus:</p>
+confirmed. That form is for the platform. The decider reads the same rule
+first, with no method word in it and the number filled in: &quot;keep it if the
+report's low estimate is still above 2 points; otherwise take it out&quot;, with
+who or what produces that report. A message the decider will paste or
+approve carries only that sentence. Plus:</p>
 <ul>
 <li><strong>Guardrails attached up front</strong>: crashes, latency, refunds,
 unsubscribes, and the gaming guardrail from the metric's definition. A
@@ -463,8 +465,8 @@ GATHERS
   guardrails      &lt;crashes · latency · refunds · unsubscribes · the metric's gaming guardrail: each with its limit, or &quot;none&quot; and why&gt;
   segment         one, chosen from the mechanism: &lt;segment&gt;
   peeking         &lt;none: one read at the horizon | always-valid bounds | group-sequential, k looks&gt;
-  decision rule   if the interval excludes &lt;X&gt;, ship; else &lt;kill | iterate&gt;
-                  in the decider's words: &lt;which result means ship, which means do not&gt;; interval from &lt;tool or person&gt;
+  decision rule   for the decider: &quot;&lt;keep it&gt; if the report's low estimate is still above &lt;X&gt;; otherwise &lt;take it out&gt;&quot;; report from &lt;tool or person&gt;
+                  for the platform: if the interval excludes &lt;X&gt;, ship; else &lt;kill | iterate&gt;
                   guardrail breach: rollback, result still filed
 
 MUST SHOW
