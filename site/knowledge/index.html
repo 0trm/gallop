@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The knowledge layer · gallop</title>
-<meta name="description" content="The prior store and the knowledge repo: the only object that compounds.">
+<title>The knowledge ceiling · gallop</title>
+<meta name="description" content="What the return desk files: the belief, the knowledge entry and the prior record that the next lookup reads.">
 <link rel="canonical" href="https://0trm.dev/gallop/knowledge/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallop">
-<meta property="og:title" content="The knowledge layer · gallop">
-<meta property="og:description" content="The prior store and the knowledge repo: the only object that compounds.">
+<meta property="og:title" content="The knowledge ceiling · gallop">
+<meta property="og:description" content="What the return desk files: the belief, the knowledge entry and the prior record that the next lookup reads.">
 <meta property="og:url" content="https://0trm.dev/gallop/knowledge/">
 <meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -69,45 +69,62 @@
   <div class="cells pagehead">
     <div>
       <p class="lab kick">The ceiling</p>
-      <h1 class="d" style="font-size:34px">The knowledge layer</h1>
+      <h1 class="d" style="font-size:34px">The knowledge ceiling</h1>
       <p class="skdesc">The band across the top of <a href="../map/" target="_blank" rel="noopener">the map</a>, drawn as a band because every
-box touches it. It is not a stage and it is not a method: it is where the map
-keeps what it learned.</p>
+brief comes back to it. It is not a method: it is where a team keeps what
+each result taught. <a href="../skills/checking-results/" target="_blank" rel="noopener"><code>checking-results</code></a>, the
+return desk, writes to it; the lookup at step 1 of
+<a href="../routing/" target="_blank" rel="noopener">routing</a> reads it before any brief is written. That read is
+how the loop closes.</p>
     </div>
   </div>
 </div>
-<div class="band docgrid norail"><div class="doc">
-<p>It is the only object in the whole system that gets more valuable the longer
-a team runs it. Everything else on the map answers a question and stops; the
-ceiling is where the answers accumulate into something the next question can
-stand on. It has two halves, and they are different kinds of object.</p>
-<h2 id="the-knowledge-repo">The knowledge repo</h2>
-<p>Prose. One searchable entry per question, holding the design, the number,
-the decision, and what you would do differently, with the losses written up
-as carefully as the wins. The repo is what a person reads before proposing
-anything.</p>
-<p>The unit is the question, not the ticket. Tickets get closed and archived by
-the board; a question outlives the feature that prompted it, and eight
-months later somebody proposes the same test. The entry is what turns that
-moment from a re-run into a lookup.</p>
-<p>What an entry has to contain:</p>
+<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#what-a-result-leaves">What a result leaves</a><a href="#the-belief">The belief</a><a href="#the-knowledge-entry">The knowledge entry</a><a href="#the-prior-record">The prior record</a></div></nav><div class="doc">
+<p>Everything else on the map answers a question and stops. The ceiling is the
+one object in the system that gains value the longer a team runs it, so a
+quarter is measured by the decisions produced and the entries filed, not by
+wins. It lives in the team's own files; gallop keeps none of it.</p>
+<h2 id="what-a-result-leaves">What a result leaves</h2>
+<p>A result is held to the brief it ran under and gets one of four verdicts:
+passes and clears the rule, passes and misses it, no result, or salvaged.
+Every verdict is filed. Nulls, losses, broken tests and refusals are written
+with the care of wins: an archive of wins is a marketing document, and an
+archive of what did not work stops the team paying twice for the same
+lesson.</p>
+<p>Filing writes three things: the belief, the knowledge entry and the prior
+record. The lookup reads all three. An entry that settles a question sends
+the link and ends the route; an entry whose expiry event has happened gives
+the next brief a prior instead of a blank page.</p>
+<h2 id="the-belief">The belief</h2>
+<p>The result's number dies with the ticket. What survives is one sentence:
+not &quot;variant B won, +2.1% on checkout completion&quot; but &quot;this product responds
+to friction removal at the payment step, worth about two points, and it held
+for six weeks&quot;. It carries:</p>
 <ul>
-<li><strong>The question</strong>, written so that two different answers were imaginable.
-If you cannot picture being surprised, it was not a question.</li>
-<li><strong>The decision it unblocked</strong>: what changed on the answer, and who made
-the call. A named person, a named choice.</li>
-<li><strong>The method</strong>: which bucket it landed in from the routing, and the
-design. Half of a roadmap's questions turn out not to be randomisable,
-and the entry is where that gets found out once instead of quarterly.</li>
-<li><strong>The number</strong>, shrunk, with its interval, or the honest statement that
-no defensible number existed.</li>
-<li><strong>The belief</strong>: the sentence that outlives the report. Not &quot;variant B
-won, +2.1% on checkout completion&quot;, which dies with the ticket, but
-&quot;this product responds to friction removal at the payment step, about
-two points, and it held for six weeks&quot;, which the next three questions
-start from.</li>
+<li><strong>The lever</strong>, one step more general than the variant tested.</li>
+<li><strong>The magnitude</strong>, shrunk, as an expectation for planning.</li>
+<li><strong>The conditions</strong> it held under: season, mix, market, ramp.</li>
+<li><strong>The expiry event</strong>, named concretely, because a stale belief keeps
+answering a question nobody asked again.</li>
 </ul>
-<h2 id="the-prior-store">The prior store</h2>
+<p>When the metric is a proxy, a second sentence states the proxy bridge: what
+the result is assumed to be worth in the outcome the team cares about.</p>
+<h2 id="the-knowledge-entry">The knowledge entry</h2>
+<p>One entry per question, in the team's knowledge base, attached to the
+question rather than the feature ticket: tickets get archived, and the
+question is what someone searches for in a year. It holds:</p>
+<ul>
+<li><strong>The question</strong>, phrased so that two answers were imaginable.</li>
+<li><strong>The decision</strong> it unblocked, and who made the call.</li>
+<li><strong>The method</strong>: the brief it ran under and the design.</li>
+<li><strong>The number</strong>, shrunk, with its interval; for a null, the interval and
+the MDE; for a refusal, why no number exists; for a forecast, the point,
+the interval and the baseline it beat, then the actual once the window
+closes.</li>
+<li><strong>The belief</strong> and its expiry event, and what the team would do
+differently.</li>
+</ul>
+<h2 id="the-prior-record">The prior record</h2>
 <figure class="fig"><svg viewBox="0 0 840 300" role="img" aria-label="A histogram of a hundred results on one metric, most within a quarter of a point of zero, with the mean marked as the honest prior and a wished-for MDE of 1.5pp marked far to the right of anything the metric has ever produced. Illustrative data.">
 <line class="grid" x1="56" y1="256.0" x2="816" y2="256.0"/>
 <text x="48.0" y="260.0" class="dimt" text-anchor="end">0</text>
@@ -149,24 +166,26 @@ start from.</li>
 <text x="776.3" y="48.0" text-anchor="end">an MDE of 1.5pp, which nothing here has ever produced</text>
 <text x="550.4" y="211.8" class="dimt" text-anchor="middle">largest ever: +0.76pp</text>
 </svg><figcaption>Illustrative: a hundred results on one metric. The mean is the honest prior; the MDE somebody wished for sits to the right of every effect the metric has ever produced.</figcaption></figure>
-<p>A table. For each metric, the distribution of effects the last hundred
-tests actually produced. The store is what sizes the next test, and what
-the last result gets shrunk toward.</p>
-<p>The store earns its keep twice per experiment:</p>
-<ol>
-<li><strong>At design time</strong>, the minimum detectable effect stops being a wish.
-The store says what this metric has actually moved by; a test powered
-for a lift nobody at this company has ever produced was decided before
-it launched. Effects are small and most ideas do nothing: seventy to
-ninety percent of experiments are killed or neutral everywhere it has
-been measured, so the honest prior mean is roughly zero, and only a
-store that records the losses keeps it there.</li>
-<li><strong>At read time</strong>, raw winners are inflated: a result reported because it
-crossed a threshold is, in expectation, an overstatement, and the
-overstatement grows as power falls. Empirical Bayes shrinkage toward
-the store's distribution is the correction, and the shrunk number is
-what gets written back, so the store deflates rather than inflates.</li>
-</ol>
+<p>One record per effect, appended, never edited. It is read twice: when the
+next pre-registration sets its MDE against what the metric has actually
+moved by, and when the next result is shrunk toward that history. When the
+team keeps a prior store, the record goes there; when it does not, the same
+fields go at the foot of the knowledge entry.</p>
+<ul>
+<li><strong>The shrunk effect</strong> is recorded, with its standard error. Recording raw
+winners re-inflates the history that exists to deflate them.</li>
+<li><strong>Nulls and losses are recorded too.</strong> Most experiments move nothing, so
+the prior mean is near zero, and only the losses keep it there.</li>
+<li><strong>Corrections supersede.</strong> A reanalysis adds a new record that names the
+one it replaces.</li>
+<li><strong>The design is named as it ran</strong>, so later sizing can weight it.</li>
+<li><strong>Some results write no record.</strong> A number from a provisional metric is a
+hypothesis with an expiry, and gets no entry either. A forecast made once
+has no effect size: its entry holds the forecast and, later, the actual.
+An offline model score and a miss against a scenario are not effects.</li>
+</ul>
+<p>With fewer than three comparable past effects in the same unit, a result is
+labelled unshrunk, and the raw number is never the forecast.</p>
 
 </div></div>
 </main>
@@ -174,14 +193,14 @@ what gets written back, so the store deflates rather than inflates.</li>
 <footer class="band cells foot">
   <div>
     <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
-    <p>Route the question before it becomes an analysis. Product data science as
-    agent skills.</p>
+    <p>Route the question, write the brief, file what it taught. Product data
+    science as agent skills.</p>
   </div>
   <div>
     <p class="lab">Read</p>
     <a href="../map/" target="_blank" rel="noopener">The method map</a>
     <a href="../routing/" target="_blank" rel="noopener">Routing</a>
-    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge layer</a>
+    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge ceiling</a>
     <a href="../loop/" target="_blank" rel="noopener">The loop</a>
   </div>
   <div>

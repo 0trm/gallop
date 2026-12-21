@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Install · gallop</title>
-<meta name="description" content="Copy the skill directories into your agent.">
+<meta name="description" content="Install the Claude Code plugin, or copy the skill directories into your agent.">
 <link rel="canonical" href="https://0trm.dev/gallop/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallop">
 <meta property="og:title" content="Install · gallop">
-<meta property="og:description" content="Copy the skill directories into your agent.">
+<meta property="og:description" content="Install the Claude Code plugin, or copy the skill directories into your agent.">
 <meta property="og:url" content="https://0trm.dev/gallop/install/">
 <meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -77,20 +77,20 @@
 <div class="band docgrid norail"><div class="doc">
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>/plugin install gallop --marketplace 0trm/gallop
 </code></pre></div>
-<p>The skills then load as <code>gallop:&lt;name&gt;</code>. Update with
+<p>The seven skills then load as <code>gallop:&lt;name&gt;</code>. Update with
 <code>claude plugin update gallop@gallop</code>.</p>
 <p>A skill is a directory of markdown, so any agent can take it as files. Clone
-the repo and copy all eight into your agent's skills folder:</p>
+the repo and copy all seven into your agent's skills folder:</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>git clone https://github.com/0trm/gallop
 mkdir -p .claude/skills
 cp -r gallop/skills/* .claude/skills/
 </code></pre></div>
 <p>Or copy one, by its name on <a href="../skills/" target="_blank" rel="noopener">the skills page</a>:</p>
-<div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>cp -r gallop/skills/reading-experiments .claude/skills/
+<div class="codecopy"><button type="button" class="copy">Copy</button><pre><code>cp -r gallop/skills/checking-results .claude/skills/
 </code></pre></div>
 <p>Works with anything that reads Agent Skills, and reads fine as prose:
 each <code>SKILL.md</code> is the procedure, the <code>reference/</code> files one level down are
-the depth.</p>
+the depth, and the <code>templates/</code> files are the briefs.</p>
 
 </div></div>
 </main>
@@ -98,14 +98,14 @@ the depth.</p>
 <footer class="band cells foot">
   <div>
     <a class="wm" href=".././" target="_blank" rel="noopener">gallop</a>
-    <p>Route the question before it becomes an analysis. Product data science as
-    agent skills.</p>
+    <p>Route the question, write the brief, file what it taught. Product data
+    science as agent skills.</p>
   </div>
   <div>
     <p class="lab">Read</p>
     <a href="../map/" target="_blank" rel="noopener">The method map</a>
     <a href="../routing/" target="_blank" rel="noopener">Routing</a>
-    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge layer</a>
+    <a href="../knowledge/" target="_blank" rel="noopener">The knowledge ceiling</a>
     <a href="../loop/" target="_blank" rel="noopener">The loop</a>
   </div>
   <div>
