@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>defining-metrics · gallop</title>
-<meta name="description" content="A metric turned into a computation, a source of truth, a registry entry, and a statement of how it will be gamed">
+<meta name="description" content="The floor brief: a metric as a computation, a source of truth, a dated status, and how it will be gamed">
 <link rel="canonical" href="https://0trm.dev/gallop/skills/defining-metrics/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallop">
 <meta property="og:title" content="defining-metrics · gallop">
-<meta property="og:description" content="A metric turned into a computation, a source of truth, a registry entry, and a statement of how it will be gamed">
+<meta property="og:description" content="The floor brief: a metric as a computation, a source of truth, a dated status, and how it will be gamed">
 <meta property="og:url" content="https://0trm.dev/gallop/skills/defining-metrics/">
 <meta property="og:image" content="https://0trm.dev/img/flow-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -73,9 +73,9 @@
   <div class="cells skillhead" style="grid-template-columns:2fr 1fr">
     <div>
       <h1 class="d" style="font-size:34px">defining-metrics</h1>
-      <p class="skdesc">A metric turned into a computation, a source of truth, a registry entry, and a statement of how it will be gamed.</p>
+      <p class="skdesc">The floor brief: a metric as a computation, a source of truth, a dated status, and how it will be gamed.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>Turns a metric name into a computation, a source of truth, a registry entry, and a written statement of how it will be gamed, then decides whether it is trustworthy enough to promote. Use when defining a north-star or guardrail metric, when two dashboards disagree on the same number, when arbitrating between conflicting metric definitions, or when a report depends on a metric nobody has validated.</p></details>
+        <p>Writes the floor brief for a team's semantic layer or tracking plan: what a metric or an event needs pinned down before anyone builds or trusts it (the computation, unit, source of truth and direction; for two numbers that disagree, both queries; for tracking, the event, when it fires in both arms and who owns its volume alert; how it will be gamed and the guardrail that catches it), and what the result must show before the metric is trusted. Use when defining a north-star or guardrail metric, when two dashboards disagree on the same number, when a metric, an event or an exposure log needs tracking, when a launch changed what is measured, or when a report depends on a metric nobody has validated.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -86,56 +86,73 @@
     </div>
   </div>
 </div>
-<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#when-two-numbers-disagree">When two numbers disagree</a><a href="#writing-the-definition">Writing the definition</a><a href="#the-proxy-bridge">The proxy bridge</a><a href="#how-it-will-be-gamed">How it will be gamed</a><a href="#the-promotion-gate">The promotion gate</a><a href="#the-provisional-exit">The provisional exit</a><a href="#the-exit-s-backlog">The exit's backlog</a><a href="#the-registry-entry">The registry entry</a><a href="#maintenance">Maintenance</a><a href="#hand-back">Hand-back</a></div></nav><div class="doc">
-<p>The floor. Not a stage: everything above it inherits its errors, and a wrong
-definition does not raise an error, it just returns the wrong number. This skill
-produces four artifacts for one metric: a computation, a source of truth, a
-registry entry, and a statement of how the metric will be gamed. A metric
-missing any of the four is not ready to carry a report.</p>
+<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#when-the-floor-brief-is-written">When the floor brief is written</a><a href="#when-two-numbers-disagree">When two numbers disagree</a><a href="#writing-the-definition">Writing the definition</a><a href="#the-proxy-bridge">The proxy bridge</a><a href="#how-it-will-be-gamed">How it will be gamed</a><a href="#events-exposure-and-breaks">Events, exposure and breaks</a><a href="#the-promotion-gate">The promotion gate</a><a href="#the-provisional-exit">The provisional exit</a><a href="#the-exit-s-backlog">The exit's backlog</a><a href="#where-the-status-lives">Where the status lives</a><a href="#maintenance">Maintenance</a><a href="#the-floor-brief">The floor brief</a></div></nav><div class="doc">
+<p>The floor. Not a stage: everything above it inherits its errors, and a
+wrong definition does not raise an error, it returns the wrong number.
+This skill writes the <strong>floor brief</strong>, for the team's semantic layer or
+tracking plan: what the metric needs pinned down before anyone builds it,
+and what the result must show before anyone stands on it. The team's tools
+compute the metric; this skill computes nothing. Template:
+<a href="#ref-floor-brief">templates/floor-brief.md</a>.</p>
+<p>A metric is ready to carry a decision when four things exist: a
+computation, a source of truth, a statement of how it will be gamed, and a
+status someone checked on a date.</p>
+<h2 id="when-the-floor-brief-is-written">When the floor brief is written</h2>
+<ul>
+<li>A measurement request (<code>routing-questions</code> door A): track it, define it,
+or two numbers disagree, and a decision will read it.</li>
+<li>The trust check fails (routing step 2), or the light check finds a dead
+or changed event.</li>
+<li>A planned launch has no exposure log: log exposure first.</li>
+<li>A shipped launch changed what is measured: record the break.</li>
+<li>The floor checks in <code>forming-hypotheses</code> come back live.</li>
+</ul>
+<p>The question that sent it here is parked, not answered &quot;in the meantime&quot;.</p>
 <h2 id="when-two-numbers-disagree">When two numbers disagree</h2>
 <p>The most common entry point: the same metric shows different values in two
 places and nobody trusts either. Do not average them, and do not pick the
-one closer to expectations. Trace each to its query and diff the definitions.
-The difference is almost always one of five things, checked in this order:</p>
+one closer to expectations. The brief gathers both queries, verbatim, and
+the result traces each to its definition. The difference is almost always
+one of five things, checked in this order:</p>
 <ol>
-<li><strong>Window</strong> – 7-day vs 28-day, calendar vs rolling, and the timezone the
+<li><strong>Window</strong>: 7-day vs 28-day, calendar vs rolling, and the timezone the
 day boundary uses.</li>
-<li><strong>Filter</strong> – bots, internal traffic, test accounts, one market, one
+<li><strong>Filter</strong>: bots, internal traffic, test accounts, one market, one
 platform; applied in one query and not the other.</li>
-<li><strong>Unit and dedup</strong> – users vs sessions vs events, and whether repeats
+<li><strong>Unit and dedup</strong>: users vs sessions vs events, and whether repeats
 within the window count once or every time.</li>
-<li><strong>Join</strong> – a join that drops units with no activity, turning a rate's
+<li><strong>Join</strong>: a join that drops units with no activity, turning a rate's
 denominator into &quot;active units&quot; without anyone deciding that.</li>
-<li><strong>Freshness</strong> – one source lags the other; the numbers were never
+<li><strong>Freshness</strong>: one source lags the other; the numbers were never
 computed over the same days.</li>
 </ol>
-<p>Name the discrepancy mechanically (&quot;A excludes bounced sessions, B does
-not&quot;), then decide which definition serves the decision the metric exists
-for, and register that one. The other query gets updated or deleted, not left
-as a second opinion.</p>
+<p>The result names the discrepancy mechanically (&quot;A excludes bounced
+sessions, B does not&quot;) and keeps the one definition that serves the
+decision the metric exists for. The other query is updated or deleted, not
+left as a second opinion.</p>
 <h2 id="writing-the-definition">Writing the definition</h2>
-<p>A definition is precise enough when someone could reimplement it from the
-text alone and match the number. It states:</p>
+<p>A definition is precise enough when someone could rebuild the number from
+the text alone and match it. It states:</p>
 <ul>
 <li><strong>The computation.</strong> Numerator, denominator, window, dedup rule, filters.
 &quot;Activation rate: users who completed at least one core action within 7
-days of signup / users who signed up, excluding internal and bot accounts,
-UTC days.&quot;</li>
+days of signup / users who signed up, excluding internal and bot
+accounts, UTC days.&quot;</li>
 <li><strong>The unit of analysis.</strong> What one observation is: user, session, order,
 day. This is also what experiments randomise on, so a mismatch here
 becomes a broken analysis later.</li>
 <li><strong>The source of truth.</strong> One table or model, named. When a dashboard and
 the source disagree, the source is right by definition and the dashboard
 is a bug.</li>
-<li><strong>The direction.</strong> Which way is better. Sounds trivial; guardrails and
-automated checks need it explicit.</li>
+<li><strong>The direction.</strong> Which way is better. Guardrails and alerts need it
+explicit.</li>
 </ul>
 <h2 id="the-proxy-bridge">The proxy bridge</h2>
 <p>Most product metrics stand in for an outcome the product cannot observe (a
 purchase in someone else's store, long-run retention, revenue attributed
 weeks later). If this metric is a proxy:</p>
 <ul>
-<li><strong>Name the bridge in every report.</strong> One sentence: this result is a
+<li><strong>Name the bridge in every result.</strong> One sentence: this result is a
 change in X, here is what we currently believe X is worth in Y, and here
 is the assumption doing the work.</li>
 <li><strong>Validate the proxy on a schedule</strong>, against something real: cohorts,
@@ -144,182 +161,200 @@ panel data, whatever exists. Once a year, off-roadmap, non-negotiable.</li>
 similar value, take the one that ends inside your own instrumentation.</li>
 </ul>
 <h2 id="how-it-will-be-gamed">How it will be gamed</h2>
-<p>Before the metric is used to judge anything, write down how a well-meaning
-team hits the number without creating the value it stands for. Every metric
-has at least one; a metric whose gaming nobody can describe is a metric
-nobody has thought about. Common patterns and worked examples are in
-<a href="#ref-gaming">reference/gaming.md</a>. The output is one or two
-sentences in the registry entry's <code>gaming</code> field, plus the guardrail metric
-that would catch it.</p>
+<p>Before the metric judges anything, write down how a well-meaning team hits
+the number without creating the value it stands for. Every metric has at
+least one way; a metric whose gaming nobody can describe is a metric nobody
+has thought about. The brief carries one or two sentences, plus the
+guardrail metric that would catch it. Patterns and a worked statement:
+<a href="#ref-gaming">reference/gaming.md</a>.</p>
+<h2 id="events-exposure-and-breaks">Events, exposure and breaks</h2>
+<p>An event is part of the definition. The brief names it, the moment it
+fires, and who owns the alert on its volume. For an experiment or a
+launch, the exposure event fires when a unit actually experiences the
+surface, identically in both arms: the control fires it on seeing the
+control surface. Logging who was eligible instead of who was exposed
+dilutes every later effect toward zero, and nothing downstream flags it.
+The two failures that ruin tests from below, an event that stops firing on
+one platform and an exposure log that drifts, both show in volume within a
+day when someone owns the alert.</p>
+<p>A launch that changed what is measured (a consent banner, a renamed event,
+a tag published in the window, a surface nobody instrumented) is a break.
+The result records its date and size where every later read sees it, and
+the numbers before and after are read as two series.</p>
 <h2 id="the-promotion-gate">The promotion gate</h2>
-<p>A metric is <strong>trusted</strong> – promotable to primary or guardrail duty in
-experiments – only when the checklist in
-<a href="#ref-promotion">reference/promotion.md</a> passes: definition,
-source of truth, instrumentation validated end to end, gaming statement,
-owner, and stability checked over enough history to know its variance.
-Until then it is <strong>provisional</strong>: usable for exploration, barred from
-reports. Retired definitions become <strong>deprecated</strong>, kept in the registry so
-old reports remain interpretable.</p>
+<p>A metric is <strong>trusted</strong>, fit for primary or guardrail duty in an
+experiment, only when the checklist in
+<a href="#ref-promotion">reference/promotion.md</a> passes: definition closed,
+one source of truth, instrumentation validated end to end, gaming
+statement, owner, stability known, sensitivity plausible. Until then it is
+<strong>provisional</strong>: usable for exploration, barred from decisions and from
+the prior store. Retired definitions become <strong>deprecated</strong>, kept so old
+results stay interpretable.</p>
 <h2 id="the-provisional-exit">The provisional exit</h2>
-<p>Barring provisional metrics from reports is the rule. A rule with no exit
+<p>Barring provisional metrics from decisions is the rule. A rule with no exit
 gets ignored rather than followed, and an ignored rule leaves no record of
-what it failed to stop. This exit is narrow, and it is logged.</p>
-<p>Work may proceed on a provisional metric when all three hold:</p>
+what it failed to stop. This exit is narrow, and it is logged. Work may
+proceed on a provisional metric when all three hold:</p>
 <ul>
-<li><strong>A person signs off.</strong> Named, not a team: whoever would be the registry
-<code>owner</code> once the metric is promoted.</li>
+<li><strong>A person signs off.</strong> Named, not a team: whoever would own the metric
+once it is promoted.</li>
 <li><strong>The defect is bounded and cannot change the answer.</strong> Name the defect,
 bound it, and show the conclusion holds at both ends of the bound. Two
 sources 8% apart on the level do not stop &quot;which segment is largest&quot;;
 they do stop &quot;did it decline&quot;. An unreconciled discrepancy is not a
 bounded defect: until the diff is traced to a filter or a broken join,
-nobody knows which end is which, and nothing can be shown to hold at
-both. If the question turns on the quantity the defect touches, the exit
-is closed and the floor work is the work.</li>
+nobody knows which end is which. If the question turns on the quantity
+the defect touches, the exit is closed and the floor work is the work.</li>
 <li><strong>Nothing is filed.</strong> The result carries an expiry, not a belief: no
-prior-store record, no knowledge-repo entry. It answers one decision and
-dies with it.</li>
+prior record and no knowledge entry. It answers one decision and dies
+with it.</li>
 </ul>
-<p>The exit opens toward description only, where a hypothesis is the hand-back
-anyway. An experiment's primary or guardrail metric comes back from the
-trusted filter or the experiment does not run; <code>designing-experiments</code> has
-no equivalent hatch, and this one does not reach it.</p>
+<p>The exit opens toward description only, where a hypothesis is the
+hand-back anyway. An experiment's primary or guardrail metric is trusted
+or the experiment does not run; <code>designing-experiments</code> has no equivalent
+hatch, and this one does not reach it.</p>
 <h2 id="the-exit-s-backlog">The exit's backlog</h2>
-<p>Every use of the exit writes its reason onto the metric's registry line, in
-<code>provisional_reason</code>:</p>
+<p>Every use of the exit writes its reason where the metric's status lives:</p>
 <ul>
-<li><strong><code>blocked</code></strong> – the promotion work cannot be done now. The instrumentation
-is missing, the source table does not exist, no owner exists to arbitrate
-the definition. The fix belongs to someone who is not in this
-conversation, and <code>promotion_blocker</code> names the unmet checklist item and
-who owns closing it.</li>
-<li><strong><code>deferred</code></strong> – the promotion work could be done and has not been ranked
+<li><strong><code>blocked</code></strong>: the promotion work cannot be done now. The
+instrumentation is missing, the source table does not exist, no owner
+exists to arbitrate the definition. The fix belongs to someone who is
+not in this conversation; the unmet checklist item and who owns closing
+it are written beside it.</li>
+<li><strong><code>deferred</code></strong>: the promotion work could be done and has not been ranked
 high enough to do. Nobody is blocked; the metric has not been worth the
 week.</li>
 </ul>
-<p>The split is what makes the registry a backlog instead of a leak. The
-<code>blocked</code> lines are a dependency list to take to the team that owns the fix.
-A <code>deferred</code> line that keeps carrying questions is the argument for ranking
-its promotion, and one nobody has used is correctly ignored.</p>
-<h2 id="the-registry-entry">The registry entry</h2>
-<p>The registry is a file the team keeps beside the prior store, one metric
-per line. Field-by-field guidance and a worked example are in
-<a href="#ref-registry-schema">reference/registry-schema.md</a>. Check every
-line against the field list before it goes in, and keep one line per metric:
-a second line for a metric makes it ambiguous, which sends every gate on it
-to the floor. A changed line, such as a promotion from provisional to
-trusted, replaces the old one.</p>
-<p>A team that defines its metrics in a dbt semantic layer, or any other layer
-(Cube, LookML, Malloy), reads each metric where it is defined and writes one
-line for it, provisional until the team trusts it. Owner, direction and the
-gaming guardrail are reviewed where the definition lives.</p>
-<p>Experiments must take their primary metric from the registry, not from a
-text box. That single rule is what makes the floor hold: it turns every
-definition argument into a one-time cost instead of a per-report one. A team
-that keeps no registry runs the light gate in <code>routing-questions</code> step 2 for
-everything else; an experiment's primary metric still takes its line from here.</p>
+<p>The split makes the provisional list a backlog instead of a leak. The
+<code>blocked</code> lines are a dependency list to take to the team that owns the
+fix. A <code>deferred</code> line that keeps carrying questions is the argument for
+ranking its promotion, and one nobody uses is correctly ignored.</p>
+<h2 id="where-the-status-lives">Where the status lives</h2>
+<p>A metric registry is what a team may keep, not a requirement. When the
+team keeps one, the floor brief's result is the metric's line, field by
+field in <a href="#ref-registry-schema">reference/registry-schema.md</a>, and
+the trust check reads it. A team that defines its metrics in a semantic
+layer reads each metric where it is defined, and reviews owner, direction
+and the gaming guardrail there. Without a registry, <code>checking-results</code>
+files the status the brief leaves, dated, in the knowledge base, and
+routine reads run the light check in <code>routing-questions</code> step 2.</p>
+<p>Either way an experiment's primary metric needs <code>trusted</code> status recorded
+on a date, and the light check never stands in for it. That single rule is
+what makes the floor hold: it turns every definition argument into a
+one-time cost instead of a per-result one.</p>
 <h2 id="maintenance">Maintenance</h2>
 <p>The definition of success is maintained continuously, like calibrating a
 scale you weigh things on every day, not set once in January:</p>
 <ul>
 <li><strong>Every ship changes the data.</strong> A launched feature changes user mix and
-event volume; after a significant ship, check that the metric still means
-what it meant. This is the dashed loop on the method map closing.</li>
-<li><strong>Version changes.</strong> When a definition changes, bump it explicitly, note
-the change date on any chart spanning it, and treat pre/post numbers as
-different series. Metric drift in the catalog is how last year's numbers
-stop matching without anyone deciding anything.</li>
-<li><strong>Alert on the floor, not the ceiling.</strong> The two failures that ruin tests
-from below are events that stop firing on one platform and exposure logs
-that drift; alert on event volume, not just on metric values.</li>
+event volume; after a significant ship, check that the metric still
+means what it meant.</li>
+<li><strong>Version changes.</strong> When a definition changes, it gets a new version,
+the change date goes on any chart spanning it, and numbers before and
+after are different series. Metric drift in the catalogue is how last
+year's numbers stop matching without anyone deciding anything.</li>
+<li><strong>Alert on the floor, not the ceiling.</strong> Alert on event volume, not only
+on metric values.</li>
 </ul>
-<h2 id="hand-back">Hand-back</h2>
-<p>To the question that routed here: a number the rest of the map can stand on.
-State what changed (the definition, the source, or both), what the corrected
-current value is, and which past reports, if any, are now suspect. Then
-re-enter <code>routing-questions</code> with the original question, which can now be
-answered on a floor that holds.</p>
+<h2 id="the-floor-brief">The floor brief</h2>
+<p><strong>Gathers</strong>: the decision that will read the metric; the computation,
+unit, source of truth and direction; for two numbers, both queries; for
+tracking, the event, when it fires in both arms, and who owns its volume
+alert; how it will be gamed and the guardrail that catches it.</p>
+<p><strong>Must show</strong>: someone could rebuild the number from the text and match
+it; for two numbers, which of the five usual differences explains the gap
+and the one definition kept; validated end to end, with enough history to
+know its variance; for a break, its date and size, recorded where every
+later read sees it; the status it leaves (trusted, provisional,
+deprecated).</p>
+<p><strong>Comes back</strong>: the parked question resumes at <code>routing-questions</code> step 3,
+on a floor that holds, with what changed (the definition, the source, or
+both), the corrected current value, and which past results, if any, are now
+suspect.</p>
 
 <details class="refdoc" id="ref-gaming"><summary><span class="lab">reference</span> <span class="rt">How metrics get gamed</span> <span class="fn">gaming.md</span></summary>
 <h2>How metrics get gamed</h2>
 <p>Goodhart's law, made operational: when a measure becomes a target, it stops
-measuring. The registry requires a <code>gaming</code> statement because the failure is
-predictable before it happens, and predicting it names the guardrail. None of
-these require bad faith; each is a reasonable team optimising exactly what it
-was told to optimise.</p>
+measuring. The floor brief requires a gaming statement because the failure
+is predictable before it happens, and predicting it names the guardrail.
+None of these require bad faith; each is a reasonable team optimising
+exactly what it was told to optimise.</p>
 <h3>The patterns</h3>
-<p><strong>Widen the numerator.</strong> The cheapest game. &quot;Activated&quot; grows to
-include lighter and lighter actions; the rate climbs while the behaviour it
-stood for does not. Guardrail: pin the qualifying action list in the
-definition and version any change.</p>
+<p><strong>Widen the numerator.</strong> The cheapest game. &quot;Activated&quot; grows to include
+lighter and lighter actions; the rate climbs while the behaviour it stood
+for does not. Guardrail: pin the qualifying action list in the definition
+and version any change.</p>
 <p><strong>Shrink the denominator.</strong> Filter out the users least likely to convert
 (bots today, then low-intent channels, then a whole platform) and the rate
 rises with no change in anyone's behaviour. Guardrail: report the
 denominator's absolute size next to every rate.</p>
-<p><strong>Move volume across the boundary.</strong> A 7-day activation window teaches teams
-to cram nudges into day 6 and steal from day 8. The metric improves; the
-user's month does not. Guardrail: a longer-window twin of the same metric,
-read directionally.</p>
+<p><strong>Move volume across the boundary.</strong> A 7-day activation window teaches
+teams to cram nudges into day 6 and steal from day 8. The metric improves;
+the user's month does not. Guardrail: a longer-window twin of the same
+metric, read directionally.</p>
 <p><strong>Cannibalise the neighbour.</strong> Clicks on the promoted module go up because
-clicks on the module below it went down. Any surface-level metric can be fed
-by its neighbours. Guardrail: a same-page total, so reshuffling nets to zero
-unless something real happened.</p>
-<p><strong>Harvest intent instead of creating it.</strong> Attribution games: intercept users
-who would have converted anyway (branded search, checkout interstitials) and
-book them as caused. Guardrail: incrementality checks by experiment, not by
-attribution model.</p>
+clicks on the module below it went down. Any surface-level metric can be
+fed by its neighbours. Guardrail: a same-page total, so reshuffling nets to
+zero unless something real happened.</p>
+<p><strong>Harvest intent instead of creating it.</strong> Attribution games: intercept
+users who would have converted anyway (branded search, checkout
+interstitials) and book them as caused. Guardrail: incrementality checks by
+experiment, not by attribution model.</p>
 <p><strong>Degrade the unmeasured.</strong> Push the measured number by spending something
-the registry does not watch: latency, support load, refund rate, trust.
-Guardrail: the standing guardrail set (crashes, latency, refunds,
-unsubscribes) attached to every experiment by default.</p>
-<p><strong>Ship the prompt, not the product.</strong> Any metric countable as &quot;users who did
-X once&quot; is inflatable with a modal. The lift is real, the value is not, and
-retention of the prompted cohort shows it. Guardrail: cohort retention of
-prompted vs organic users on the same action.</p>
+nobody watches: latency, support load, refund rate, trust. Guardrail: the
+standing guardrail set (crashes, latency, refunds, unsubscribes) attached
+to every experiment by default.</p>
+<p><strong>Ship the prompt, not the product.</strong> Any metric countable as &quot;users who
+did X once&quot; is inflatable with a modal. The lift is real, the value is not,
+and retention of the prompted cohort shows it. Guardrail: cohort retention
+of prompted vs organic users on the same action.</p>
 <h3>Writing the statement</h3>
-<p>One or two sentences in the registry <code>gaming</code> field, concrete enough to
+<p>One or two sentences on the brief's gaming line, concrete enough to
 recognise when it starts happening:</p>
 <blockquote>
-<p><code>activation_rate</code> – gamed by widening the qualifying action list or by
+<p><code>activation_rate</code>: gamed by widening the qualifying action list or by
 day-6 nudges that move activation inside the window without changing
 week-4 retention. Guardrail: week-4 retention of activated users, and the
 action list is versioned.</p>
 </blockquote>
 <p>If no plausible gaming exists, write why. That is rare and worth recording;
-it usually means the metric is very close to actual value exchange, which is
-also the argument for its promotion.</p>
+it usually means the metric is very close to actual value exchange, which
+is also the argument for its promotion.</p>
 
 </details>
 <details class="refdoc" id="ref-promotion"><summary><span class="lab">reference</span> <span class="rt">The promotion checklist</span> <span class="fn">promotion.md</span></summary>
 <h2>The promotion checklist</h2>
 <p>A metric moves from <code>provisional</code> to <code>trusted</code> only when every item below
 passes. Trusted is the status that licenses primary or guardrail duty in an
-experiment; everything else in the registry is context. Run the checklist as
-written, record the date it passed, and re-run it after any definition change.</p>
+experiment; everything else is context. Each item is a line the floor
+brief's result must show. Record the date the checklist passed, and run it
+again after any definition change.</p>
 <h3>1 · Definition closed</h3>
-<p>Someone who has never seen the codebase can reimplement the metric from the
-registry text and match the number within rounding. Test this literally when
-the stakes justify it: hand the definition to a second person, have them
-compute yesterday's value from the source of truth, compare.</p>
+<p>Someone who has never seen the codebase can rebuild the metric from the
+written definition and match the number within rounding. When the stakes
+justify it, the result shows this literally: a second person computed
+yesterday's value from the source of truth, and the two agree.</p>
 <h3>2 · One source of truth</h3>
 <p>Exactly one table or model is named. Every surface that shows the metric
-(dashboard, recurring report, experiment report) reads from it or from a documented
-derivative. If two surfaces currently disagree, promotion is blocked until
-one of them is fixed or killed; a metric with two values is not a metric.</p>
+(dashboard, recurring report, experiment result) reads from it or from a
+documented derivative. If two surfaces currently disagree, promotion is
+blocked until one of them is fixed or killed; a metric with two values is
+not a metric.</p>
 <h3>3 · Instrumentation validated end to end</h3>
-<p>The events the metric is built on have been traced from the client (or the
-service) to the warehouse at least once, by someone, on purpose:</p>
+<p>The events the metric is built on were traced from the client (or the
+service) to the source table at least once, by someone, on purpose. The
+result shows:</p>
 <ul>
-<li>Fire the event in staging, watch it land in the source table with the
-expected fields.</li>
-<li>Check volume by platform and by market against expectation. The failure
-that hides best is an event that stopped firing for one platform or one
+<li>The event fired in a test environment and landed in the source table
+with the expected fields.</li>
+<li>Volume by platform and by market against expectation. The failure that
+hides best is an event that stopped firing for one platform or one
 country; the total looks plausible while a segment is dark.</li>
-<li>Confirm the identity join. A metric per user is only as good as the
+<li>The identity join confirmed. A metric per user is only as good as the
 mapping from event to user, across devices and sessions.</li>
 </ul>
 <h3>4 · Gaming statement written</h3>
-<p>The <code>gaming</code> field is filled in with a plausible mechanism, and the guardrail
+<p>The gaming line is filled in with a plausible mechanism, and the guardrail
 that would catch it exists or is explicitly declined with a reason. See
 <a href="#ref-gaming">gaming.md</a>.</p>
 <h3>5 · Owner named</h3>
@@ -327,38 +362,40 @@ that would catch it exists or is explicitly declined with a reason. See
 who arbitrates the next disagreement and who signs off on version changes.</p>
 <h3>6 · Stability known</h3>
 <p>Enough history exists to know the metric's normal variance: week-over-week
-movement under no intervention, seasonality shape, and the size of day-level
-noise. Without this, no experiment on the metric can be sized honestly and
-no anomaly on it can be triaged. Concretely: pull at least eight weeks of
-daily values, compute the coefficient of variation, and record the typical
-week-over-week swing in the registry <code>notes</code>.</p>
+movement under no intervention, the shape of its seasonality, and the size
+of day-level noise. Without this, no experiment on the metric can be sized
+honestly and no move on it can be told from noise. The result shows at
+least eight weeks of daily values and records the typical week-over-week
+swing beside the definition.</p>
 <h3>7 · Sensitivity plausible</h3>
 <p>The metric can move at the traffic and timescale a test actually has. A
-metric that is 95% determined by behaviour outside the product's control, or
-that responds to change with a six-week lag, can be a guardrail but should
-not be a primary. If the answer is &quot;this cannot detectably move in a
-two-week test&quot;, promote a nearer proxy as primary instead and keep this one
-directional, and say so in <code>notes</code>.</p>
+metric that is 95% determined by behaviour outside the product's control,
+or that responds to change with a six-week lag, can be a guardrail but
+should not be a primary. If the answer is &quot;this cannot detectably move in
+a two-week test&quot;, promote a nearer proxy as primary instead, keep this one
+directional, and say so beside the definition.</p>
 <h3>While provisional</h3>
 <p>A metric that fails any item above stays <code>provisional</code>, and the item it
-failed is what goes in the registry's <code>promotion_blocker</code>, by number: &quot;3,
-scroll events never traced from client to warehouse; owned by the web
-platform team&quot;. Paired with <code>provisional_reason</code>, <code>blocked</code> or <code>deferred</code>,
-that turns the provisional lines into ranked floor work instead of a list of
-metrics nobody got round to. The conditions under which a question may run
-on one of them are in the skill body, under the provisional exit.</p>
+failed is written beside it, by number: &quot;3, scroll events never traced from
+client to source table; owned by the web platform team&quot;. Paired with the
+reason, <code>blocked</code> or <code>deferred</code>, that turns the provisional metrics into
+ranked floor work instead of a list nobody got round to. The conditions
+under which a question may run on one of them are in the skill body, under
+the provisional exit.</p>
 <h3>Demotion</h3>
-<p>Deprecate, never delete. A deprecated entry keeps its definition and dates so
-old reports stay interpretable. Deprecation triggers: the definition was
-superseded, the instrumentation broke irrecoverably, or the gaming statement
-came true and the guardrail did not hold.</p>
+<p>Deprecate, never delete. A deprecated metric keeps its definition and
+dates so old results stay interpretable. Deprecation triggers: the
+definition was superseded, the instrumentation broke irrecoverably, or the
+gaming statement came true and the guardrail did not hold.</p>
 
 </details>
 <details class="refdoc" id="ref-registry-schema"><summary><span class="lab">reference</span> <span class="rt">The metric registry, field by field</span> <span class="fn">registry-schema.md</span></summary>
 <h2>The metric registry, field by field</h2>
-<p>One JSONL file, one metric per line, diffable in a pull request. The field
-table below is the contract. Check every line against it on read, and fail
-loudly with the line number on a malformed entry.</p>
+<p>For a team that keeps a registry. Wherever it lives (a semantic layer, a
+tracking plan, a file under version control), each metric carries the
+fields below, one entry per metric, and a floor brief's result is that
+entry. A team without a registry files the same facts, dated, in the
+knowledge base through <code>checking-results</code>.</p>
 <h3>Fields</h3>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
@@ -372,12 +409,12 @@ loudly with the line number on a malformed entry.</p>
 <tr>
 <td><code>name</code></td>
 <td>yes</td>
-<td>Snake-case, the key the prior store uses. Never reuse a name for a changed definition; version it (<code>activation_rate_v2</code>)</td>
+<td>Snake-case, the key past effects are filed under. Never reuse a name for a changed definition; version it (<code>activation_rate_v2</code>)</td>
 </tr>
 <tr>
 <td><code>definition</code></td>
 <td>yes</td>
-<td>The computation: numerator, denominator, window, dedup, filters, timezone. Precise enough to reimplement</td>
+<td>The computation: numerator, denominator, window, dedup, filters, timezone. Precise enough to rebuild</td>
 </tr>
 <tr>
 <td><code>source</code></td>
@@ -407,7 +444,7 @@ loudly with the line number on a malformed entry.</p>
 <tr>
 <td><code>status</code></td>
 <td>yes</td>
-<td><code>trusted</code>, <code>provisional</code>, or <code>deprecated</code>. Only trusted metrics carry a report</td>
+<td><code>trusted</code>, <code>provisional</code>, or <code>deprecated</code>, with the date it was checked. Only trusted metrics carry a decision</td>
 </tr>
 <tr>
 <td><code>provisional_reason</code></td>
@@ -431,57 +468,87 @@ loudly with the line number on a malformed entry.</p>
 </tr>
 </tbody>
 </table></div>
-<p><code>provisional_reason</code> and <code>promotion_blocker</code> apply only to a <code>provisional</code>
-line, and a <code>provisional</code> line without them is incomplete, the same way an intake record with an empty
-field is not ready to rank. They are what the provisional filter reads as
-a backlog.</p>
+<p>A <code>provisional</code> entry without <code>provisional_reason</code> and <code>promotion_blocker</code>
+is incomplete, the same way a route record with an empty field is not
+ready to rank: those two fields are what make the provisional entries a
+backlog.</p>
 <h3>A worked entry</h3>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-json">{&quot;name&quot;: &quot;activation_rate&quot;,
  &quot;definition&quot;: &quot;users with &gt;=1 core action (save, share, or publish) within 7 days of signup / signups; excludes internal accounts and known bots; UTC day boundaries; user counted once&quot;,
- &quot;source&quot;: &quot;warehouse.marts.user_activation&quot;,
+ &quot;source&quot;: &quot;marts.user_activation&quot;,
  &quot;unit_of_analysis&quot;: &quot;user&quot;,
  &quot;direction&quot;: &quot;increase_good&quot;,
  &quot;role&quot;: &quot;primary&quot;,
  &quot;gaming&quot;: &quot;widen the qualifying action list, or day-6 nudges that move activation inside the window without moving week-4 retention; guardrail: week-4 retention of activated users&quot;,
- &quot;status&quot;: &quot;trusted&quot;,
+ &quot;status&quot;: &quot;trusted, checked 2026-05-04&quot;,
  &quot;owner&quot;: &quot;0trm&quot;,
  &quot;notes&quot;: &quot;weekly swing ~0.4pp under no intervention; signup mix shifts seasonally in September; v1 since 2026-05&quot;}
 </code></pre></div>
 <p>And one provisional entry, which is a line of backlog as much as a metric:</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-json">{&quot;name&quot;: &quot;engaged_reader_rate&quot;,
  &quot;definition&quot;: &quot;sessions with &gt;=30s on an article and &gt;=50% scroll depth / article sessions; 28-day window; excludes known bots; UTC day boundaries&quot;,
- &quot;source&quot;: &quot;warehouse.staging.article_events&quot;,
+ &quot;source&quot;: &quot;staging.article_events&quot;,
  &quot;unit_of_analysis&quot;: &quot;session&quot;,
  &quot;direction&quot;: &quot;increase_good&quot;,
  &quot;role&quot;: &quot;diagnostic&quot;,
  &quot;gaming&quot;: &quot;lazy-loaded or autoplaying elements fire scroll events with no reader behind them; guardrail: return visits within 7 days&quot;,
- &quot;status&quot;: &quot;provisional&quot;,
+ &quot;status&quot;: &quot;provisional, checked 2026-09-12&quot;,
  &quot;provisional_reason&quot;: &quot;blocked&quot;,
- &quot;promotion_blocker&quot;: &quot;3, scroll events never traced from client to warehouse; owned by the web platform team&quot;,
+ &quot;promotion_blocker&quot;: &quot;3, scroll events never traced from client to source table; owned by the web platform team&quot;,
  &quot;owner&quot;: &quot;0trm&quot;,
  &quot;notes&quot;: &quot;carried two sizing questions in Q3; source is a staging table, not a mart&quot;}
 </code></pre></div>
-<h3>Writing it</h3>
-<p>A new metric gets a new line only if no line already carries its name. A
-changed entry replaces its line in place, and every other line stays as
-written.</p>
-<h3>Reading it</h3>
-<p>Read the whole registry, or filter it by <code>status</code>. The <code>trusted</code> filter is
-what <code>designing-experiments</code> reads: an experiment's primary metric must come
-back from that filter. If it does not, the experiment is
-blocked on <code>defining-metrics</code>, not on more traffic.</p>
 <h3>Conventions</h3>
 <ul>
-<li>The registry lives in version control next to the prior store. Changes go
-through review; the reviewer is the owner.</li>
-<li>A definition change is a new version, not an edit: deprecate the old entry
-(set <code>status</code>), add the new one under a versioned name, and note the
-changeover date on any chart or report that spans it.</li>
-<li>The registry is append-friendly but not append-only: <code>status</code> and <code>notes</code>
-may be edited in place. History lives in git, which is one of the two
-reasons the format is JSONL. The other is that a registry nobody can
-review in a pull request is a registry that goes stale.</li>
+<li>One entry per metric. A second entry for the same name makes the metric
+ambiguous, which sends every check on it to the floor.</li>
+<li>A changed definition is a new version, not an edit: deprecate the old
+entry, add the new one under a versioned name, and note the changeover
+date on any chart or result that spans it. <code>status</code> and <code>notes</code> may
+change in place.</li>
+<li>Changes go through review, and the reviewer is the owner. A registry
+nobody can review is a registry that goes stale.</li>
+<li>An experiment's primary metric is taken from the <code>trusted</code> entries, never
+typed into a text box.</li>
 </ul>
+
+</details>
+<details class="refdoc" id="ref-floor-brief"><summary><span class="lab">template</span> <span class="rt">Floor brief</span> <span class="fn">floor-brief.md</span></summary>
+<h2>Floor brief</h2>
+<p>Written for the team's semantic layer or tracking plan, before anyone
+builds or trusts the metric. The header comes from the route record
+(<code>routing-questions</code> defines each field); the must-show list is what
+<code>checking-results</code> holds the result to.</p>
+<div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-text">FLOOR BRIEF       &lt;the metric or event, in the requester's words&gt;
+
+ROUTE             &lt;door · sub-type · path taken&gt;
+DECISION          &lt;who decides what, by when; what each answer would change&gt;
+KNOWN             &lt;what the lookup found, linked, or &quot;none found&quot;&gt;
+TRUST             &lt;the metric's status today, and the date it was checked&gt;
+READ-BACK         &lt;when the result comes back, and who brings it&gt;
+
+GATHERS
+  decision        &lt;the decision that will read the metric&gt;
+  computation     &lt;numerator · denominator · window · dedup · filters · timezone&gt;
+  unit            &lt;user | session | order | day&gt;
+  source          &lt;the one table or model that is the source of truth&gt;
+  direction       &lt;increase is good | decrease is good&gt;
+  two numbers     &lt;both queries, verbatim, and where each is shown&gt;
+  tracking        &lt;event · when it fires, in both arms · who owns its volume alert&gt;
+  gaming          &lt;how it gets hit without the value · the guardrail that catches it&gt;
+
+MUST SHOW
+  [ ] the number rebuilt from the text alone, matching
+  [ ] two numbers: which of the five usual differences explains the gap, and the one definition kept
+  [ ] validated end to end, with enough history to know its variance
+  [ ] a break: its date and size, recorded where every later read sees it
+  [ ] the status it leaves: trusted, provisional or deprecated, dated
+
+COMES BACK        the parked question resumes at routing step 3
+</code></pre></div>
+<p>A line that does not apply says &quot;none&quot; and why (&quot;two numbers: none, a new
+metric&quot;), never blank. A provisional status carries its reason, <code>blocked</code>
+or <code>deferred</code>, and the unmet item of the promotion checklist.</p>
 
 </details></div></div>
 </main>

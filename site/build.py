@@ -65,14 +65,14 @@ IDENTITY = f"""<meta name="author" content="{AUTHOR}">
 
 # (page, h2 text prefix) -> (figure file, caption). Inlined right after that h2.
 FIGURES = {
-    ("skills/reading-experiments", "3 · The effect"): ("peeking.svg",
+    ("skills/checking-results", "3 · The effect"): ("peeking.svg",
         "Read a fixed-horizon test every day and the false-positive rate is not 5%. Simulated under a "
         "true null at alpha 0.05, 100,000 runs: about 14% at five looks, 28% at thirty."),
-    ("skills/reading-experiments", "5 · Shrink toward"): ("shrinkage.svg",
-        "The quickstart's own numbers. The prior is tight and the result is noisy, so the weight on "
+    ("skills/checking-results", "5 · Shrunk toward"): ("shrinkage.svg",
+        "One illustrative result. The prior is tight and the result is noisy, so the weight on "
         "the data is 0.08 and the planning number is a third of the reported one."),
-    ("skills/reading-experiments", "p:Apply <strong>CUPED</strong>"): ("cuped.svg",
-        "CUPED's whole effect in one curve: the standard error falls by sqrt(1 minus rho squared), "
+    ("skills/designing-experiments", "p:Plan <strong>CUPED</strong>"): ("cuped.svg",
+        "Why the covariate is planned now: the standard error falls by sqrt(1 minus rho squared), "
         "so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic."),
     ("loop", "Five phases and a floor"): ("loop.svg",
         "Solid arrows are the path a request takes; dashed ones bring work back: the lookup in the "
@@ -85,14 +85,13 @@ FIGURES = {
 
 # The one place the skills' positions live. Build fails if this and skills/ drift.
 POSITIONS = {
-    "routing-questions": ("Routing", "Whether this becomes work at all, and which skill it becomes"),
-    "defining-metrics": ("The floor", "A metric turned into a computation, a source of truth, a registry entry, and a statement of how it will be gamed"),
-    "forming-hypotheses": ("Description", "A what-happened question turned into a localised, sized hypothesis, with the floor checked first and the gap never quoted as the prize"),
-    "designing-experiments": ("Causation", "The four choices that cannot be repaired after launch, with the MDE from the prior store"),
-    "reading-experiments": ("Causation", "Whether the result is a result: SRM, exposure, the sequential bound, CUPED, shrinkage"),
-    "choosing-causal-designs": ("Causation", "The method that matches how assignment happened, and the exit that says there is no comparison group"),
-    "building-models": ("Prediction", "Whether a forecast or a repeated decision belongs to a model, validated out of time, and the holdout that measures its impact"),
-    "writing-reports": ("The ceiling", "The decision rule first, the result last; the belief filed where the next question starts"),
+    "routing-questions": ("Routing", "Which door a request came through, whether it becomes work at all, and which brief it becomes"),
+    "defining-metrics": ("The floor", "The floor brief: a metric as a computation, a source of truth, a dated status, and how it will be gamed"),
+    "forming-hypotheses": ("Description", "The analysis brief and the dashboard brief: the floor checked first, the move localised and sized, the gap never quoted as the prize"),
+    "designing-experiments": ("Causation", "The pre-registration: the four choices that cannot be repaired after launch, with the MDE from past effects"),
+    "choosing-causal-designs": ("Causation", "The design brief: the method that matches how assignment happened, and the exit that says there is no comparison group"),
+    "building-models": ("Prediction", "The forecast, scenario and model briefs: whether a model fits the question, validated out of time, and the holdout that measures its impact"),
+    "checking-results": ("The ceiling", "The return desk: a result held to the brief it ran under, then filed where the next question starts"),
 }
 
 COUNT_WORD = {6: "Six", 7: "Seven", 8: "Eight"}.get(len(POSITIONS), str(len(POSITIONS)))
@@ -583,9 +582,9 @@ def build_skills_index(dirs, emitted):
     <p class="lab kick">{COUNT_WORD} skills</p>
     <h1>The skills</h1>
     <p class="lede">A skill is a decision procedure your agent runs with you: the questions in
-    order, the checks that have to pass, and the exit that says this one cannot be answered.
-    {COUNT_WORD} of them across {N_POSITIONS} positions on the method map;
-    causation carries three.</p>
+    order, the brief the team's tool needs, the checks its result has to pass, and the exit that
+    says this one cannot be answered. {COUNT_WORD} of them across {N_POSITIONS} positions on the
+    method map; causation carries two.</p>
   </div>
 </div>
 <div class="band">
@@ -602,15 +601,16 @@ def build_skills_index(dirs, emitted):
       <p class="lab">One question, end to end</p>
       <p>Each skill covers one position on <a href="../map/">the method map</a> and one
       failure mode. Together they run one question end to end: it arrives at
-      {sk("routing-questions")}, stands on the floor {sk("defining-metrics")}
-      maintains, gets its method from {sk("designing-experiments")} or
-      {sk("choosing-causal-designs")}, is believed or not by
-      {sk("reading-experiments")}, and is filed by {sk("writing-reports")}
-      so the next question starts smaller.</p>
+      {sk("routing-questions")} through one of three doors, stands on the floor
+      {sk("defining-metrics")} maintains, gets its brief from
+      {sk("designing-experiments")} or {sk("choosing-causal-designs")}, and comes
+      back to {sk("checking-results")}, which holds the result to its brief and
+      files it so the next question starts smaller.</p>
       <p>A what-happened question leaves the path for {sk("forming-hypotheses")}
-      and comes back as a sized hypothesis; a forecast, or a decision made
-      continuously at volume, leaves it for {sk("building-models")}, and the
-      decision comes back for the experiment that measures the model's impact.</p>
+      and comes back as a sized hypothesis; a forecast, a plan's levers, or a
+      decision made continuously at volume, leaves it for {sk("building-models")},
+      and the decision comes back for the experiment that measures the model's
+      impact. gallop writes the briefs; the team's own tools do the work.</p>
     </div>
   </div>
 </div>"""
