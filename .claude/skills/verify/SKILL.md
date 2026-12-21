@@ -103,7 +103,7 @@ For each change, show the check or the behaviour refusing a wrong input:
   `scripts/check.sh` failing on it.
 - **A skill**: ask one question that must not reach it, and show where it goes.
 - **The site**: render the same page from `main` and show the difference.
-- **The manifest**: show `claude plugin validate .` listing the eight skills and
+- **The manifest**: show `claude plugin validate .` listing the seven skills and
   nothing else, which the last step of `scripts/check.sh` also asserts.
 
 ## 6 · Clean up

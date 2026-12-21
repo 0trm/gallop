@@ -1,77 +1,105 @@
 # Orchestrating the skills
 
 How the skills hand off to each other when an agent runs a product question
-end to end. Any single skill stands alone; this file is the wiring.
+end to end. Any single skill stands alone; this file is the wiring. gallop
+routes, briefs and files: it never computes, so every hand-off below is a
+brief written for a kind of tool, and every result comes back through one
+desk.
 
-## The path every question takes
+## The path every request takes
 
 ```
-question arrives
-  └─ routing-questions            always first, even when the destination seems obvious
-       ├─ exit: settled           hand back the knowledge-repo entry; stop
-       ├─ exit: no_decision       nobody decides anything differently on the answer,
-       │                          or the decision is already made; the backlog; stop.
-       │                          Asked first; leaves after the lookup, unless the
-       │                          lookup settles the question
-       ├─ defining-metrics        the metric cannot be trusted; fix the floor,
-       │                          then RE-ENTER routing with the original question.
-       │                          The provisional exit (description only, signed
-       │                          off, bounded defect, no belief filed) is the
-       │                          way past without fixing it first. A team
-       │                          with no registry runs the gate light instead:
-       │                          the events alive and unchanged across the window
-       ├─ forming-hypotheses      exploratory work: the floor first, then the move
-       │                          localised and sized; hands back a hypothesis, which
-       │                          re-enters routing as a change question. A number
-       │                          already in a dashboard is answered with the link
-       ├─ building-models         a forecast a plan rests on, made once or every
-       │                          period, or a ranking or an allocation decided
-       │                          continuously. Validated out of time, then
-       │                          designing-experiments before it claims impact.
-       │                          With bluML installed, a model that will run
-       │                          inside the product goes to bluML after steps
-       │                          0 to 2, uplift excepted; its launch test
-       │                          comes back to designing-experiments
-       ├─ designing-experiments   you control assignment
-       ├─ choosing-causal-designs assignment already happened
-       │      └─ (or the exit: no comparison group; say so; stop, and file the refusal)
-       └─ before either causal route: no mechanism is the exit no_mechanism,
-                                      no exposure log the exit no_exposure_log
+request arrives
+  └─ routing-questions              always first, even when the destination seems obvious
+       │
+       ├─ door A · an ask           value of information: who decides what?
+       │     product question · solution request · measurement request
+       ├─ door B · a number         measurement validity: is the number real?
+       │     metric moved · result or claim
+       └─ door C · a change         identification: who assigns it?
+             1 what-if · 2 hypothesis · 3 launch planned · 4 launch shipped
+       │
+       ├─ the spine, for every sub-type
+       │     step 0 · the decision    none, or already made: exit, the backlog
+       │     step 1 · the lookup      settled or on a dashboard: exit, send the link
+       │     step 2 · trust           not trusted: the floor brief (defining-metrics),
+       │                              then the question resumes at step 3.
+       │                              No registry: the light check stands in
+       │
+       └─ the tree the doors join
+             step 3 · description     forming-hypotheses: analysis brief, dashboard brief
+                                      (exits: noise, too small to test)
+                      forecast        building-models: forecast brief, scenario brief
+             step 4 · continuous      building-models: model brief
+                                      (with bluML installed, a model that runs inside
+                                      the product goes to bluML after steps 0 to 2,
+                                      uplift excepted)
+             step 5 · who assigns     designing-experiments: pre-registration
+                                      choosing-causal-designs: design brief
+                                      (exits: send back for no mechanism,
+                                      no defensible number)
 
-experiment runs
-  └─ reading-experiments          trust gate before the number, always
-       └─ writing-reports         every verdict, including nulls, broken tests
-                                  and refusals; the ticket closes only when the
-                                  report, the belief and the prior-store record exist
+the team's tool does the work
+  └─ checking-results               the return desk: the result held to its brief's
+                                    must-show lines, then the belief, the knowledge
+                                    entry and the prior record. What it files is
+                                    what the next lookup reads
 ```
+
+## The nine briefs and their read-back
+
+Every final node that is not an exit is a brief, written before the work,
+with one shape: the shared header (Route, Decision, Known, Trust,
+Read-back), defined once in `routing-questions`, then what it gathers, then
+what the result must show. The must-show list is what `checking-results`
+holds the result to, so the brief written first is the check read last.
+
+| Brief | Skill | Kind of tool | Comes back as |
+|---|---|---|---|
+| Floor brief | `defining-metrics` | semantic layer, tracking plan | the parked question resumes at routing step 3 |
+| Analysis brief | `forming-hypotheses` | product analytics notebook | a hypothesis at door C, stage 2; else filed |
+| Dashboard brief | `forming-hypotheses` | BI tool, owned by data engineering | its alerts arrive at door B as a metric moved |
+| Pre-registration | `designing-experiments` | experimentation platform | a result at door B |
+| Design brief | `choosing-causal-designs` | causal inference notebook | a result at door B, filed under its own design |
+| Forecast brief | `building-models` | forecasting notebook | a knowledge entry; the actual beside it later |
+| Scenario brief | `building-models` | planning model | the effect to measure first, at door C |
+| Model brief | `building-models` | ML platform, or bluML | its launch test, as a result at door B |
+| Return desk | `checking-results` | knowledge base, prior store | what the next lookup reads |
+
+The team's own tools are named once, in the stack profile
+`routing-questions` holds. gallop's text names kinds of tool only.
 
 ## Rules that cross skill boundaries
 
-- **The prior store is shared state.** `designing-experiments` reads it to
-  size the MDE; `reading-experiments` shrinks toward it; `writing-reports`
-  appends to it. One record per report, the same fields every time, kept where
-  the team keeps its reports.
-- **The intake record is the routing pass's shared state.** The question in
-  the requester's words, the metric it rests on, every step's answer with its
-  evidence, and the route it lands on, filled before any query is written.
-- **One metric decides.** An intake names the metric the decision rests on,
-  and may name others read beside it (also read) and guardrails, metrics that
-  must not get worse. The gate decides on the first alone, as the skills gate
-  the primary metric only; a metric beside it with no usable registry line is
-  a mark on the outcome, never the floor.
-- **The registry gates the pipeline.** An experiment's primary metric must
-  be `trusted` in the metric registry. If it is not, the question belongs to
-  `defining-metrics` first, whatever the requester asked for. The provisional
-  exit does not reach here: it opens toward description, files no belief, and
-  an experiment whose primary metric is provisional does not run. A team
-  with no registry runs routing's gate light, and this rule still holds: its
-  experiments wait for a trusted entry.
-- **Pre-registration binds the report.** `reading-experiments` reads
-  against the plan `designing-experiments` filed: the decision rule, the one
-  segment, the peeking policy. The absence of a plan weakens every check downstream, and
-  the report says so.
+- **The route record is the routing pass's shared state.** The request in
+  the requester's words, the door and sub-type, the metric it rests on,
+  every spine step's answer with its evidence, and the final node, filled
+  before any brief is written. Pre-filled answers are confirmed, never
+  assumed. A launch can open two route records: did it work, and how is it
+  used.
+- **Past effects are shared state, wherever they live.** The pre-registration
+  sizes the MDE from them; the analysis brief anchors its sizing on them;
+  the scenario brief labels each lever with them; `checking-results`
+  shrinks toward them and appends to them. A team that keeps a prior store
+  keeps them there; a team that does not finds them as prior records at the
+  foot of the knowledge entries `checking-results` files.
+- **One metric decides.** A route record names the metric the decision
+  rests on, and may name others read beside it and guardrails, metrics that
+  must not get worse. Trust decides on the first alone; a metric beside it
+  with no usable status is a mark on the outcome, never the floor.
+- **Trust gates causation.** An experiment's primary metric is trusted on
+  a date: the registry's line when the team keeps one, or a floor brief's
+  filed result. If it is not, the floor brief comes first, whatever the
+  requester asked for. The provisional exit does not reach here: it opens
+  toward description, files no belief, and an experiment whose primary
+  metric is provisional does not run.
+- **The brief binds the read.** `checking-results` reads a result against
+  the brief it ran under: for an experiment, the decision rule, the one
+  segment and the peeking policy. A result with no brief is a claim at
+  door B, and the filing says so first.
 - **The loop is not optional.** A question that produced a decision but no
-  knowledge entry and no store record is unfinished work, whichever skill
-  last touched it. A forecast made once, for a plan, is the exception: it has
-  no effect size to store, so it closes with a knowledge entry holding the
-  forecast, its interval and, once the window closes, the actual.
+  knowledge entry and no prior record is unfinished work, whichever skill
+  last touched it. A forecast made once, for a plan, closes with a
+  knowledge entry holding the forecast, its interval and, once the window
+  closes, the actual. A provisional number, an offline model score and a
+  miss against a scenario write no prior record.

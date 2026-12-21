@@ -8,7 +8,7 @@
     {
       "name": "gallop",
       "source": "./",
-      "description": "Skills that make your coding agent think like a product data scientist"
+      "description": "Skills that make your coding agent think like a product data scientist: route, brief, file"
     }
   ]
 }

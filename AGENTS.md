@@ -1,9 +1,12 @@
 # Repo conventions
 
-gallop is a system: eight agent skills in markdown and the docs site that
-presents them. It installs as a Claude Code plugin from `.claude-plugin/` and
-holds no package or server. `evals/` is a test suite for the skills, not a
-harness that runs analyses.
+gallop is a system: seven agent skills in markdown and the docs site that
+presents them. It routes a request, writes the brief its method's tool needs,
+and checks and files the result; it never computes. Seven skills sit on six
+positions, and causation carries two (`designing-experiments`,
+`choosing-causal-designs`). It installs as a Claude Code plugin from
+`.claude-plugin/` and holds no package or server. `evals/` is a test suite for
+the skills, not a harness that runs analyses.
 
 The plugin carries no version, so every merge to `main` reaches every installed
 copy on its next update. A change therefore proves itself before it merges:
@@ -23,9 +26,16 @@ A rule a check holds is not repeated here: its failure message says why.
   causation, prediction, the knowledge ceiling) are the gate every skill passes.
 - A skill that outgrows 500 lines loses coverage rather than splitting in two,
   because a split adds a skill, and only the taxonomy adds skills.
-- A skill states the method (the test, the threshold, the inputs, what to
-  report), never a command, because gallop runs on any team's tools and a
-  command ties a skill to one stack.
+- A skill states the method (the test, the threshold, what the result must
+  show), never a command or a computation to run, because the team's own tools
+  compute and a command or a formula to run ties a skill to one stack.
+- A skill names kinds of tool (a semantic layer, an experimentation platform),
+  never a vendor, because the team's stack profile in `routing-questions` holds
+  its real tool names. bluML, the sibling plugin, is the one tool named.
+- Every brief template carries the header `routing-questions` defines (Route,
+  Decision, Known, Trust, Read-back), then what it gathers, then what the
+  result must show, because `checking-results` holds every result to its
+  brief's must-show lines and a brief without them cannot be read back.
 - A reference file is named for its content (`interference.md`, not
   `advanced.md`), because its name is all Claude sees before deciding to open it.
 - A change to a fact that another file also states (a hand-off in

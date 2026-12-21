@@ -1,6 +1,6 @@
 {
   "name": "gallop",
-  "description": "Skills that make your coding agent think like a product data scientist: route the question, define the metric, form the hypothesis, design or read the experiment, choose the causal design, build the model, and write the report.",
+  "description": "Skills that make your coding agent think like a product data scientist: route a product question to the method it deserves, write the brief that method's tool needs, then check the result against its brief and file what it taught. It never computes.",
   "author": {
     "name": "Tomás Ravalli",
     "url": "https://github.com/0trm"

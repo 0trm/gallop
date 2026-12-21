@@ -1,8 +1,43 @@
-# License, data and contributions
+# What gallop is
+
+gallop is a routing and context-gathering companion for the product data
+scientist. It routes a vague product request to the method it deserves,
+writes the brief that method's tool needs, then checks the result against
+its brief and files what was learned. It never computes: the team's own
+tools run every query, test and model.
+
+## Route, brief, file
+
+- **Route.** Every request enters through `routing-questions`: one of three
+  doors (an ask, a number, a change), then the spine (the decision, the
+  lookup, trust), then the tree to a final node or an exit.
+- **Brief.** Each final node is a brief for a kind of tool, written before
+  the work: a shared header, what it gathers, and what the result must
+  show. Five skills hold the nine templates.
+- **File.** `checking-results` holds the result to the brief's must-show
+  lines, then files the belief, the knowledge entry and the prior record,
+  which the next lookup reads.
+
+| Position | Skill | Briefs |
+|---|---|---|
+| Routing | `routing-questions` | the door table, the spine, the shared header, the stack profile |
+| The measurement floor | `defining-metrics` | floor brief |
+| Description | `forming-hypotheses` | analysis brief, dashboard brief |
+| Causation | `designing-experiments` | pre-registration |
+| Causation | `choosing-causal-designs` | design brief |
+| Prediction | `building-models` | forecast brief, scenario brief, model brief |
+| The knowledge ceiling | `checking-results` | the return desk |
+
+gallop names kinds of tool, never vendors: a team records its own tools in
+the stack profile. A metric registry and a prior store are what a team may
+keep, not requirements; without them, a light trust check and the
+knowledge entries `checking-results` files stand in.
+
+## Licence
 
 Everything in this repository is open source under the
-[MIT license](../LICENSE): the skills and the docs site. Nothing in it is paid,
-and no file in it carries another license.
+[MIT licence](../LICENSE): the skills and the docs site. Nothing in it is
+paid, and no file in it carries another licence.
 
 ## Your data
 
