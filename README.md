@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <strong>Skills that make your coding agent think like a product data scientist.</strong><br>
-  A system that routes a product question to its method, writes the brief that method's tool needs, and checks the result against it.
+  <strong>From a vague question to the brief your stack can run.</strong><br>
+  gallop takes a vague question from a product team, picks the method it deserves and writes the brief your tools need to run it. Then it checks the result against that brief and files what it taught.
 </p>
 
 ## Why
@@ -36,11 +36,11 @@ gallop's sibling, [bluML](https://github.com/0trm/bluml), builds and runs the mo
 
 ## Map
 
-A question enters at the left and leaves as a decision. Measurement is a foundation because what ships changes the data. Knowledge is a ceiling because what you learn has to outlive the test that produced it.
+A question enters at routing and leaves as a brief for the team's own tool; the result comes back to the ceiling. Measurement is a floor because what ships changes the data. Knowledge is a ceiling because what you learn has to outlive the test that produced it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/figures/skills-map-dark.svg">
-  <img src="site/figures/skills-map-light.svg" width="100%" alt="The skills placed on the method map: routing at the entry, a can-you-randomise diamond, experimentation and causal inference to the right, exploratory analytics and statistical modelling below the path, measurement as the floor and the knowledge layer as the ceiling">
+  <img src="site/figures/skills-map-light.svg" width="100%" alt="The method map: routing at the entry, description, causation and prediction with the briefs each writes and the kind of tool each brief goes to, the measurement floor under every brief, and the knowledge ceiling where every result comes back">
 </picture>
 
 > [Read the full map](https://0trm.dev/gallop/map/)
@@ -75,9 +75,9 @@ mkdir -p .claude/skills
 cp -r gallop/skills/* .claude/skills/
 ```
 
-How the skills hand off to each other, the nine briefs and the state they share: [docs/orchestration.md](docs/orchestration.md).
+How the skills hand off to each other, the eight briefs, the return desk and the state they share: [docs/orchestration.md](docs/orchestration.md).
 
-How one analyst runs every request through them, with agents, from intake to the findings index: [the loop](https://0trm.dev/gallop/loop/).
+How a request travels from route to brief to the return desk, and how what it files reaches the next lookup: [the loop](https://0trm.dev/gallop/loop/).
 
 ## Licence
 
