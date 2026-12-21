@@ -1,15 +1,15 @@
 # No comparison group
 
-The exit that says so. It fires when every row of the selection table has
-failed: everyone got the change at once, no untreated twin exists anywhere,
-the pre-period is too short or too shocked to project, selection is on
-unobservables, and there is no instrument. The canonical case: the campaign
-that ran across every market simultaneously with nothing held back, asked
-about after the fact.
+The exit no defensible number. It fires when every row of the selection
+table has failed: everyone got the change at once, no untreated twin exists
+anywhere, the pre-period is too short or too shocked to project, selection
+is on unobservables, and there is no instrument. The canonical case: the
+campaign that ran across every market simultaneously with nothing held
+back, asked about after the fact.
 
 ## Why shipping a number anyway is the worst option
 
-Whatever number gets produced under these conditions is a before/after
+Whatever number gets produced under these conditions is a before-and-after
 difference wearing a method's name. It will be repeated without the
 caveats, become the campaign's official value, justify the next three
 campaigns, and be indistinguishable from seasonality, mix shift, and
@@ -35,7 +35,7 @@ Three sentences, in order:
    design leverage on the next iteration, which is the entire point of
    making it politely and in writing.
 
-## What can still be said honestly
+## What can still be said
 
 Without a comparison group there is still descriptive work with integrity,
 as long as it is labelled description:
@@ -44,14 +44,14 @@ as long as it is labelled description:
   seasonal history, with no effect claimed.
 - Bounding: "if the entire month-over-month change were the campaign, the
   ceiling is X; the floor is indistinguishable from zero." Bounds are
-  honest where point estimates are not.
+  defensible where point estimates are not.
 - A forward monitoring plan: what would have to stay elevated, for how
   long, to be even consistent with an effect.
 
 ## File the refusal
 
-Write the routing and the reason into the knowledge repo via
-`writing-reports` (decision: `no-measurement`, with the offer recorded).
+The routing and the reason go into the knowledge base through
+`checking-results` (decision: `no-measurement`, with the offer recorded).
 Eight months later, when the question returns, the entry is the difference
 between re-litigating the refusal and pointing at it, and the count of
 refusals per quarter is itself the argument for the holdout policy.
