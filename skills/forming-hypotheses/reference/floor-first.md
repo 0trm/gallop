@@ -1,8 +1,8 @@
 # The floor first
 
 Most sudden moves in a product metric are changes in what is counted, not
-in what people did. These are the checks an analysis must show before any
-segment is cut, and the tells that say which kind of move it is.
+in what people did. The checks the output shows before any segment is cut,
+and the tells that say which kind of move it is.
 
 ## What the output shows, in order
 
@@ -16,9 +16,9 @@ segment is cut, and the tells that say which kind of move it is.
 3. **What shipped in the window.** Tracking releases, tags published, SDK
    and app-version rollouts, consent or cookie banner changes, redirects
    and URL changes on tracked pages, bot and internal traffic filters,
-   sampling thresholds, a renamed event, a new surface nobody
-   instrumented. A step change on a release day with no product change is
-   tracking until proven otherwise.
+   sampling thresholds, a renamed event, a new surface nobody instrumented.
+   A step change on a release day with no product change is tracking until
+   proven otherwise.
 4. **A source of truth the tracking does not touch.** Orders in the
    database, accounts created, invoices, support tickets. If the truth is
    flat while the measured number fell, the number fell and nothing else
@@ -51,7 +51,6 @@ segment is cut, and the tells that say which kind of move it is.
 
 The hand-back is a measurement finding, not a behavioural hypothesis: which
 event, which day, which release, the source-of-truth comparison, and the
-size of the counting error. It becomes a floor brief (`defining-metrics`),
-which fixes the definition or the instrumentation, and the question
-re-enters routing once the number can be trusted. Analysing the drop "in
-the meantime" produces a story about a bug.
+size of the counting error. The floor brief fixes the definition or the
+instrumentation, and the question re-enters routing once the number can be
+trusted; analysing the drop "in the meantime" produces a story about a bug.

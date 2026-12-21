@@ -1,9 +1,9 @@
 # Dashboard brief
 
 Written for the BI tool data engineering owns, for a recurring number that
-does not exist yet. A number that already exists gets its link instead. The
-header comes from the route record (`routing-questions` defines each
-field); the must-show list is what `checking-results` holds the build to.
+does not exist yet; a number that already exists gets its link instead. The
+header comes from the route record; `checking-results` holds the build to
+the must-show list.
 
 ```text
 DASHBOARD BRIEF   <the recurring number, and the review it serves>
@@ -32,6 +32,5 @@ COMES BACK        its alerts arrive at routing door B as "metric moved"
 ```
 
 A tile with no decision is cut before it is built, not after it goes
-stale. A dashboard earns its place only while someone decides from it; the
-retire-by review is where that is checked, and removal is the default
-answer when nobody can name the decision.
+stale. At the retire-by review, removal is the default answer when nobody
+can name the decision.
