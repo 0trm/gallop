@@ -84,6 +84,10 @@
 /* on a phone a table keeps 560px and scrolls, rather than wrapping a column to
    fifteen characters a line */
 @media (max-width:620px){.doc .scrollx > table{min-width:560px}}
+/* below this width the table is wider than its column, and says so */
+@media (max-width:590px){.doc .scrollx::before{content:"Scroll sideways";display:block;position:sticky;left:0;
+  margin:0 0 8px;font-family:var(--sans);text-transform:uppercase;font-size:10px;
+  letter-spacing:.14em;font-weight:600;color:var(--dim)}}
 
 /* a command block carries its copy control in the top right corner */
 .doc .codecopy{position:relative;margin:18px 0;max-width:880px}
@@ -132,10 +136,19 @@
 /* a chart is drawn 840 units wide; fitted to a phone its labels fell to about
    5px, so below 620px it keeps 640px and its plate scrolls sideways */
 @media (max-width:620px){
-  .doc .fig{overflow-x:auto;overscroll-behavior-x:contain}
-  .doc .fig svg{min-width:640px}
-  /* a diagram whose labels sit inside boxes keeps 820px, as the method map does */
-  .doc .fig.wide svg{min-width:820px}
+  .doc .fig:not(.twin){overflow-x:auto;overscroll-behavior-x:contain}
+  .doc .fig:not(.twin) svg{min-width:640px}
+  /* a diagram whose labels sit inside boxes keeps 820px */
+  .doc .fig.wide:not(.twin) svg{min-width:820px}
+  /* a plate that scrolls sideways looks cut off until someone tries it, so it says so */
+  .doc .fig:not(.twin)::before{content:"Scroll sideways";display:block;position:sticky;left:0;
+    margin:0 0 10px;font-family:var(--sans);text-transform:uppercase;font-size:10px;
+    letter-spacing:.14em;font-weight:600;color:var(--dim)}
+  /* a long file name does not fit beside its title, so it takes its own line */
+  .doc details.refdoc summary{flex-wrap:wrap;row-gap:4px}
+  .doc details.refdoc summary::after{order:2;margin-left:auto}
+  .doc details.refdoc summary .rt{flex:1 1 0;min-width:0}
+  .doc details.refdoc summary .fn{order:3;flex-basis:100%;margin-left:0;overflow-wrap:anywhere}
 }
 
 /* the page header cells: the hero body shares the document's edge */

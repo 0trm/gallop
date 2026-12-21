@@ -74,11 +74,10 @@ FIGURES = {
     ("skills/designing-experiments", "p:Plan <strong>CUPED</strong>"): ("cuped.svg",
         "Why the covariate is planned now: the standard error falls by sqrt(1 minus rho squared), "
         "so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic."),
-    ("loop", "Five phases and a floor"): ("loop.svg",
-        "Solid arrows are the path a request takes; dashed ones bring work back: the lookup in the "
-        "findings index, the read a shipped change books, and the four feedback loops, numbered from "
-        "the cheapest. The floor underneath is where tracking and dashboards live.", "wide"),
-    ("knowledge", "The prior store"): ("prior-store.svg",
+    ("loop", "Route, brief, file"): ("loop.svg",
+        "Solid arrows are the path a request takes; the dashed one brings what was filed back to the "
+        "next lookup. The tool's work is the one step outside gallop.", "wide"),
+    ("knowledge", "The prior record"): ("prior-store.svg",
         "Illustrative: a hundred results on one metric. The mean is the honest prior; the MDE somebody "
         "wished for sits to the right of every effect the metric has ever produced."),
 }
@@ -96,6 +95,7 @@ POSITIONS = {
 
 COUNT_WORD = {6: "Six", 7: "Seven", 8: "Eight"}.get(len(POSITIONS), str(len(POSITIONS)))
 N_POSITIONS = len({p for p, _ in POSITIONS.values()})
+N_POSITIONS_WORD = {5: "five", 6: "six", 7: "seven"}.get(N_POSITIONS, str(N_POSITIONS))
 
 md = MarkdownIt("commonmark", {"typographer": False}).enable("table")
 
@@ -239,8 +239,17 @@ def figure(name, caption, cls=""):
     if not src.exists():
         sys.exit(f"build: missing figure {src}")
     cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+    art = src.read_text().strip()
+    # A drawing too wide for a phone has a twin, <name>-narrow.svg, drawn for a
+    # 360px column; gallop.css shows one or the other by width. A figure with
+    # no twin scrolls sideways on a phone, under a hint that says so.
+    twin = src.with_name(f"{src.stem}-narrow.svg")
+    if twin.exists():
+        art = (f'<div class="fig-wide">{art}</div>'
+               f'<div class="fig-narrow">{twin.read_text().strip()}</div>')
+        cls = f"{cls} twin".strip()
     klass = f"fig {cls}".strip()
-    return f'<figure class="{klass}">{src.read_text().strip()}{cap}</figure>'
+    return f'<figure class="{klass}">{art}{cap}</figure>'
 
 
 def place_figures(page_key, doc):
@@ -262,14 +271,14 @@ def footer(root):
     return f"""<footer class="band cells foot">
   <div>
     <a class="wm" href="{root}./">gallop</a>
-    <p>Route the question before it becomes an analysis. Product data science as
-    agent skills.</p>
+    <p>Route the question, write the brief, file what it taught. Product data
+    science as agent skills.</p>
   </div>
   <div>
     <p class="lab">Read</p>
     <a href="{root}map/">The method map</a>
     <a href="{root}routing/">Routing</a>
-    <a href="{root}knowledge/">The knowledge layer</a>
+    <a href="{root}knowledge/">The knowledge ceiling</a>
     <a href="{root}loop/">The loop</a>
   </div>
   <div>
@@ -583,7 +592,7 @@ def build_skills_index(dirs, emitted):
     <h1>The skills</h1>
     <p class="lede">A skill is a decision procedure your agent runs with you: the questions in
     order, the brief the team's tool needs, the checks its result has to pass, and the exit that
-    says this one cannot be answered. {COUNT_WORD} of them across {N_POSITIONS} positions on the
+    says this one cannot be answered. {COUNT_WORD} of them across {N_POSITIONS_WORD} positions on the
     method map; causation carries two.</p>
   </div>
 </div>
@@ -599,18 +608,18 @@ def build_skills_index(dirs, emitted):
     </div>
     <div class="doc flow">
       <p class="lab">One question, end to end</p>
-      <p>Each skill covers one position on <a href="../map/">the method map</a> and one
-      failure mode. Together they run one question end to end: it arrives at
-      {sk("routing-questions")} through one of three doors, stands on the floor
-      {sk("defining-metrics")} maintains, gets its brief from
-      {sk("designing-experiments")} or {sk("choosing-causal-designs")}, and comes
-      back to {sk("checking-results")}, which holds the result to its brief and
-      files it so the next question starts smaller.</p>
-      <p>A what-happened question leaves the path for {sk("forming-hypotheses")}
-      and comes back as a sized hypothesis; a forecast, a plan's levers, or a
-      decision made continuously at volume, leaves it for {sk("building-models")},
-      and the decision comes back for the experiment that measures the model's
-      impact. gallop writes the briefs; the team's own tools do the work.</p>
+      <p>Each skill covers one position on <a href="../map/">the method map</a>.
+      Together they run one question end to end: it arrives at
+      {sk("routing-questions")} through one of three doors, runs the spine, and
+      leaves as a brief or an exit. {sk("forming-hypotheses")} writes the analysis
+      and dashboard briefs, {sk("designing-experiments")} the pre-registration,
+      {sk("choosing-causal-designs")} the design brief, and {sk("building-models")}
+      the forecast, scenario and model briefs; each stands on the floor brief
+      {sk("defining-metrics")} writes.</p>
+      <p>The team's own tool runs the brief; gallop computes nothing. The result
+      comes back to {sk("checking-results")}, the return desk, which holds it to
+      its brief's must-show lines and files what it taught where the next
+      question's lookup starts.</p>
     </div>
   </div>
 </div>"""
@@ -640,12 +649,9 @@ def build_skills_index(dirs, emitted):
     .mapgrid{grid-template-columns:1fr}
     .mapgrid > *{border-right:0}
     .mapgrid > .mapfig{border-bottom:1px solid var(--line)}}
-  /* the drawing is 840 units wide; fitted to a phone its names fall to 4px, so
-     it keeps 820px and the plate scrolls, as on the home page */
-  @media (max-width:620px){.mapfig .fig{overflow-x:auto;overscroll-behavior-x:contain}
-    .mapfig .fig svg{min-width:820px}}"""
+  /* below 760px the drawing gives way to its narrow twin (gallop.css) */"""
     out = page(title="The skills · gallop",
-               description=f"{COUNT_WORD} skills across {N_POSITIONS} positions "
+               description=f"{COUNT_WORD} skills across {N_POSITIONS_WORD} positions "
                            f"on the method map, one position each.",
                root="../", url="skills/", active="skills/", body=body, extra_style=style)
     write(SITE / "skills" / "index.html", out, emitted)
@@ -739,15 +745,18 @@ def main(argv=None):
     for d in dirs:
         build_skill_page(d, emitted)
     build_skills_index(dirs, emitted)
-    build_content_page("knowledge", "The knowledge layer", "The ceiling",
-                       "The prior store and the knowledge repo: the only object that compounds.", emitted)
+    build_content_page("knowledge", "The knowledge ceiling", "The ceiling",
+                       "What the return desk files: the belief, the knowledge entry and the prior "
+                       "record that the next lookup reads.", emitted)
     build_content_page("loop", "The loop", "The operating layer",
-                       "How one analyst runs every request through the skills, with agents.", emitted)
+                       "Route, brief, file: how a request travels through the skills and how its "
+                       "result comes back through the return desk.", emitted)
     build_content_page("about", "About", "The project",
-                       "Why the routing and the rigour live in one place, and who it is for.",
+                       "Why gallop routes, briefs and files, and who it is for.",
                        emitted)
     build_content_page("install", "Install", "Setup",
-                       "Copy the skill directories into your agent.", emitted)
+                       "Install the Claude Code plugin, or copy the skill directories into your agent.",
+                       emitted)
     readme_path, readme_new = build_readme(dirs)
 
     if a.check:
