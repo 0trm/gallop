@@ -1,72 +1,107 @@
 # The loop
 
-How one analyst runs a startup's whole analytics function on these skills, with agents doing the work and the analyst setting direction and holding the bar. The skills say what to think; the loop says how a request travels from the person who asks to the decision it serves, and what it leaves behind for the next one.
+One request, end to end. Routing turns it into a brief or an exit, the
+team's own tool does the work, and the return desk holds the result to its
+brief and files what it taught. The skills hold each step's method; this
+page is how the steps connect, and how what one request files becomes where
+the next one starts.
 
-## The objective
+## Route, brief, file
 
-Minimise the time from raw data to a trusted insight, on the question that matters most right now. Two bounds come before speed:
+1. **Route.** [`routing-questions`](../skills/routing-questions/) takes the
+   question as it arrived, through one of three doors: an ask, a number or
+   a change. The spine runs three checks before any method: who decides what
+   on the answer, what the team already knows, and whether the metric can be
+   trusted. The tree then asks whether the question is description, a
+   forecast or a change, whether the decision is made once or continuously,
+   and who assigns the change. [Every route](../routing/) ends at a final
+   node: one of eight briefs, the return desk, or one of six exits.
+2. **Brief.** The skill at that node writes the brief its kind of tool
+   needs: what to gather, and what the result must show. It never says how
+   to compute it.
+3. **The tool runs it.** A semantic layer, a product analytics notebook, an
+   experimentation platform, a forecasting notebook, an ML platform: the
+   team's own stack does the work. This is the one step outside gallop,
+   which computes nothing.
+4. **File.** The result comes back to
+   [`checking-results`](../skills/checking-results/), is held to the brief's
+   must-show lines with the checks before the number, and gets a verdict.
+   Then it is filed: the belief, the knowledge entry and the prior record.
 
-- **Direction.** People decide what is worth working on. Speed in the wrong direction is waste.
-- **Accuracy.** A constraint, not a trade-off. Fast but wrong is not a near miss.
+The next request's lookup reads what was filed. An entry that settles the
+question sends the link; an entry whose expiry event has happened gives the
+new brief a prior instead of a blank page. That read is what closes the
+loop, and it is why [the knowledge ceiling](../knowledge/) gains value the
+longer a team runs it.
 
-Inside those bounds, speed is what the loop maximises. The metric is the median time from request to delivery, guarded by rework per task: rework climbing means the work is pointed wrong or the bar is being missed, and either one makes a faster median meaningless.
+## Where a route stops early
 
-## Five phases and a floor
+The spine can end a route before any method: the **backlog** when nobody
+decides anything on the answer or the decision is already made, **send the
+link** when it was answered before or already sits on a dashboard, and the
+**floor brief** when the metric or its events are not trusted. A floor brief
+parks the question; it resumes at step 3 when the brief comes back.
 
-Every request runs through five phases: intake, structure, execute, deliver, compound. Under them sits the floor: tracking, and the dashboards that keep a number someone needs every week. It is drawn as a floor, as on [the map](../map/), because every answer stands on it.
+The tree can end it at four more exits: **noise**, **too small to test**,
+**send back** and **no defensible number**. An exit is written on the route
+record with its reason and stated to the requester plainly. Leaving early is
+a good outcome: it is a brief nobody has to run.
 
-A change that passes its production check books its own read: an effect read or a usage read a few weeks out, which re-enters the loop at execute with its type already set.
+## The brief
 
-## Intake: routing at the door
+Every brief opens with the same header, filled from the route record:
 
-One command runs the [routing pass](../routing/) on the request as it arrived, before any query:
+- **Route**: the door, the sub-type and the path taken through the map.
+- **Decision**: who decides what, by when, and what each answer would
+  change.
+- **Known**: what the lookup found, linked, or "none found".
+- **Trust**: the metric's status and the date it was checked.
+- **Read-back**: when the result comes back, and who brings it.
 
-1. **The decision.** Who decides what differently on the answer. A request that names nobody is tentative, and the decision becomes the first open question.
-2. **The lookup.** The findings index, below, searched for the question.
-3. **The data check.** Every event the answer needs was alive and unchanged across the window. A dead event is a finding to lead with, not a question.
-4. **The route.** An exit, the floor, or a report type.
+Then what it gathers, then what the result must show. A brief with an empty
+header field is not ready to send. The must-show lines are the contract:
+the return desk reads the result against them, in the order the brief lists
+them, and sends back any output that misses a line, with that line named.
 
-Three exits need no analysis: the question was already answered (send the report), nothing rides on the answer (the analyst decides whether it waits), or it takes about ten minutes (answer it now and log one line). A request to measure something new, or to fix an event that counts wrong, goes to the floor. Everything else gets a report type, then the questions still open, each with the assumption used if no answer comes back. They go to the analyst first: the analyst has usually talked to the requester already and answers most of them. Only the ones left open go back to the requester.
+gallop names kinds of tool, never vendors. A team records the tool it uses
+for each kind once, in a stack profile beside its knowledge base; a brief
+then names the team's tool, and without a profile it names the kind.
 
-## Report types on top, buckets underneath
+## The read-back
 
-The reader's question picks one of five report types, and the type decides the page. The bucket under it decides the method. A stakeholder recognises the type in their own question; the bucket is for the analyst.
+What each brief comes back as, at the return desk:
 
-| Type | The reader asks | Bucket | Skill |
-|---|---|---|---|
-| effect | Did our change work? | Causation | [`choosing-causal-designs`](../skills/choosing-causal-designs/) |
-| root-cause | Why did a number rise, fall or spike? | Description | [`forming-hypotheses`](../skills/forming-hypotheses/) |
-| feature | How do visitors use this feature? | Description | [`forming-hypotheses`](../skills/forming-hypotheses/) |
-| gap | How far are we from where we should be? | Description | [`forming-hypotheses`](../skills/forming-hypotheses/) |
-| ad-hoc | How much? What is it? Which option? | Description, or Prediction for a forecast | [`forming-hypotheses`](../skills/forming-hypotheses/), [`building-models`](../skills/building-models/) |
+| Brief | Held to, first | Comes back as |
+|---|---|---|
+| Floor brief | the number rebuilt from the text alone; the status it leaves, dated | the parked question resumes at routing step 3 |
+| Analysis brief | the floor checks before any story; the cuts counted; no effect size claimed | a hypothesis goes to door C at stage 2; anything else is filed |
+| Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at door B as a metric moved |
+| Pre-registration | sample ratio and exposure, then guardrails before the primary | a verdict against its decision rule, then the filing |
+| Design brief | the four statements, then the effect with its interval | filed under its own design, never as an experiment |
+| Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
+| Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |
+| Model brief | out of time, leakage screened, lift at the operating point | the launch test comes back as a pre-registration's result |
 
-Each type keeps its own file of what is specific to the product: the windows an effect read uses, the suspects a root-cause read checks first, the base of visits a feature read divides by. The skill underneath holds the general method, and the type file wins where the two differ.
+The verdict is one of four: passes and clears the rule, passes and misses
+it, no result, or salvaged. Every one is filed, nulls and broken tests with
+the care of wins. When the rule and the human decision diverge, both are
+recorded, with the reason.
 
-## Running the gate small
+## Running small
 
-A team of one rarely keeps a metric registry, so [`routing-questions`](../skills/routing-questions/) runs its gate light: the check is whether each event was alive and unchanged across the whole window, not whether the metric has a trusted registry entry. A gate that blocked every routine question would get switched off. A dated tracking change inside the window is disclosed on any read, and blocks a causal read only when the design cannot read past it. When two dashboards disagree on the same number, the light check is no longer enough, and the question goes to [`defining-metrics`](../skills/defining-metrics/). So does an experiment's primary metric: the light check never stands in for its registry entry.
+A team of one rarely keeps a metric registry or a prior store, and the loop
+runs without either. With no registry, the trust check runs light: every
+event the answer needs fired across the whole window, and its definition
+did not change inside it. Two numbers that disagree still get a floor brief,
+and an experiment's primary metric never runs light. With no prior store,
+the prior record goes at the foot of the knowledge entry, where the next
+lookup and the next MDE read it.
 
-## Checks in two tiers
+## Done
 
-- **Every number** carries one line saying which known traps were checked and how: the window inside the data's freshness, spam excluded, sessions rather than events, events alive across the window. The line costs nothing; a check that needs a query is either run or listed as not checked. It never goes on the reader's page.
-- **An independent re-derivation**, by a second agent that writes its own query from the brief, runs on request: when the number leaves the company, decides something costly to undo, or surprised us. Two routes agreeing is evidence; one route read twice is not.
-
-## Deliver
-
-The analyst reviews a finished draft for direction and framing, not for arithmetic. The deliverable is a PDF report for the reader, attached to the task. The comment that delivers it carries no finding, so people read the report rather than the comment. A number someone needs every week leaves the loop as a dashboard, on the floor.
-
-## Compound
-
-Nothing in this phase serves the current request. It turns finished work into something the next one starts from.
-
-- **The findings index.** One line per delivered report: the question, the type, the answer with its one number, the decision taken (filled in once it is known), and what would make the answer stale. The intake lookup reads it, which is what closes the loop. It is the [knowledge layer](../knowledge/) cut to what a team of one keeps up: the belief, without the prior store.
-- **Capture and promote.** Facts about the data that cost time to find (a dead event, a trap, a platform that does not match its documentation) go into the agent's memory at the end of each task. Once a week, the durable ones move into the shared docs through a reviewed pull request, and the memory copy is deleted, since two copies of one fact drift.
-
-## Four feedback loops
-
-Each one is cheaper than the one after it, which is the argument for all four.
-
-1. **Sharpen the ask, at intake.** A question corrected here costs nothing.
-2. **A failed check returns to the session**, not to someone's desk.
-3. **Review reframes**, on a finished draft.
-4. **Rework after delivery**, the expensive one: the three before it exist to starve it.
+Routing is not finished until the loop is. A request closes when its result
+has been held to its brief, the verdict and the decision are written on the
+question by name, the belief is in the knowledge entry with its expiry
+event, and the prior record is appended where the team keeps its history. A
+forecast made once closes with the knowledge entry alone. A finished
+analysis whose result goes nowhere is the loop staying open.

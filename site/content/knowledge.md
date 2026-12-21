@@ -1,60 +1,82 @@
-# The knowledge layer
+# The knowledge ceiling
 
 The band across the top of [the map](../map/), drawn as a band because every
-box touches it. It is not a stage and it is not a method: it is where the map
-keeps what it learned.
+brief comes back to it. It is not a method: it is where a team keeps what
+each result taught. [`checking-results`](../skills/checking-results/), the
+return desk, writes to it; the lookup at step 1 of
+[routing](../routing/) reads it before any brief is written. That read is
+how the loop closes.
 
-It is the only object in the whole system that gets more valuable the longer
-a team runs it. Everything else on the map answers a question and stops; the
-ceiling is where the answers accumulate into something the next question can
-stand on. It has two halves, and they are different kinds of object.
+Everything else on the map answers a question and stops. The ceiling is the
+one object in the system that gains value the longer a team runs it, so a
+quarter is measured by the decisions produced and the entries filed, not by
+wins. It lives in the team's own files; gallop keeps none of it.
 
-## The knowledge repo
+## What a result leaves
 
-Prose. One searchable entry per question, holding the design, the number,
-the decision, and what you would do differently, with the losses written up
-as carefully as the wins. The repo is what a person reads before proposing
-anything.
+A result is held to the brief it ran under and gets one of four verdicts:
+passes and clears the rule, passes and misses it, no result, or salvaged.
+Every verdict is filed. Nulls, losses, broken tests and refusals are written
+with the care of wins: an archive of wins is a marketing document, and an
+archive of what did not work stops the team paying twice for the same
+lesson.
 
-The unit is the question, not the ticket. Tickets get closed and archived by
-the board; a question outlives the feature that prompted it, and eight
-months later somebody proposes the same test. The entry is what turns that
-moment from a re-run into a lookup.
+Filing writes three things: the belief, the knowledge entry and the prior
+record. The lookup reads all three. An entry that settles a question sends
+the link and ends the route; an entry whose expiry event has happened gives
+the next brief a prior instead of a blank page.
 
-What an entry has to contain:
+## The belief
 
-- **The question**, written so that two different answers were imaginable.
-  If you cannot picture being surprised, it was not a question.
-- **The decision it unblocked**: what changed on the answer, and who made
-  the call. A named person, a named choice.
-- **The method**: which bucket it landed in from the routing, and the
-  design. Half of a roadmap's questions turn out not to be randomisable,
-  and the entry is where that gets found out once instead of quarterly.
-- **The number**, shrunk, with its interval, or the honest statement that
-  no defensible number existed.
-- **The belief**: the sentence that outlives the report. Not "variant B
-  won, +2.1% on checkout completion", which dies with the ticket, but
-  "this product responds to friction removal at the payment step, about
-  two points, and it held for six weeks", which the next three questions
-  start from.
+The result's number dies with the ticket. What survives is one sentence:
+not "variant B won, +2.1% on checkout completion" but "this product responds
+to friction removal at the payment step, worth about two points, and it held
+for six weeks". It carries:
 
-## The prior store
+- **The lever**, one step more general than the variant tested.
+- **The magnitude**, shrunk, as an expectation for planning.
+- **The conditions** it held under: season, mix, market, ramp.
+- **The expiry event**, named concretely, because a stale belief keeps
+  answering a question nobody asked again.
 
-A table. For each metric, the distribution of effects the last hundred
-tests actually produced. The store is what sizes the next test, and what
-the last result gets shrunk toward.
+When the metric is a proxy, a second sentence states the proxy bridge: what
+the result is assumed to be worth in the outcome the team cares about.
 
-The store earns its keep twice per experiment:
+## The knowledge entry
 
-1. **At design time**, the minimum detectable effect stops being a wish.
-   The store says what this metric has actually moved by; a test powered
-   for a lift nobody at this company has ever produced was decided before
-   it launched. Effects are small and most ideas do nothing: seventy to
-   ninety percent of experiments are killed or neutral everywhere it has
-   been measured, so the honest prior mean is roughly zero, and only a
-   store that records the losses keeps it there.
-2. **At read time**, raw winners are inflated: a result reported because it
-   crossed a threshold is, in expectation, an overstatement, and the
-   overstatement grows as power falls. Empirical Bayes shrinkage toward
-   the store's distribution is the correction, and the shrunk number is
-   what gets written back, so the store deflates rather than inflates.
+One entry per question, in the team's knowledge base, attached to the
+question rather than the feature ticket: tickets get archived, and the
+question is what someone searches for in a year. It holds:
+
+- **The question**, phrased so that two answers were imaginable.
+- **The decision** it unblocked, and who made the call.
+- **The method**: the brief it ran under and the design.
+- **The number**, shrunk, with its interval; for a null, the interval and
+  the MDE; for a refusal, why no number exists; for a forecast, the point,
+  the interval and the baseline it beat, then the actual once the window
+  closes.
+- **The belief** and its expiry event, and what the team would do
+  differently.
+
+## The prior record
+
+One record per effect, appended, never edited. It is read twice: when the
+next pre-registration sets its MDE against what the metric has actually
+moved by, and when the next result is shrunk toward that history. When the
+team keeps a prior store, the record goes there; when it does not, the same
+fields go at the foot of the knowledge entry.
+
+- **The shrunk effect** is recorded, with its standard error. Recording raw
+  winners re-inflates the history that exists to deflate them.
+- **Nulls and losses are recorded too.** Most experiments move nothing, so
+  the prior mean is near zero, and only the losses keep it there.
+- **Corrections supersede.** A reanalysis adds a new record that names the
+  one it replaces.
+- **The design is named as it ran**, so later sizing can weight it.
+- **Some results write no record.** A number from a provisional metric is a
+  hypothesis with an expiry, and gets no entry either. A forecast made once
+  has no effect size: its entry holds the forecast and, later, the actual.
+  An offline model score and a miss against a scenario are not effects.
+
+With fewer than three comparable past effects in the same unit, a result is
+labelled unshrunk, and the raw number is never the forecast.
