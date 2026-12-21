@@ -63,8 +63,9 @@ Every brief opens with the same header, filled from the route record:
 - **Read-back**: when the result comes back, and who brings it.
 
 Then what it gathers, then what the result must show. The brief is in the
-reply itself, after the answer in plain words; a pull list or an engineering
-spec goes beside it, never in its place. A line nobody has answered says
+reply itself, after the answer in plain words, and shrinks to one sentence a
+line when someone wants it short; a pull list or an engineering spec goes
+beside it, never in its place. A line nobody has answered says
 "open" and who fills it, and a brief with an open header field is a draft,
 not ready to send. The must-show lines are the contract:
 the return desk reads the result against them, in the order the brief lists

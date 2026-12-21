@@ -101,14 +101,25 @@ because the model learned a world in which nobody had acted on it yet.</p>
 <li>the <strong>model brief</strong>, for its ML platform, or for bluML:
 <a href="#ref-model-brief">templates/model-brief.md</a>.</li>
 </ul>
-<p>When the conversation holds no route record yet, load <code>routing-questions</code>
-first: it holds the five rules every reply keeps. In short: the brief
-itself is in the reply, from its template with all five header lines
-(Route, Decision, Known, Trust, Read-back), open lines marked with who
-fills them; nothing is computed and no query is written; and a message that
-changes the question loads the skill that owns the new node.
-A test or a holdout is never sized or scheduled inside one of these briefs:
-load <code>designing-experiments</code>, whose pre-registration goes beside it.</p>
+<p><strong>Before every reply, the first one and each one after it:</strong></p>
+<ol>
+<li>No route record in the conversation yet: load <code>routing-questions</code>.</li>
+<li>The last message brings what another skill owns: load that skill now. A
+second figure or a broken event is <code>defining-metrics</code>; something to
+compare an unrandomised change with is <code>choosing-causal-designs</code>; a
+split, a holdout or a test length is <code>designing-experiments</code>.</li>
+<li>Open the brief's template and put its block in the reply, filled in: the
+five header lines (Route, Decision, Known, Trust, Read-back), the
+decision rule when it has one, and what the result must show. A line
+nobody has answered says &quot;open&quot; and who fills it. Asked to be short,
+write one plain sentence a line and drop none.</li>
+<li>At an exit there is no brief: name the exit, the reason, and what would
+reopen it.</li>
+<li>Write no query, and work out no lift, test, sample size or duration from
+pasted or assumed numbers: name the number and who produces it.</li>
+</ol>
+<p>A test or a holdout is never sized or scheduled inside one of these briefs:
+the pre-registration goes beside it.</p>
 <p>Two rules arrive with every question routed here and leave with it. The
 model needs volume, history and a trusted floor. And nothing here claims
 impact until an experiment says so: a churn model that predicts well says

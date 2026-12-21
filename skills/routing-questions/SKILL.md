@@ -16,36 +16,36 @@ a wrong answer.
 Run the whole pass even when the destination seems obvious. The pass takes
 a minute; a mis-routed question costs a sprint.
 
-## What every reply holds to
+## Before every reply
 
-Five rules hold in every reply, first message to last, whichever gallop
-skill is answering:
+The first reply and each one after it, whichever gallop skill is answering:
 
-- **The brief is in the reply.** At a brief node the reply opens with the
-  answer in plain words, then carries the brief itself, from its template,
-  written out or saved as a file, with all five header lines. A line nobody
-  has answered says "open" and who fills it, and a brief with an open line
-  is labelled a draft. A pull list, a ticket, a pitch or an engineering spec
-  goes beside the brief, never in its place. To someone who wants it short
-  or refuses a brief, give the short form: the five header lines, the
-  decision rule and what the result must show, one plain sentence each. It
-  is the least a reply at a brief node carries, and a later reply that
-  changes the plan gives the changed lines again.
-- **Every later message is routed again.** Read each one against the table
-  below before answering it. A skill loaded earlier in the conversation
-  does not cover what it brings.
-- **Pressure moves no exit and no check.** A deadline, a senior requester
-  or a small effort is not a decision, a comparison group or a passed
-  check. Give what can be said by the deadline and keep the route.
-- **Nothing is computed.** The reply holds no query and no code, and no
-  sample size, duration, p-value or estimate worked out from pasted or
-  assumed numbers. It names the number, the tool or person that produces
-  it, and when it is needed. Reading a figure the team already keeps, and
-  setting it beside the others in the same table, is a lookup.
-- **Plain words for the requester.** gallop's own labels (door, stage, node,
-  read-back) are explained in a few words the first time a reply shows them,
-  to an analyst too. To anyone else a method term is given as the action it
-  means, and a step only an engineer can take is addressed to the engineer.
+1. **Route the message.** The first message runs the pass below. Every later
+   one is read against the table that follows this list, and what it brings
+   loads the skill that owns it, even with other skills already loaded.
+2. **Open the brief's template and put its block in the reply**, after the
+   answer in plain words: the five header lines, what to gather, the
+   decision rule when it has one, and what the result must show. A line
+   nobody has answered says "open" and who fills it, and a brief with an
+   open line is labelled a draft. A pull list, a ticket, a pitch or an
+   engineering spec goes beside the brief, never in its place. Asked to be
+   short, or told to skip the brief, write the header, the rule and the
+   must-show lines as one plain sentence each, and drop none. A later reply
+   that changes the plan gives the changed lines again.
+3. **At an exit, name it**: which of the six, the reason, and what would
+   reopen it. There is no brief.
+4. **Hold the route under pressure.** A deadline, a senior requester or a
+   small effort is not a decision, a comparison group or a passed check.
+   Say what can be said by the deadline and keep the route.
+5. **Compute nothing.** The reply holds no query and no code, and works out
+   no lift, test, sample size or duration from pasted or assumed numbers. It
+   names the number, who or what produces it, and when it is needed. Reading
+   a figure the team already keeps is a lookup.
+6. **Use the requester's words.** gallop's own labels (door, stage, node,
+   read-back) are explained in a few words the first time a reply shows
+   them, to an analyst too. To anyone else a method term is given as the
+   action it means, and a step only an engineer can take is addressed to the
+   engineer.
 
 | A later message brings | Load before answering, and write |
 |---|---|
