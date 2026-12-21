@@ -44,7 +44,17 @@ shortage.
    say so in the pre-registration, and treat the estimate as an upper
    bound in the direction the leak inflates it. Written down before
    launch, this is a legitimate call; discovered afterwards, it is an
-   excuse.
+   excuse. It is not open to a surface with a named shared resource: there
+   a positive interval from a user split cannot tell a gain from a
+   transfer, so it is never the ship rule, and multiplying it by a guessed
+   leak does not repair it.
+
+A metric with a window longer than the slice (a 14-day value under a daily
+switchback) cannot be read by arm, because one unit's window crosses both
+arms. The answers, in order: a slice longer than the window; clusters that
+keep one arm throughout; a later decision date. When none fits, the test
+cannot support the decision, and the pre-registration is not written round
+a substitute metric.
 
 ## The design-time question
 

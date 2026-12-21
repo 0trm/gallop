@@ -20,6 +20,15 @@ This skill writes three briefs and fits nothing:
 - the **model brief**, for its ML platform, or for bluML:
   [templates/model-brief.md](templates/model-brief.md).
 
+When the conversation holds no route record yet, load `routing-questions`
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+A test or a holdout is never sized or scheduled inside one of these briefs:
+load `designing-experiments`, whose pre-registration goes beside it.
+
 Two rules arrive with every question routed here and leave with it. The
 model needs volume, history and a trusted floor. And nothing here claims
 impact until an experiment says so: a churn model that predicts well says
@@ -98,8 +107,10 @@ random and the outcome logged. Observational rows cannot supply it; a model
 fit on them learns whoever chose the targeting. If no randomised data
 exists, the experiment comes first: a pre-registration that randomises the
 offer across the eligible population with exposure logged, and the uplift
-model trains on that experiment's rows. Propensity is still the right
-model when the question is who will do something rather than whom to
+model trains on that experiment's rows. When those rows cannot be gathered
+at this volume, a risk ranking is not the fallback: keep the written rule,
+and test whether the intervention works at all. Propensity is still the
+right model when the question is who will do something rather than whom to
 treat: fraud, capacity, support routing.
 
 ## Handing the build to bluML
@@ -139,7 +150,10 @@ A launch inside the horizon is the failure mode in its purest form. The
 model has never seen one and cannot see through it. Hand back two objects:
 the forecast under no change, and the launch's effect as its own route
 record at door C, with a holdout if the plan is still open. A forecast that
-"includes the launch" is a guess with an interval drawn round it.
+"includes the launch" is a guess with an interval drawn round it. When the
+plan takes one number, it takes the no-change forecast, labelled "excludes
+the launch", and the launch goes on its own line as unmeasured or as an
+assumed range. Writing it in at zero is still writing it in.
 
 **Comes back**: no prior record, since a forecast has no effect size;
 `checking-results` files a knowledge entry with the forecast, its interval
@@ -185,6 +199,10 @@ no lever's effect.
 
 A model already built, offered on an offline score, gets this brief too:
 the score is held to the must-show lines before any launch test.
+
+Ask what decides today before writing the brief, or the experiment that
+comes before an uplift model: a rule, a habit or someone's judgement. That
+is the current rule, and random targeting never stands in for it.
 
 **Gathers**: the repeated decision and its volume; the output (a ranking,
 an allocation, or a forecast every period); propensity or uplift, where

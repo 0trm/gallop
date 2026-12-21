@@ -92,11 +92,23 @@ is the <strong>pre-registration</strong>, attached to the ticket before the flag
 exists: <a href="#ref-pre-registration">templates/pre-registration.md</a>. It
 is written for the team's experimentation platform, which assigns, logs and
 computes; this skill computes nothing. No pre-registration, no flag.</p>
+<p>When the conversation holds no route record yet, load <code>routing-questions</code>
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+Until every line of the pre-registration is filled, the reply calls the
+test &quot;not designed yet&quot;. An engineering spec is written from it, never
+instead of it.</p>
 <p>Three preconditions, each with its own exit:</p>
 <ul>
 <li><strong>The primary metric is trusted</strong>, on a date: the registry's line when
 the team keeps one, otherwise a floor brief's filed result. The light
-check never stands in for it. Without it, the floor brief comes first.</li>
+check never stands in for it. Without it, the floor brief comes first.
+The metric and the window the requester named are the ones designed for:
+when a design cannot read them, change the design or put the conflict to
+the requester, never swap in a nearer or shorter metric unasked.</li>
 <li><strong>The hypothesis has a mechanism</strong>: if we change X, metric Y moves
 because Z. No mechanism, no test: the exit send back.</li>
 <li><strong>Exposure can be logged.</strong> No exposure log, no effect: the floor brief
@@ -114,7 +126,13 @@ breaks the analysis before it starts.</li>
 <li>If units share supply, a feed, a market, an inventory, or each other's
 attention, the control group gets treated through the back door and the
 effect reads larger than it is. That is <strong>switchback or cluster
-randomisation, decided now or never</strong>. No sample size fixes interference.</li>
+randomisation, decided now or never</strong>. No sample size fixes interference,
+and no correction factor does. Ask what the platform can assign, and
+check that the primary and the guardrails can be read by arm under that
+design before the decision date. When they cannot, the reply says the
+test cannot support the decision by then and offers a later date or a
+decision without it. A user split is not the fallback for a named
+shared resource.</li>
 <li>One live test per surface, in its own layer. Splitting the same scarce
 audience across concurrent tests buys the same answers with wider
 intervals plus an interaction risk nobody will notice.</li>
@@ -127,6 +145,13 @@ the prior store when the team keeps one, the prior records in the
 knowledge base otherwise, or &quot;unanchored&quot; when there are none, said in
 that word. The verdict is fundable, or the exit too small to test, by the
 one rule <code>routing-questions</code> holds for it.</p>
+<p>The MDE and the duration are the platform's figures for this unit and this
+split, clustering included. Ask first for what it needs and the requester
+may know: eligible units per week, the base rate, the take-up when only
+some will act, and any figure the platform already reports. The reply
+states no MDE, duration, split or volume built on an assumed rate, spread
+or correlation, and gives no table of them. The line stays open, with who
+runs the power calculation, and so does the verdict.</p>
 <p>Honest priors are humbling: most experiments move nothing, so the prior
 mean is roughly zero and typical true effects are a fraction of what gets
 proposed. If the MDE at your traffic is a 16% relative lift, a copy tweak
@@ -215,11 +240,16 @@ anyone is looking.</li>
 </ul>
 <h2 id="choice-4-the-decision-rule-before-launch">Choice 4 · The decision rule, before launch</h2>
 <p>Written on the ticket before traffic starts, in the form: <em>if the interval
-excludes X, we ship; otherwise we do not.</em> Plus:</p>
+excludes X, we ship; otherwise we do not.</em> X is a number the decider
+confirmed. Beside the rule goes one sentence in the decider's own words, saying which
+result means ship and which means do not, and who or what produces the
+interval. Plus:</p>
 <ul>
 <li><strong>Guardrails attached up front</strong>: crashes, latency, refunds,
 unsubscribes, and the gaming guardrail from the metric's definition. A
-guardrail breach means rollback, and a rollback is the system working.</li>
+guardrail breach means rollback, and a rollback is the system working.
+Each one is listed or answered &quot;none&quot; with a reason, and at least one can
+be read by the decision date.</li>
 <li><strong>Peeking policy decided now.</strong> If anyone will look before the horizon
 (they will; the platform shows everyone a curve), the test is sequential
 from the start: always-valid bounds for continuous monitoring, or
@@ -311,8 +341,17 @@ single-player surface with a weak social edge), run user-level anyway,
 say so in the pre-registration, and treat the estimate as an upper
 bound in the direction the leak inflates it. Written down before
 launch, this is a legitimate call; discovered afterwards, it is an
-excuse.</li>
+excuse. It is not open to a surface with a named shared resource: there
+a positive interval from a user split cannot tell a gain from a
+transfer, so it is never the ship rule, and multiplying it by a guessed
+leak does not repair it.</li>
 </ol>
+<p>A metric with a window longer than the slice (a 14-day value under a daily
+switchback) cannot be read by arm, because one unit's window crosses both
+arms. The answers, in order: a slice longer than the window; clusters that
+keep one arm throughout; a later decision date. When none fits, the test
+cannot support the decision, and the pre-registration is not written round
+a substitute metric.</p>
 <h3>The design-time question</h3>
 <p>Ask it in one sentence at the review: <strong>if we treat half the users, does
 the other half's experience change through any shared resource?</strong> Name the
@@ -401,16 +440,17 @@ GATHERS
   interference    shared resource: &lt;named, or &quot;none&quot;&gt;; design: &lt;user | cluster | switchback&gt;
   arms &amp; split    &lt;arms and intended ratio&gt;
   primary metric  &lt;name, as defined on the floor&gt;
-  MDE             &lt;value&gt; (&lt;source: n past effects on this metric | unanchored&gt;)
+  MDE             &lt;the platform's figure for this unit and split, or &quot;open: &lt;who runs it&gt;&quot;&gt; (&lt;source: n past effects on this metric | unanchored&gt;)
                   a randomised prompt: read against &lt;extra take-up it causes&gt; times &lt;plausible effect per adopter&gt;
   power / alpha   0.80 / 0.05 unless stated
-  duration        &lt;days&gt;, from &lt;units/day&gt;; calendar events in window: &lt;named&gt;
+  duration        &lt;days, the platform's figure, or &quot;open&quot;&gt;, from &lt;units/day&gt;; calendar events in window: &lt;named&gt;
   covariate       &lt;pre-period covariate, fixed before first exposure | none&gt;
   exposure event  &lt;event&gt;; fires when &lt;moment&gt;; both arms; volume alert owned by &lt;who&gt;
-  guardrails      &lt;crashes, latency, refunds, unsubscribes, + the metric's gaming guardrail&gt;
+  guardrails      &lt;crashes · latency · refunds · unsubscribes · the metric's gaming guardrail: each with its limit, or &quot;none&quot; and why&gt;
   segment         one, chosen from the mechanism: &lt;segment&gt;
   peeking         &lt;none: one read at the horizon | always-valid bounds | group-sequential, k looks&gt;
   decision rule   if the interval excludes &lt;X&gt;, ship; else &lt;kill | iterate&gt;
+                  in the decider's words: &lt;which result means ship, which means do not&gt;; interval from &lt;tool or person&gt;
                   guardrail breach: rollback, result still filed
 
 MUST SHOW

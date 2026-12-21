@@ -11,11 +11,24 @@ exists: [templates/pre-registration.md](templates/pre-registration.md). It
 is written for the team's experimentation platform, which assigns, logs and
 computes; this skill computes nothing. No pre-registration, no flag.
 
+When the conversation holds no route record yet, load `routing-questions`
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.
+Until every line of the pre-registration is filled, the reply calls the
+test "not designed yet". An engineering spec is written from it, never
+instead of it.
+
 Three preconditions, each with its own exit:
 
 - **The primary metric is trusted**, on a date: the registry's line when
   the team keeps one, otherwise a floor brief's filed result. The light
   check never stands in for it. Without it, the floor brief comes first.
+  The metric and the window the requester named are the ones designed for:
+  when a design cannot read them, change the design or put the conflict to
+  the requester, never swap in a nearer or shorter metric unasked.
 - **The hypothesis has a mechanism**: if we change X, metric Y moves
   because Z. No mechanism, no test: the exit send back.
 - **Exposure can be logged.** No exposure log, no effect: the floor brief
@@ -34,7 +47,13 @@ one unit changes another unit's experience. The full decision guides are
 - If units share supply, a feed, a market, an inventory, or each other's
   attention, the control group gets treated through the back door and the
   effect reads larger than it is. That is **switchback or cluster
-  randomisation, decided now or never**. No sample size fixes interference.
+  randomisation, decided now or never**. No sample size fixes interference,
+  and no correction factor does. Ask what the platform can assign, and
+  check that the primary and the guardrails can be read by arm under that
+  design before the decision date. When they cannot, the reply says the
+  test cannot support the decision by then and offers a later date or a
+  decision without it. A user split is not the fallback for a named
+  shared resource.
 - One live test per surface, in its own layer. Splitting the same scarce
   audience across concurrent tests buys the same answers with wider
   intervals plus an interaction risk nobody will notice.
@@ -48,6 +67,14 @@ the prior store when the team keeps one, the prior records in the
 knowledge base otherwise, or "unanchored" when there are none, said in
 that word. The verdict is fundable, or the exit too small to test, by the
 one rule `routing-questions` holds for it.
+
+The MDE and the duration are the platform's figures for this unit and this
+split, clustering included. Ask first for what it needs and the requester
+may know: eligible units per week, the base rate, the take-up when only
+some will act, and any figure the platform already reports. The reply
+states no MDE, duration, split or volume built on an assumed rate, spread
+or correlation, and gives no table of them. The line stays open, with who
+runs the power calculation, and so does the verdict.
 
 Honest priors are humbling: most experiments move nothing, so the prior
 mean is roughly zero and typical true effects are a fraction of what gets
@@ -104,11 +131,16 @@ because the test looks exactly like a test that ran.
 ## Choice 4 · The decision rule, before launch
 
 Written on the ticket before traffic starts, in the form: *if the interval
-excludes X, we ship; otherwise we do not.* Plus:
+excludes X, we ship; otherwise we do not.* X is a number the decider
+confirmed. Beside the rule goes one sentence in the decider's own words, saying which
+result means ship and which means do not, and who or what produces the
+interval. Plus:
 
 - **Guardrails attached up front**: crashes, latency, refunds,
   unsubscribes, and the gaming guardrail from the metric's definition. A
   guardrail breach means rollback, and a rollback is the system working.
+  Each one is listed or answered "none" with a reason, and at least one can
+  be read by the decision date.
 - **Peeking policy decided now.** If anyone will look before the horizon
   (they will; the platform shows everyone a curve), the test is sequential
   from the start: always-valid bounds for continuous monitoring, or

@@ -23,16 +23,17 @@ GATHERS
   interference    shared resource: <named, or "none">; design: <user | cluster | switchback>
   arms & split    <arms and intended ratio>
   primary metric  <name, as defined on the floor>
-  MDE             <value> (<source: n past effects on this metric | unanchored>)
+  MDE             <the platform's figure for this unit and split, or "open: <who runs it>"> (<source: n past effects on this metric | unanchored>)
                   a randomised prompt: read against <extra take-up it causes> times <plausible effect per adopter>
   power / alpha   0.80 / 0.05 unless stated
-  duration        <days>, from <units/day>; calendar events in window: <named>
+  duration        <days, the platform's figure, or "open">, from <units/day>; calendar events in window: <named>
   covariate       <pre-period covariate, fixed before first exposure | none>
   exposure event  <event>; fires when <moment>; both arms; volume alert owned by <who>
-  guardrails      <crashes, latency, refunds, unsubscribes, + the metric's gaming guardrail>
+  guardrails      <crashes · latency · refunds · unsubscribes · the metric's gaming guardrail: each with its limit, or "none" and why>
   segment         one, chosen from the mechanism: <segment>
   peeking         <none: one read at the horizon | always-valid bounds | group-sequential, k looks>
   decision rule   if the interval excludes <X>, ship; else <kill | iterate>
+                  in the decider's words: <which result means ship, which means do not>; interval from <tool or person>
                   guardrail breach: rollback, result still filed
 
 MUST SHOW

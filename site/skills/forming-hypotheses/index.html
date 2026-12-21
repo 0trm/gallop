@@ -97,6 +97,12 @@ nobody decides from.</p>
 <a href="#ref-analysis-brief">templates/analysis-brief.md</a>, and the
 <strong>dashboard brief</strong>,
 <a href="#ref-dashboard-brief">templates/dashboard-brief.md</a>.</p>
+<p>When the conversation holds no route record yet, load <code>routing-questions</code>
+first: it holds the five rules every reply keeps. In short: the brief
+itself is in the reply, from its template with all five header lines
+(Route, Decision, Known, Trust, Read-back), open lines marked with who
+fills them; nothing is computed and no query is written; and a message that
+changes the question loads the skill that owns the new node.</p>
 <h2 id="which-brief-or-none">Which brief, or none</h2>
 <ul>
 <li><strong>A request for a number a dashboard already shows</strong> is the exit send
@@ -213,6 +219,19 @@ segment (mix or rate first when the floor is already matched), then at best
 a localised, sized hypothesis to test, never a cause. For a size: the
 ceiling, the anchored estimate and the MDE against the cost, with nothing
 computed from a lift the request names.</p>
+<p>Two things the verdict never carries:</p>
+<ul>
+<li><strong>An action per finding.</strong> Where a move sits is a location, not a reason
+to cut, keep or fund anything there. The spend or the feature is a change,
+and goes to routing door C as its own question; when a decision is due
+first, the reply says the location does not settle it.</li>
+<li><strong>An answer about a change.</strong> Once anyone asks whether a shipped change
+caused the move, or whether to keep it, the question has left description:
+load <code>choosing-causal-designs</code> before any comparison or keep-or-revert
+advice. A quick, cheap rollback of something visibly broken needs no
+read, and is said to be a precaution, not a finding. A test, with a split
+or a length, is <code>designing-experiments</code>.</li>
+</ul>
 <h2 id="worked-requests">Worked requests</h2>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
