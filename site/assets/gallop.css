@@ -251,6 +251,54 @@ img,svg{max-width:100%}
 .fig .node{fill:var(--bg);stroke:var(--fg);stroke-width:1}
 @media (max-width:620px){.fig text{font-size:14px}}
 
+/* --- diagrams: the map's idiom --------------------------------------------
+   Hairline boxes, mono edge labels, dashed feedback, one hatch per position.
+   Every rule is scoped to svg.tv, so a drawing takes the page's ink and theme
+   and outranks the .fig defaults above. Each drawing too wide for a phone has
+   a narrow twin drawn for a 360px column, and the page shows one or the other. */
+svg.tv{display:block;width:100%;height:auto}
+svg.tv text{font-family:var(--sans);font-size:11.5px;fill:var(--fg)}
+svg.tv .b{font-weight:700}
+svg.tv .tt{font-size:13.5px;font-weight:700}
+svg.tv .tl{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;fill:var(--dim)}
+svg.tv .zl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+svg.tv .dm,svg.tv .tk,svg.tv .nt{fill:var(--dim)}
+svg.tv .tk{font-size:11px}
+svg.tv .nt{font-size:10.5px}
+svg.tv .mo{font-family:var(--mono);font-size:11px}
+svg.tv .sk{font-family:var(--mono);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+svg.tv .ul{text-decoration:underline;text-underline-offset:3px}
+svg.tv .lg{stroke:var(--line-2);stroke-width:1;fill:none}
+svg.tv .lk{stroke:var(--fg);stroke-width:1;fill:none}
+svg.tv .ds{stroke:var(--fg);stroke-width:1;fill:none;stroke-dasharray:4 3}
+svg.tv .bx{fill:var(--bg);stroke:var(--fg);stroke-width:1}
+svg.tv .bxe{fill:var(--bg);stroke:var(--fg);stroke-width:1;stroke-dasharray:4 3}
+svg.tv .bxs{fill:var(--wash);stroke:var(--line-2);stroke-width:1}
+svg.tv .ink{fill:var(--fg)}
+svg.tv .inkl{stroke:var(--fg);stroke-width:1;fill:none}
+svg.tv .g-floor{fill:var(--fg);stroke:var(--fg);stroke-width:1}
+svg.tv .g-ceil{fill:var(--bg);stroke:var(--fg);stroke-width:1}
+svg.tv .g-pat{stroke:var(--fg);stroke-width:1}
+svg.tv a:hover .bx,svg.tv a:hover .bxe{fill:var(--wash)}
+svg.tv a:hover .sk,svg.tv a:hover text.b{fill:var(--dim)}
+.fig-narrow{display:none}
+.fig-narrow svg.tv{max-width:440px;margin:0 auto}
+@media (max-width:760px){
+  .fig-wide{display:none}
+  .fig-narrow{display:block}
+}
+
+/* --- the positions' hatches, as glyphs beside a name ---------------------- */
+.pg{display:inline-block;width:12px;height:12px;flex:none;border:1px solid var(--fg);vertical-align:-1px}
+.pg-floor{background:var(--fg)}
+.pg-desc{background:repeating-linear-gradient(180deg,var(--fg) 0 1px,transparent 1px 3px)}
+.pg-exp{background:repeating-linear-gradient(90deg,var(--fg) 0 1px,transparent 1px 3px)}
+.pg-cau{background:repeating-linear-gradient(45deg,var(--fg) 0 1px,transparent 1px 3.5px)}
+.pg-pred{background-image:radial-gradient(circle,var(--fg) .75px,transparent 1px);background-size:3px 3px}
+.pg-ceil{background:var(--bg)}
+.pg-exit{border-style:dashed;background:transparent}
+.pg-route{background:linear-gradient(var(--fg),var(--fg)) center/100% 1px no-repeat}
+
 @media (max-width:1080px){
   /* wordmark, theme, menu on one row; the switch stays in the bar */
   .nav{grid-template-columns:1fr auto auto}
