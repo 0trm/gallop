@@ -1,152 +1,200 @@
 ---
 name: forming-hypotheses
-description: "Turns a what-happened question into a localised, sized hypothesis: rules out the measurement floor before any behavioural story, decomposes a moved metric into mix and rate, splits the change across funnel steps, scans segments with the number of cuts declared, and sizes the opportunity as a ceiling and a prior-anchored estimate against the MDE, then hands the hypothesis back to routing as a change question. Use when a metric moved and someone asks what happened, when asked for a deep dive, a funnel or segment analysis, a root cause, or an opportunity size before a roadmap commitment, or when an observed gap between two groups is about to be quoted as the value of closing it."
+description: "Writes the description position's two briefs. The analysis brief asks the team's product analytics notebook for a move checked against the measurement floor first, set against a baseline and its usual swing, split into mix and rate, localised to a funnel step and a segment with every cut counted, and sized as a ceiling and a prior-anchored estimate against the MDE; it hands back a hypothesis, never an effect. The dashboard brief asks the BI tool for a new recurring number tied to the decision it serves, an owner, an alert rule and a retire-by date. Use when a metric moved and someone asks what happened, when asked for a deep dive, a funnel or segment analysis, a root cause, a usage read of a launched feature, a number someone needs every week or month, or an opportunity size before a roadmap commitment, or when an observed gap between two groups is about to be quoted as the value of closing it."
 ---
 
 # Forming hypotheses
 
 The description position on the map: the box that asks what is happening.
 It tells you that checkout completion fell nine points for mobile users in
-Germany. It cannot tell you why, and it is not supposed to. What it hands
-back is a hypothesis worth testing, a guess with a shape: if we change X,
-metric Y moves by about Z, because W. Its failure mode is being mistaken
-for causation, and its wasted form is the deep dive that ends in a
-dashboard nobody decides from.
+Germany. It cannot tell you why, and it is not supposed to. What comes back
+is a hypothesis worth testing, a guess with a shape: if we change X, metric
+Y moves by about Z, because W. Its failure mode is being mistaken for
+causation, and its wasted form is the deep dive that ends in a dashboard
+nobody decides from.
 
-Two exits are cheaper than any analysis and come first. A number that
-already exists in a dashboard is answered with a link. A recurring number
-someone needs weekly is a dashboard the data engineers own: build it once,
-hand over the link, and mean it. What remains is a question, and it ends
-here as a hypothesis with a size, routed back through `routing-questions`
-as a change question.
+This skill writes two briefs and runs neither. The **analysis brief** goes
+to the team's product analytics notebook:
+[templates/analysis-brief.md](templates/analysis-brief.md). The
+**dashboard brief** goes to the BI tool data engineering owns:
+[templates/dashboard-brief.md](templates/dashboard-brief.md). Each says
+what the work needs before anyone starts and what its output must show;
+`checking-results` holds the output to that list.
 
-The arithmetic is mechanical: a mix-rate decomposition, funnel steps and
-a segment scan from segment counts for two periods, and a sizing from the
-prior store, the baseline rate and the surface's daily traffic.
+## Which brief, or none
+
+- **A number that already exists** on a dashboard is answered with the
+  link, even when the request asks for a query: the exit send the link.
+- **A new number someone will read on a schedule** is the dashboard brief.
+  With no decision it serves, it goes to the backlog.
+- **A move, a location, a size, or how a launch is used** is the analysis
+  brief, and steps 0 to 6 are what it asks for.
 
 ## 0 · The floor, before any story
 
 A sudden move is instrumentation more often than behaviour, and a
-behavioural story told about a tracking change is the most expensive
-wrong answer this position produces. Before a single segment is cut:
+behavioural story told about a tracking change is the most expensive wrong
+answer this position produces. The first lines every analysis must show
+are the floor checks, before a single segment is cut:
 
-- **Raw volumes, not the rate.** Did the numerator event and the
-  denominator event each fire at their usual volume, day by day? A rate
-  hides a denominator that halved. When every step of a funnel falls by
-  the same share on the same day and the step rates stay flat, the flow
-  did not change; what is counted did, or who arrived.
-- **What shipped.** A tracking release, a tag-manager publish, an SDK or
-  app version, a consent banner, a redirect, a bot filter, anywhere in
-  the window. A step change on a release day with no product change is
+- **Raw volumes, not the rate.** The numerator event and the denominator
+  event, each at its usual volume, day by day. A rate hides a denominator
+  that halved. When every step of a funnel falls by the same share on the
+  same day and the step rates stay flat, the flow did not change; what is
+  counted did, or who arrived.
+- **What shipped.** A tracking release, a tag published, an app or SDK
+  version, a consent banner, a redirect, a bot filter, anywhere in the
+  window. A step change on a release day with no product change is
   tracking until proven otherwise.
 - **A source of truth.** A count the tracking does not touch: orders in
-  the database, accounts created, revenue booked. If it is flat while the
-  measured number fell, the number fell and nothing else did.
+  the database, accounts created, revenue booked. Flat there while the
+  measured number fell means the number fell and nothing else did.
 - **The calendar.** Partial days, a timezone boundary, late-arriving data,
   a backfill that has not landed.
 
-If any of these is live, the question belongs to `defining-metrics` and
-there is no behavioural story yet. The checklist and the tells:
-[reference/floor-first.md](reference/floor-first.md).
+If any of these is live, the question belongs to the floor brief
+(`defining-metrics`), and there is no behavioural story yet. The checklist
+and the tells: [reference/floor-first.md](reference/floor-first.md).
 
 ## 1 · What moved, against which baseline
 
-State the movement as a number against a baseline that could have been
+The brief states the movement against a baseline that could have been
 wrong: the same period a year ago, the trend, the seasonal pattern, never
-just last week. Beside it, the ordinary wobble: the metric's week-to-week
-standard deviation over the last year. A move inside the wobble is not a
-question; say so and stop. A move outside it gets a date range and a
-direction, and the work below.
+just last week. Beside it goes the usual swing: the metric's week-to-week
+standard deviation over the last year. A move inside the usual swing is
+the exit noise: say so and stop. A move outside it gets a date range, a
+direction, and the steps below. Gathering both before the analysis starts
+keeps the noise verdict from being made after looking.
 
 ## 2 · Mix, or rate
 
 A rate metric moves for two reasons that call for different owners: the
 segments got better or worse (a rate effect), or the population shifted
-toward segments with different rates (a mix effect). Decompose before
-cutting: the two effects sum exactly to the
-change, and each segment's share of each is on the table. Simpson's case
-is common enough to check for by name: every segment improved and the
-total fell, because traffic shifted toward a low-converting segment. A
-mix move points at acquisition and traffic, not at the surface; a rate
-move points at the surface. One tell before believing a rate move: a
-rate effect of about the same size in every cell of a view is a mix shift
-in some other dimension, seen from the wrong side. Mechanics:
+toward segments with different rates (a mix effect). A mix move points at
+acquisition and traffic, not at the surface; a rate move points at the
+surface. The output shows the two effects summing exactly to the change,
+with each segment's contribution to each, before any segment is blamed.
+Simpson's case is named when it appears: every segment improved and the
+total fell, because traffic shifted toward a low-converting segment. One
+tell before believing a rate move: a rate effect of about the same size in
+every cell of a view is a mix shift in another dimension, seen from the
+wrong side. What the split must show and how to read it:
 [reference/decomposition.md](reference/decomposition.md).
 
 ## 3 · Where in the funnel
 
 Overall conversion is the product of step rates, so its change splits
-across steps: each step's share of the log change, and
-the step that carries most of it. Localise to a step before cutting by
-segment. Forty segments across six steps is two hundred and forty cuts,
-and something is always wrong in two hundred and forty cuts.
+across steps. The output shows each step's share of the change and the
+step that carries most of it, with steps of opposite sign both reported.
+Localise to a step before cutting by segment: forty segments across six
+steps is two hundred and forty cuts, and something is always wrong in two
+hundred and forty cuts.
 
 ## 4 · Segments, with the count declared
 
-Cut the localised step by segment, ranked by contribution to the total
+The localised step is cut by segment, ranked by contribution to the total
 change, never by the size of the segment's own swing: a small segment that
-halved moved the total less than a large one that slipped a point. Every
-cut examined is counted, and the count goes in the hand-back beside the
-false-discovery adjustment, because in forty cuts at the
-usual threshold two look significant under nothing at all. Prefer
-behavioural segments (what users did) to demographic ones (who they are);
-the first suggests a mechanism, the second suggests a stereotype. What a
-segment result is and is not:
-[reference/segment-scan.md](reference/segment-scan.md).
+halved moved the total less than a large one that slipped a point. The
+brief counts the planned cuts in advance, and the output shows every cut
+examined beside the false-discovery adjustment, because in forty cuts at
+the usual threshold two look significant under nothing at all. Behavioural
+segments (what users did) beat demographic ones (who they are): the first
+suggests a mechanism, the second a stereotype. What a segment result is
+and is not: [reference/segment-scan.md](reference/segment-scan.md).
 
-An interesting segment is a hypothesis for a test, filed as one. It is
-not a finding, and it is not the cause.
+An interesting segment is a hypothesis for a test, filed as one. It is not
+a finding, and it is not the cause.
 
 ## 5 · The gap is not the prize
 
-Sizing turns a localised hypothesis into a number a roadmap can weigh,
-and three numbers are needed every time:
+Sizing turns a localised hypothesis, or a change someone wants to fund,
+into a number a roadmap can weigh. The output shows three numbers every
+time:
 
 - **The ceiling.** The whole gap closes for everyone affected. It is the
   most the change could be worth, and it is almost never what the change
   is worth.
-- **The anchored estimate.** What this metric has actually moved by in
-  the prior store when someone pulled a lever: the mean effect, which is
-  the planning number, and the largest ever recorded, which is the most a
-  test could plausibly find. Without a store, say the estimate is
-  unanchored.
-- **The MDE at the surface's traffic.** The standard power calculation,
-  at the longest run the surface can afford.
+- **The anchored estimate.** What this metric has moved by when someone
+  pulled a lever, from the prior store or the prior records in the
+  knowledge base: the mean effect, which is the planning number, and the
+  largest ever recorded, which is the most a test could plausibly find.
+  With none on record, the estimate is unanchored, and the output says so
+  in that word.
+- **The MDE at the surface's traffic**, at the longest run the surface can
+  afford.
 
-The verdict follows from the three. Largest recorded effect at or above
-the MDE: a test is worth funding, route to `designing-experiments`.
-Ceiling below the MDE: nothing measurable is at stake; decide without a
-test and write that down, or make the change bigger. Gap between
-self-selected groups: the ceiling is not the gap at all, because the
-groups differed before the behaviour, and the hypothesis is a prompt or a
-nudge to be randomised, never a comparison of adopters against the rest.
-Assumptions stay visible, so that when the result lands under the
-estimate the argument is about which assumption was wrong. The rest,
-including the off-platform conversion everyone skips:
+The verdict follows from the three, and claims no effect size. Largest
+recorded effect at or above the MDE: a test is worth funding, and the
+hypothesis goes to routing door C at stage 2. Ceiling below the MDE: the
+exit too small to test; decide without a test and write that down, or
+make the change bigger. Gap between self-selected groups: the ceiling is
+not the gap at all, because the groups differed before the behaviour, and
+the hypothesis is a prompt or a nudge to be randomised, never a comparison
+of adopters against the rest. Assumptions stay visible as line items, so
+that when the result lands under the estimate the argument is about which
+assumption was wrong. The rest, including the off-platform conversion
+everyone skips and the cost on the same page:
 [reference/sizing.md](reference/sizing.md).
 
-## 6 · The hand-back
+## 6 · How a launch is used
 
-One record, [templates/hypothesis.md](templates/hypothesis.md): what moved
-and against what baseline; the floor checks run; where it localised (mix
-or rate, step, segment); the mechanism in one sentence; the three sizing
-numbers and the verdict; the number of cuts examined; and the route. It
-re-enters `routing-questions` at the cadence question as a change question.
-It is not a report, it does not recur, and it does not contain an effect
-size.
+A shipped launch asks two questions, and the second, how it is used, is
+description: a usage read booked a few weeks after launch, on its own route
+record. The brief gathers the feature's exposure (who could have used it,
+the base every usage rate divides by) and the questions set before launch,
+so the read answers those rather than whatever looks interesting. The
+output shows usage against that base, never against all users, and claims
+no effect: whether the launch moved the metric is the design brief's or the
+pre-registration's question.
+
+## The analysis brief
+
+**Gathers**: the move against a baseline that could have been wrong, and
+the usual swing; what shipped in the window; the cuts planned, counted in
+advance; for sizing, the surface's traffic and past effects on this metric;
+for a usage read, the feature's exposure and the questions set before
+launch.
+
+**Must show**: the floor checks run; mix and rate summing to the change,
+and the step carrying most of it; the number of cuts examined beside the
+false-discovery adjustment; for sizing, the ceiling, the anchored estimate
+and the MDE; the verdict, with no effect size claimed.
+
+**Comes back**: a hypothesis goes to routing door C at stage 2, with its
+size; anything else is filed by `checking-results`.
+
+## The dashboard brief
+
+A recurring number that does not exist yet is not an analysis run every
+week: it is a dashboard data engineering owns. The brief replaces "build it
+once and hand over the link" for a new number; a number that already exists
+still gets the link. A dashboard without a decision is the deep dive's
+wasted form on a schedule.
+
+**Gathers**: the decision it serves and its cadence (no decision: the
+backlog); the owner who acts on it; each metric, from the floor (trusted,
+or a floor brief first); the usual swing and the alert rule; a retire-by
+date.
+
+**Must show**: each tile names its decision; only trusted definitions;
+alerts fire at the stated swing; a review on the retire-by date, and
+removal if nobody decides from it.
+
+**Comes back**: its alerts arrive at routing door B as "metric moved".
 
 ## The verdict
 
 One of four, stated plainly:
 
-- **The floor first** → `defining-metrics`; no behavioural story until
-  the measurement is cleared.
-- **Not a question** → inside the ordinary wobble, or already in a
-  dashboard (a link).
-- **A hypothesis worth testing** → sized, with its three numbers, routed
-  to the causal branch.
-- **Too small to measure** → decide without a test, written down, or a
-  bigger change proposed.
+- **The floor first** → the floor brief; no behavioural story until the
+  measurement is cleared.
+- **Noise** → the move is inside the usual swing.
+- **A hypothesis worth testing** → sized, with its three numbers, to
+  routing door C at stage 2.
+- **Too small to test** → decide without a test, written down, or a bigger
+  change proposed.
+
+A number already on a dashboard never reaches a verdict: it is the link.
 
 ## Worked requests
 
@@ -159,3 +207,4 @@ One of four, stated plainly:
 | "Is a 2% lift on checkout worth a quarter of engineering?" | size it | Ceiling, anchored estimate, MDE; the verdict is a number against a cost |
 | "Mobile checkout fell four points. What happened?" | a hypothesis | Floor, baseline, mix or rate, step, segment; then a sized hypothesis to test |
 | "Our conversion is below the industry benchmark. Opportunity?" | not a question yet | A benchmark is a different population; localise a gap you own before sizing it |
+| "Can we get trial-to-paid by channel every Monday for the growth review?" | a dashboard brief | A new recurring number: the decision it serves, an owner, an alert at the usual swing, a retire-by date |
