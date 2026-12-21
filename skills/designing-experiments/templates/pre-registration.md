@@ -1,0 +1,80 @@
+# Pre-registration
+
+The analysis plan for the team's experimentation platform, written before
+the flag flips and attached to the ticket that launches the test. Its
+purpose is to make the result a comparison against commitments rather than
+a negotiation with hindsight. Everything in it is short; all of it is
+binding. The header comes from the route record (`routing-questions`
+defines each field); the must-show list is what `checking-results` holds
+the result to.
+
+```text
+PRE-REGISTRATION  <experiment name · ticket · flag>
+
+ROUTE             <door · sub-type · path taken>
+DECISION          <who decides what, by when; what each answer would change>
+KNOWN             <past tests on this surface and metric, linked, or "none found">
+TRUST             <primary metric: trusted, checked on YYYY-MM-DD>
+READ-BACK         <the report date, and who brings the result>
+
+GATHERS
+  mechanism       if we change <X>, <metric> moves because <Z>
+  unit            randomised on <unit>; analysis aggregates to <unit>
+  interference    shared resource: <named, or "none">; design: <user | cluster | switchback>
+  arms & split    <arms and intended ratio>
+  primary metric  <name, as defined on the floor>
+  MDE             <value> (<source: n past effects on this metric | unanchored>)
+  power / alpha   0.80 / 0.05 unless stated
+  duration        <days>, from <units/day>; calendar events in window: <named>
+  covariate       <pre-period covariate, fixed before first exposure | none>
+  exposure event  <event>; fires when <moment>; both arms; volume alert owned by <who>
+  guardrails      <crashes, latency, refunds, unsubscribes, + the metric's gaming guardrail>
+  segment         one, chosen from the mechanism: <segment>
+  peeking         <none: one read at the horizon | always-valid bounds | group-sequential, k looks>
+  decision rule   if the interval excludes <X>, ship; else <kill | iterate>
+                  guardrail breach: rollback, result still filed
+
+MUST SHOW
+  [ ] sample ratio within the intended split (alpha 0.001); exposure equal across arms
+  [ ] guardrails read before the primary, in the order above
+  [ ] the effect and its interval under the licence actually held
+  [ ] the registered segment only; anything else listed as hypotheses opened
+  [ ] the effect shrunk toward this metric's past effects, beside the raw one
+
+COMES BACK        through routing door B as a result, to checking-results
+```
+
+## The rules the template encodes
+
+**The decision rule is a number, not a mood.** "If the interval excludes a
+0.2pp lift we ship" survives contact with an ambiguous result; "significant
+and meaningful" does not. Write the rule so that both possible results lead
+to a named action.
+
+**The peeking policy is part of the design.** If the platform will show
+anyone a curve before the horizon, the test is sequential from day one
+(always-valid bounds if looks are unscheduled, group-sequential if they are
+fixed), and the plan says which. The social half of the rule matters as
+much: nothing counts as a result until the scheduled read, whatever the
+curve does on day three.
+
+**One segment.** Chosen because the mechanism predicts a difference there,
+not because the platform offers eleven cuts. Anything found in an
+unregistered segment is a hypothesis for the next test, never a result of
+this one.
+
+**Guardrails are read before the primary.** The order is part of the plan:
+trust gate, guardrails, then the primary metric. A win on the primary with
+a guardrail breach is a rollback, not a negotiation.
+
+**Amendments are dated.** Reality intervenes: traffic shifts, a bug forces
+a restart. Amend the plan in writing, with the date and the reason, before
+the result. An amended plan is honest; a retrofitted one is fiction.
+
+## Why this is worth a page of ceremony
+
+Five of the six steps of an experiment can hand back a wrong number without
+the result looking any different. Every line above pins one of those steps
+to a commitment made while nobody knew the answer. Written after the
+numbers are visible, the same lines are only the story of what happened;
+the entire value is in the timestamp.
