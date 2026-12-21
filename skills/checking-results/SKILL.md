@@ -69,6 +69,10 @@ was planned:
 - **Sequential by design**: read against the pre-declared boundary. A
   day-three crossing of an always-valid bound is a licensed stop.
 
+**A randomised prompt** is read as the intent-to-treat effect, beside the
+take-up in each arm. Take-up differs by design, and is not the exposure the
+trust gate checks.
+
 **Variance reduction** is valid only when the covariate was fully
 determined before the first unit was exposed and defined the same way for
 every unit, units with no history included. A covariate whose window

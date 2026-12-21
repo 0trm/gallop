@@ -24,6 +24,7 @@ GATHERS
   arms & split    <arms and intended ratio>
   primary metric  <name, as defined on the floor>
   MDE             <value> (<source: n past effects on this metric | unanchored>)
+                  a randomised prompt: read against <extra take-up it causes> times <plausible effect per adopter>
   power / alpha   0.80 / 0.05 unless stated
   duration        <days>, from <units/day>; calendar events in window: <named>
   covariate       <pre-period covariate, fixed before first exposure | none>
@@ -38,6 +39,7 @@ MUST SHOW
   [ ] sample ratio within the intended split (alpha 0.001); exposure equal across arms
   [ ] guardrails read before the primary, in the order above
   [ ] the effect and its interval under the licence actually held
+  [ ] a randomised prompt: take-up by arm, and the effect per complier when the decision needs it
   [ ] the registered segment only; anything else listed as hypotheses opened
   [ ] the effect shrunk toward this metric's past effects, beside the raw one
 

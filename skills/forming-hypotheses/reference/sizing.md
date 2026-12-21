@@ -19,12 +19,13 @@ is quoted without the traffic that would be needed to see it.
 - **The MDE** comes from the surface's traffic, not from the size anyone
   hopes for. Sizing a change nobody could measure is sizing a belief.
 
-Step 5's verdicts cover the ends, and the usual case sits between them:
-anchored mean near zero, ceiling large. The opportunity is real and the
-lever is unproven; the test is worth funding if the ceiling justifies the
-traffic, and the expectation stays at the anchored mean until the result
-says otherwise. At the low end, a copy tweak on a surface with a sixteen
-percent MDE is a hope, not a hypothesis.
+The usual case is an anchored mean near zero under a large ceiling: the
+opportunity is real and the lever is unproven. The mean does not decide
+whether to test, because the rule for the exit too small to test, in
+`routing-questions`, never reads it. Short of that exit, the test is worth
+funding if the ceiling justifies the traffic, and the expectation stays at
+the anchored mean until the result says otherwise. At the low end, a copy
+tweak on a surface with a sixteen percent MDE is a hope, not a hypothesis.
 
 ## The gap is not the prize
 
