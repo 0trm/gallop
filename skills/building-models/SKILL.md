@@ -128,11 +128,12 @@ at least several full seasons; every known change inside the horizon; the
 interval the plan needs.
 
 **Must show**: a point and an interval, assuming nothing changes, the
-interval widening with the horizon; MASE against the seasonal naive on the
-same dates, and at 1 or above the naive is the forecast; each known change
-outside the forecast, as its own causal question; below the history bar,
-the naive with its past errors. Baselines, the multi-step case and
-intervals: [reference/forecast-baselines.md](reference/forecast-baselines.md).
+interval widening with the horizon; the error against the seasonal naive
+(MASE for one step, the naive made at the cutoff for a longer horizon; at
+1 or above, the naive is the forecast); each known change outside the
+forecast, as its own causal question; below the history bar, the naive
+with its past errors. Baselines, the multi-step case and intervals:
+[reference/forecast-baselines.md](reference/forecast-baselines.md).
 
 A launch inside the horizon is the failure mode in its purest form. The
 model has never seen one and cannot see through it. Hand back two objects:
@@ -196,6 +197,8 @@ cost or the capacity); a trusted outcome with enough positives.
 - validation out of time: fit before a cutoff, scored after it, with a gap
   the length of the label horizon; random folds on time-ordered data are
   not a validation;
+- when the decision covers new units, the error on units held out whole,
+  beside the error on known ones;
 - leakage screened: every feature that separates the outcome
   near-perfectly on its own, explained or removed, before any number
   counts;
@@ -203,6 +206,9 @@ cost or the capacity); a trusted outcome with enough positives.
   averages over every cut-off, and no decision acts on the whole ranking;
 - calibration if scores are read as probabilities, and the Qini curve
   against random targeting for uplift, where precision at k means nothing;
+- when the model feeds a choice (a price, a stock level, a budget split),
+  each recommended choice against the range the training data covered, and
+  the share at a boundary;
 - the model against the current rule on the same rows;
 - a launch test against the current rule, with a permanent holdout when it
   runs continuously;

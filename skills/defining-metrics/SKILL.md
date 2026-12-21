@@ -204,11 +204,14 @@ tracking, the event, when it fires in both arms, and who owns its volume
 alert; how it will be gamed and the guardrail that catches it.
 
 **Must show**: someone could rebuild the number from the text and match
-it; for two numbers, which of the five usual differences explains the gap
-and the one definition kept; validated end to end, with enough history to
-know its variance; for a break, its date and size, recorded where every
-later read sees it; the status it leaves (trusted, provisional,
-deprecated).
+it; one source of truth, read by every surface; for two numbers, which of
+the five usual differences explains the gap and the one definition kept;
+validated end to end, with enough history to know its variance; able to
+move at a test's traffic and timescale, or the nearer proxy to use
+instead; how it will be gamed and the guardrail that catches it; the one
+person who owns the definition; for a break, its date and size, recorded
+where every later read sees it; the status it leaves (trusted,
+provisional, deprecated).
 
 **Comes back**: the parked question resumes at `routing-questions` step 3,
 on a floor that holds, with what changed (the definition, the source, or

@@ -58,8 +58,11 @@ like any other result.
 
 ## 3 · The effect, under the licence actually held
 
-The interval is read under the design that actually ran, not the one that
-was planned:
+The analysis respects the unit randomised: the data aggregated to it, or a
+variance clustered on it (the delta method, a bootstrap over units). A
+session-level test on user-randomised data is no result. The interval is
+then read under the design that actually ran, not the one that was
+planned:
 
 - **Fixed horizon, and nobody looked early**: the plain interval stands.
 - **Peeked without a sequential design**: the nominal p-value is broken
@@ -125,13 +128,13 @@ met or answered "none" with a reason.
 
 | Brief | Held to, first | Comes back as |
 |---|---|---|
-| Floor brief | the number rebuilt from the text alone; the status it leaves, dated | the parked question resumes at routing step 3; no prior record |
+| Floor brief | the number rebuilt from the text alone, one source read by every surface; its gaming guardrail, owner and sensitivity; the status it leaves, dated | the parked question resumes at routing step 3; no prior record |
 | Analysis brief | the floor checks run before any story; the cuts counted; no effect size claimed | a hypothesis goes to routing door C at stage 2; anything else is filed |
 | Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at routing door B as a metric moved |
 | Design brief | the four statements, then the effect with its interval | filed under its own design, never as an experiment |
 | Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
 | Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |
-| Model brief | out of time, leakage screened, lift at the operating point | the launch test comes back as a pre-registration's result |
+| Model brief | out of time, leakage screened, lift at the operating point; new units and recommended choices, when the decision has them | a passing model goes on to its launch test, a pre-registration, whose result comes back here |
 
 Three refusals hold across them. A forecast error is not an effect size.
 An offline model score is not an experiment result. A miss against a

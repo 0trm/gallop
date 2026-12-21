@@ -74,14 +74,14 @@ What each brief comes back as, at the return desk:
 
 | Brief | Held to, first | Comes back as |
 |---|---|---|
-| Floor brief | the number rebuilt from the text alone; the status it leaves, dated | the parked question resumes at routing step 3 |
+| Floor brief | the number rebuilt from the text alone, one source read by every surface; its gaming guardrail, owner and sensitivity; the status it leaves, dated | the parked question resumes at routing step 3 |
 | Analysis brief | the floor checks before any story; the cuts counted; no effect size claimed | a hypothesis goes to door C at stage 2; anything else is filed |
 | Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at door B as a metric moved |
 | Pre-registration | sample ratio and exposure, then guardrails before the primary | a verdict against its decision rule, then the filing |
 | Design brief | the four statements, then the effect with its interval | filed under its own design, never as an experiment |
 | Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
 | Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |
-| Model brief | out of time, leakage screened, lift at the operating point | the launch test comes back as a pre-registration's result |
+| Model brief | out of time, leakage screened, lift at the operating point; new units and recommended choices, when the decision has them | a passing model goes on to its launch test, a pre-registration, whose result comes back here |
 
 The verdict is one of four: passes and clears the rule, passes and misses
 it, no result, or salvaged. Every one is filed, nulls and broken tests with

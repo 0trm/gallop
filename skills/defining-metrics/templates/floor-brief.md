@@ -26,8 +26,12 @@ GATHERS
 
 MUST SHOW
   [ ] the number rebuilt from the text alone, matching
+  [ ] one source of truth, read by every surface that shows the metric
   [ ] two numbers: which of the five usual differences explains the gap, and the one definition kept
   [ ] validated end to end, with enough history to know its variance
+  [ ] able to move at a test's traffic and timescale, or the nearer proxy to use as primary instead
+  [ ] how it will be gamed, and the guardrail that catches it, or why none is needed
+  [ ] one person, by name, who owns the definition
   [ ] a break: its date and size, recorded where every later read sees it
   [ ] the status it leaves: trusted, provisional or deprecated, dated
 

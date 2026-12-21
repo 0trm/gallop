@@ -124,8 +124,10 @@ when the result comes back, in this order:
 
 1. Sample ratio and exposure pass: the trust gate, before any effect.
 2. Guardrails, read before the primary.
-3. The effect under the licence actually held: one read at a fixed
-   horizon, or the sequential boundary declared here.
+3. The effect under the licence actually held (one read at a fixed
+   horizon, or the sequential boundary declared here), analysed at the
+   randomisation unit or with a variance clustered on it (the delta
+   method, a bootstrap over units).
 4. The registered segment only.
 5. The effect shrunk toward this metric's past effects, beside the raw one.
 
