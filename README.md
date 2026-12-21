@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <strong>From a vague question to the brief your stack can run.</strong><br>
-  gallop takes a vague question from a product team, picks the method it deserves and writes the brief your tools need to run it. Then it checks the result against that brief and files what it taught.
+  <strong>Product data science, from a vague question to the brief your stack can run.</strong><br>
+  gallop is a set of skills for your coding agent. It takes a vague product question, picks the method it deserves (an analysis, an experiment, a causal study, a forecast or a model) and writes the brief your data tools need to run it. Then it checks the result against that brief and files what it taught.
 </p>
 
 ## Why
