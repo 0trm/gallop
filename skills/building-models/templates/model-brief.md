@@ -24,10 +24,12 @@ GATHERS
 
 MUST SHOW
   [ ] fit before a cutoff, scored after it, with a gap the length of the label horizon; random folds on time-ordered data do not count
+  [ ] new units, when the decision covers them: the error on units held out whole, beside the error on known ones
   [ ] every feature that separates the outcome near-perfectly on its own, explained or removed, before any number counts
   [ ] precision at the operating point against the base rate, as a lift, never AUC alone
   [ ] calibration, if scores are read as probabilities: observed rate against mean score per bin, and error against the base-rate forecast
   [ ] for uplift, the Qini curve on randomised rows against random targeting, and where it peaks
+  [ ] a choice the model feeds (a price, a stock level, a budget split): each recommended choice against the range the training data covered, and the share at a boundary
   [ ] the model against the current rule, on the same rows
   [ ] a launch test against the current rule, with a permanent holdout when the decision runs continuously
   [ ] below the volume bar: a written rule, and the volume at which a model becomes checkable

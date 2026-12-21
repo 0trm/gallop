@@ -37,6 +37,7 @@ GATHERS
 
 MUST SHOW
   [ ] sample ratio within the intended split (alpha 0.001); exposure equal across arms
+  [ ] analysed at the randomisation unit, or with a variance clustered on it (delta method, bootstrap over units)
   [ ] guardrails read before the primary, in the order above
   [ ] the effect and its interval under the licence actually held
   [ ] a randomised prompt: take-up by arm, and the effect per complier when the decision needs it
