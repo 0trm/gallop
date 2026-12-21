@@ -74,11 +74,12 @@ The team's own tools are named once, in the stack profile
 
 ## Rules that cross skill boundaries
 
-- **Every reply keeps five rules**, held in `routing-questions` and pointed
-  at by every other skill: the brief itself is in the reply, a message that
-  changes the question is routed again, pressure moves no exit and no
-  check, nothing is computed, and the requester gets plain words. A skill
-  that fires with no route record loads `routing-questions` first.
+- **Every reply runs one checklist first**, held in `routing-questions`
+  ("Before every reply") with a short copy at the top of every other skill:
+  the message is routed again, the brief's template is opened and its block
+  put in the reply, an exit is named, pressure moves no route, nothing is
+  computed, and the requester gets plain words. A change to the list changes
+  every copy.
 - **The route record is the routing pass's shared state.** The request in
   the requester's words, the door and sub-type, the metric it rests on,
   every spine step's answer with its evidence, and the final node, filled

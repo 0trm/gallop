@@ -30,12 +30,22 @@ platform or the notebook, with who runs it and by when, and is never worked
 out here from the counts. The return desk's template:
 [templates/return-desk.md](templates/return-desk.md).
 
-When the conversation holds no route record yet, load `routing-questions`
-first: it holds the five rules every reply keeps. In short: the brief
-itself is in the reply, from its template with all five header lines
-(Route, Decision, Known, Trust, Read-back), open lines marked with who
-fills them; nothing is computed and no query is written; and a message that
-changes the question loads the skill that owns the new node.
+**Before every reply, the first one and each one after it:**
+
+1. No route record in the conversation yet: load `routing-questions`.
+2. The last message brings what another skill owns: load that skill now. A
+   second figure or a broken event is `defining-metrics`; something to
+   compare an unrandomised change with is `choosing-causal-designs`; a
+   split, a holdout or a test length is `designing-experiments`.
+3. Open the brief's template and put its block in the reply, filled in: the
+   five header lines (Route, Decision, Known, Trust, Read-back), the
+   decision rule when it has one, and what the result must show. A line
+   nobody has answered says "open" and who fills it. Asked to be short,
+   write one plain sentence a line and drop none.
+4. At an exit there is no brief: name the exit, the reason, and what would
+   reopen it.
+5. Write no query, and work out no lift, test, sample size or duration from
+   pasted or assumed numbers: name the number and who produces it.
 
 ## 0 · Which brief did it run under?
 
