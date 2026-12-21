@@ -38,9 +38,10 @@ longer a team runs it.
 
 The spine can end a route before any method: the **backlog** when nobody
 decides anything on the answer or the decision is already made, **send the
-link** when it was answered before or already sits on a dashboard, and the
-**floor brief** when the metric or its events are not trusted. A floor brief
-parks the question; it resumes at step 3 when the brief comes back.
+link** when it was answered before or a descriptive request asks for a
+number already on a dashboard, and the **floor brief** when the metric or
+its events are not trusted. A floor brief parks the question; it resumes at
+step 3 when the brief comes back.
 
 The tree can end it at four more exits: **noise**, **too small to test**,
 **send back** and **no defensible number**. An exit is written on the route

@@ -19,12 +19,12 @@ This skill writes two briefs and runs neither: the **analysis brief**,
 
 ## Which brief, or none
 
-- **A number that already exists** on a dashboard is the exit send the
-  link, even when the request asks for a query or asks every month. The
-  reply opens with the link, or the dashboard by name, as the answer, and
-  gives both reasons: the number exists, and a number read on a schedule is
-  the job of a dashboard data engineering owns, never an analysis repeated
-  each period.
+- **A request for a number a dashboard already shows** is the exit send
+  the link, even when it asks for a query or asks every month. The reply
+  opens with the link, or the dashboard by name, as the answer, and gives
+  both reasons: the number exists, and a number read on a schedule is the
+  job of a dashboard data engineering owns, never an analysis repeated each
+  period.
 - **A gap to a benchmark** (an industry report, a competitor, another
   market) is not a question yet. The benchmark is another population, with
   other traffic, products and definitions, so the gap is not the team's to

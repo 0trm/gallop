@@ -26,11 +26,11 @@ skeleton before looking at the result.
 - **A pre-registration**: steps 1 to 5, in order.
 - **Any other brief**: step 6, against that brief's must-show lines.
 - **No brief**: the number is a claim, not a result. It arrives at routing
-  door B as a result or claim, and is checked against what its brief would
-  have required. Say so first, because every check below
-  weakens without a commitment made before the data: a test with no
+  door B and is checked against what its brief would have required: a
+  randomised test, against steps 1 to 5. Say so first, because every check
+  below weakens without a commitment made before the data: a test with no
   registered segment has no segment to read, and an effect with no
-  decision rule decides nothing.
+  decision rule decides nothing, so it is salvaged at best.
 
 ## 1 · The trust gate, before any effect
 
