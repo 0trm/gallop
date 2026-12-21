@@ -9,4 +9,4 @@ allowed_tools: [Read, Glob, Grep, Skill]
 disallowed_tools: [Agent]
 ---
 
-We rolled the new pricing out to all customers on March 3. Did it help? Marco, our head of revenue, decides at the Q2 review whether to keep it or go back to the old tiers.
+We rolled the new pricing out to all customers six weeks ago. Did it help? Marco, our head of revenue, decides at next month's pricing review whether to keep it or go back to the old tiers.
