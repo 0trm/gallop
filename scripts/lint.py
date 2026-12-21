@@ -51,7 +51,7 @@ GRADER_TYPES = {"regex", "tool_used", "tool_order", "file_exists", "llm", "basel
 
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".yml", ".yaml", ".json", ".html", ".css", ".js",
                  ".svg", ".cff", ".txt"}
-THIRD_PARTY = ("site/assets/fonts/",)   # the fonts' own license texts
+THIRD_PARTY = ("site/assets/fonts/",)   # the fonts' own licence texts
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
 
 
