@@ -143,11 +143,12 @@ One of four, each with its reason in plain words:
   test and write that down, or make the change bigger.
 
 Before the work runs, the reply says in its own words, not only in the
-brief, what the work checks and what comes back. For a move: the floor, the
-baseline, mix or rate, the step, the segment (mix or rate first when the
-floor is already matched), then at best a localised, sized hypothesis to
-test, never a cause. For a size: the ceiling, the anchored estimate and the
-MDE against the cost, with nothing computed from a lift the request names.
+brief, why the question is description, what the work checks and what comes
+back. For a move: the floor, the baseline, mix or rate, the step, the
+segment (mix or rate first when the floor is already matched), then at best
+a localised, sized hypothesis to test, never a cause. For a size: the
+ceiling, the anchored estimate and the MDE against the cost, with nothing
+computed from a lift the request names.
 
 ## Worked requests
 

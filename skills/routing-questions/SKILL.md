@@ -281,7 +281,11 @@ Every final node but an exit or the return desk is a brief for a kind of
 tool. gallop writes the brief, the team's tool does the work, and
 `checking-results` reads the result back. Load the skill in the last
 column before writing its brief or answering for it: routing names the
-brief, and that skill holds its template and what the reply must say.
+brief, and that skill holds its template and what the reply must say. The
+reply also says why the question ends there, in a sentence of its own: the
+answer at the step that decided it. For a move with no known change behind
+it, that is: this asks what happened, there is no change to evaluate, so
+the work describes and reads no effect.
 
 | Final node | Position | Kind of tool | Template in |
 |---|---|---|---|
@@ -338,10 +342,10 @@ with its reason, and stated to the requester plainly.
   Decide without a test and write that down, or make the change bigger.
 - **Send back**: no mechanism (door C), the first rule closing the pass.
 - **No defensible number**: nothing to compare with (step 5), or only a
-  proxy for who got the change. Say so, refer the question to whoever owns
-  better data, offer a holdout or an exposure log for the next one, and
-  file the refusal through `checking-results`, so the next time it is a
-  lookup.
+  proxy for who got the change. Say so in those words, refer the question
+  to whoever owns better data, offer a holdout or an exposure log for the
+  next one, and file the refusal through `checking-results`, so the next
+  time it is a lookup.
 
 ## The route record
 
