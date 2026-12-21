@@ -41,14 +41,16 @@ shortage.
    competing for one pool.
 4. **Accept and bound.** If interference is plausibly small (a mostly
    single-player surface with a weak social edge), run user-level anyway,
-   say so in the plan, and treat the estimate as an upper bound in the
-   direction the leak inflates it. Written down before launch, this is a
-   legitimate call; discovered afterwards, it is an excuse.
+   say so in the pre-registration, and treat the estimate as an upper
+   bound in the direction the leak inflates it. Written down before
+   launch, this is a legitimate call; discovered afterwards, it is an
+   excuse.
 
 ## The design-time question
 
 Ask it in one sentence at the review: **if we treat half the users, does
 the other half's experience change through any shared resource?** Name the
-resource or name "none". If a resource is named, the design is switchback
-or cluster, and the duration arithmetic must be redone at the new unit,
-which usually changes the answer to "is this testable at our traffic".
+resource or name "none" on the pre-registration's interference line. If a
+resource is named, the design is switchback or cluster, and the MDE and
+the duration are stated again at the new unit, which usually changes the
+answer to "is this testable at our traffic".

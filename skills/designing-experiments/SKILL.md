@@ -1,18 +1,25 @@
 ---
 name: designing-experiments
-description: "Designs an A/B test around the four choices that cannot be repaired after launch: the randomisation unit and whether units interfere, the minimum detectable effect sized from prior experiments rather than from a wish, exposure logging rather than eligibility logging, and a decision rule written before traffic starts. Use when planning, powering, or pre-registering an experiment, when deciding whether a question is testable at the available traffic, or when a feature is about to ship without a flag."
+description: "Writes the pre-registration for a team's experimentation platform around the four choices that cannot be repaired after launch: the randomisation unit and whether units interfere, the minimum detectable effect set against past effects rather than a wish, exposure logging rather than eligibility logging, and a decision rule written before traffic starts. Its must-show list is what the result is held to: sample ratio and exposure pass, guardrails read before the primary, the effect under the licence actually held, the registered segment only, the effect shrunk toward this metric's history. Use when planning, powering, or pre-registering an experiment or a holdout, when deciding whether a question is testable at the available traffic, when a model or a targeting rule needs a launch test, or when a feature is about to ship without a flag."
 ---
 
 # Designing experiments
 
-Four choices, none of which a bigger sample can fix afterwards. The output is
-an analysis plan attached to the ticket before the flag exists: unit, MDE,
-duration, guardrails, logging spec, and a decision rule. No plan, no flag.
+Four choices, none of which a bigger sample can fix afterwards. The output
+is the **pre-registration**, attached to the ticket before the flag
+exists: [templates/pre-registration.md](templates/pre-registration.md). It
+is written for the team's experimentation platform, which assigns, logs and
+computes; this skill computes nothing. No pre-registration, no flag.
 
-Precondition: the primary metric comes from the registry with `trusted`
-status. If it is not there, this question belongs to `defining-metrics`
-first. And the hypothesis has a mechanism: if we change X, metric Y moves
-because Z. No mechanism, no test.
+Three preconditions, each with its own exit:
+
+- **The primary metric is trusted**, on a date: the registry's line when
+  the team keeps one, otherwise a floor brief's filed result. The light
+  check never stands in for it. Without it, the floor brief comes first.
+- **The hypothesis has a mechanism**: if we change X, metric Y moves
+  because Z. No mechanism, no test: the exit send back.
+- **Exposure can be logged.** No exposure log, no effect: the floor brief
+  logs exposure first.
 
 ## Choice 1 · The randomisation unit, and interference
 
@@ -32,39 +39,49 @@ one unit changes another unit's experience. The full decision guides are
   audience across concurrent tests buys the same answers with wider
   intervals plus an interaction risk nobody will notice.
 
-## Choice 2 · The MDE, from the prior store
+## Choice 2 · The MDE, against past effects
 
 The minimum detectable effect is a fact about traffic and history, not an
-ambition. Compute it before anyone commits to the test: read what this
-metric has actually moved by across past tests in the prior store, compute
-the MDE at the available traffic (the arithmetic is `2.8 × sqrt(2p(1-p)/n)`
-at the usual thresholds), and return a verdict: fundable, or not at this
-traffic. Without a store, compute the MDE from the baseline and traffic
-alone and say out loud that the target is unanchored.
+ambition. The pre-registration states it before anyone commits to the
+test, beside what this metric has actually moved by across past tests:
+the prior store when the team keeps one, the prior records in the
+knowledge base otherwise, or "unanchored" when there are none, said in
+that word. The verdict is fundable, or not at this traffic: when the
+largest effect this metric has ever produced sits below the MDE, the exit
+is too small to test.
 
-Honest priors are humbling: most experiments move nothing, so the prior mean
-is roughly zero and typical true effects are a fraction of what gets
-proposed. If the MDE at your traffic is a 16% relative lift, a copy tweak is
-not a hypothesis, it is a hope. The design responses, in order of value:
+Honest priors are humbling: most experiments move nothing, so the prior
+mean is roughly zero and typical true effects are a fraction of what gets
+proposed. If the MDE at your traffic is a 16% relative lift, a copy tweak
+is not a hypothesis, it is a hope. The design responses, in order of
+value:
 
-1. **Test a bigger swing.** Propose changes large enough to plausibly clear
-   the MDE. Saying which those are, before design work starts, is the job.
-2. **Spend effort on variance, not on more traffic.** A pre-period covariate
-   for CUPED (plan the covariate now; it must be fully determined before
-   first exposure), a primary metric with a higher base rate, denominators
-   you control, targeting the segment where the effect should be largest.
+1. **Test a bigger swing.** Propose changes large enough to plausibly
+   clear the MDE. Saying which those are, before design work starts, is
+   the job.
+2. **Spend effort on variance, not on more traffic.** A pre-period
+   covariate, a primary metric with a higher base rate, denominators you
+   control, targeting the segment where the effect should be largest.
 3. **Move the primary metric closer to the change.** The nearer metric is
    powered; keep the deeper one as a directional guardrail and say in the
-   plan that it is underpowered.
+   pre-registration that it is underpowered.
 4. **Decide without a test, and write that down.** The most valuable
    sentence in the quarter: this question is not answerable at our traffic
    in under four months, so make the change bigger, pick a nearer metric,
    or decide it untested and record that we did.
 
-Duration falls out of the same arithmetic. A test
-needing seven weeks will contain a holiday or a season; randomisation
-handles it, interpretation does not. An effect measured across Christmas is
-an effect measured across Christmas; the plan should say so.
+Plan **CUPED** now, not at read time. A pre-period covariate cuts the
+standard error by the square root of one minus its squared correlation
+with the outcome, so the covariate is named in the pre-registration and
+fully determined before the first unit is exposed. A covariate chosen
+after launch may overlap the test, and then it subtracts part of the true
+effect.
+
+The duration is the run that reaches the MDE at the traffic the surface
+has. A test needing seven weeks will contain a holiday or a season;
+randomisation handles it, interpretation does not. An effect measured
+across Christmas is an effect measured across Christmas, so the calendar
+events in the window are named before launch.
 
 ## Choice 3 · Log exposure, not eligibility
 
@@ -73,16 +90,17 @@ log records who was *bucketed* rather than who actually *saw* the variant,
 the estimate is diluted toward zero and nothing downstream flags it,
 because the test looks exactly like a test that ran.
 
-- Define the exposure event now: the moment a unit actually experiences the
-  treatment surface, fired identically in both arms (control fires it on
-  seeing the control surface).
+- Define the exposure event now: the moment a unit actually experiences
+  the treatment surface, fired identically in both arms (control fires it
+  on seeing the control surface).
 - Give the data engineers a specification, not a request: event name,
-  parameters, when it fires, and the query the report will run. "We will
-  add tracking later" means the first weeks of data do not exist and a
-  six-week test now needs eight.
-- Ask for alerting on event volume. The two failures that ruin tests from
-  below are a sample ratio mismatch and an event that stops firing on one
-  platform; both are visible in volume within a day if anyone is looking.
+  parameters, when it fires, and the comparison the result will make. "We
+  will add tracking later" means the first weeks of data do not exist and
+  a six-week test now needs eight.
+- Name who owns the alert on event volume. The two failures that ruin
+  tests from below are a sample ratio mismatch and an event that stops
+  firing on one platform; both are visible in volume within a day if
+  anyone is looking.
 
 ## Choice 4 · The decision rule, before launch
 
@@ -90,23 +108,53 @@ Written on the ticket before traffic starts, in the form: *if the interval
 excludes X, we ship; otherwise we do not.* Plus:
 
 - **Guardrails attached up front**: crashes, latency, refunds,
-  unsubscribes, and the gaming guardrail from the metric's registry entry.
-  A guardrail breach means rollback, and a rollback is the system working.
+  unsubscribes, and the gaming guardrail from the metric's definition. A
+  guardrail breach means rollback, and a rollback is the system working.
 - **Peeking policy decided now.** If anyone will look before the horizon
   (they will; the platform shows everyone a curve), the test is sequential
   from the start: always-valid bounds for continuous monitoring, or
   O'Brien-Fleming bounds for a fixed look schedule. Deciding this after
   looking is not available.
 - **One pre-registered segment**, chosen from the mechanism, not eleven
-  chosen from the report.
-- The full pre-registration template is
-  [reference/pre-registration.md](reference/pre-registration.md).
+  chosen from the result.
+
+## What the result must show
+
+The pre-registration's must-show list is the check `checking-results` runs
+when the result comes back, in this order:
+
+1. Sample ratio and exposure pass: the trust gate, before any effect.
+2. Guardrails, read before the primary.
+3. The effect under the licence actually held: one read at a fixed
+   horizon, or the sequential boundary declared here.
+4. The registered segment only.
+5. The effect shrunk toward this metric's past effects, beside the raw one.
+
+Written before the result exists, the list makes the result a comparison
+against commitments rather than a negotiation with hindsight.
+
+## Tests that other briefs send here
+
+- **A model's launch test** (`building-models`): the model as the
+  treatment, the current rule as the control, never no rule at all,
+  randomised at the unit the decision acts on, the metric the model exists
+  to move as the primary, and a permanent holdout when the decision runs
+  continuously.
+- **Rows for an uplift model**: the offer randomised across the eligible
+  population, exposure logged, run until the outcome matures.
+- **The trap case** (`routing-questions` step 5): randomise the prompt,
+  not the outcome. An encouragement design, sized on the MDE line from
+  past effects on the metric, never from the gap between adopters and the
+  rest.
+- **A planned launch to everyone at once**: before it ships, a holdout
+  slice, a staggered rollout, or a randomised prompt. If none is possible,
+  the design brief (`choosing-causal-designs`) is written now instead.
 
 ## The design review, thirty seconds
 
-Before the flag flips, the plan states: unit and interference call; MDE,
-its source, and duration; exposure event and who owns its alerting;
-decision rule, guardrails, peeking policy, segment. If any line is blank,
-the test is not designed yet. If all are filled, file the plan on the
-ticket; `reading-experiments` will hold the report to exactly this plan,
-and `writing-reports` will file what it taught.
+Before the flag flips, the pre-registration states: unit and interference
+call; MDE, its source, and duration; exposure event and who owns its
+alerting; decision rule, guardrails, peeking policy, segment. If any line
+is blank, the test is not designed yet. If all are filled, file it on the
+ticket. The result comes back through routing door B as a result, and
+`checking-results` holds it to exactly this plan.
