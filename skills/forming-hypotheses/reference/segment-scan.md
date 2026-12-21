@@ -6,9 +6,9 @@ deep dive from finding whatever it went looking for.
 ## The forking paths
 
 Six dimensions with six or seven levels each is forty cuts. At the usual
-threshold, two of forty look significant when nothing is happening, and
-the analyst who stops at the first one has found noise. The output must
-show three things:
+threshold, two of forty look significant when nothing is happening, and the
+analyst who stops at the first one has found noise. The output must show
+three things:
 
 - **Every cut counted.** The number of segments examined, planned in the
   brief and reported beside the result, so the reader can judge one
@@ -25,19 +25,18 @@ show three things:
 
 A hypothesis with a location: "the payment step on Android in Spain fell
 from 3.8% to 2.9%; if a wallet integration broke in the last release,
-fixing it recovers about a tenth of the total drop". It is handed back as a
-hypothesis, sized by its contribution, and tested before anyone calls it
-the cause. An unregistered segment found while exploring is a hypothesis
-for the next test, the same rule `checking-results` applies to unregistered
-segments in a test result.
+fixing it recovers about a tenth of the total drop". It is handed back
+sized by its contribution and tested before anyone calls it the cause: the
+same rule `checking-results` applies to an unregistered segment in a test
+result.
 
 ## What it is not
 
 - **Not the cause.** A segment where the metric fell is where the fall
   shows, not why it happened.
 - **Not an effect size.** "Users who did X convert 4x" is a gap between two
-  populations that chose themselves. The gap is not what making everyone
-  do X would produce; see sizing.
+  populations that chose themselves, not what making everyone do X would
+  produce.
 - **Not a finding, on its own.** Without the count of cuts and the
   adjustment, a striking segment is an anecdote with a p-value.
 
@@ -50,8 +49,8 @@ segments in a test result.
   every age; read it by signup cohort or the mix shift masquerades as a
   trend.
 - **Survivors.** A segment defined by an outcome (users still active in
-  month three) has already selected on the thing being measured. Segment
-  on what was true at the start.
+  month three) has already selected on the thing being measured. Segment on
+  what was true at the start.
 - **Averages hide distributions.** A mean session length rising because a
   few bots spent hours is not engagement. The median and the tails come
   before segmenting the mean.
@@ -60,6 +59,5 @@ segments in a test result.
 
 When the change has localised to a step and a segment that together carry
 most of it, and a mechanism can be written in one sentence. Cutting past
-that point finds smaller segments with larger swings and less meaning. The
-brief time-boxes the scan; the next segment is the next question, not this
-one.
+that point finds smaller segments with larger swings and less meaning; the
+next segment is the next question, not this one.
