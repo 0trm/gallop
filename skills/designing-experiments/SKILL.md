@@ -145,9 +145,11 @@ because the test looks exactly like a test that ran.
 
 Written on the ticket before traffic starts, in the form: *if the interval
 excludes X, we ship; otherwise we do not.* X is a number the decider
-confirmed. Beside the rule goes one sentence in the decider's own words, saying which
-result means ship and which means do not, and who or what produces the
-interval. Plus:
+confirmed. That form is for the platform. The decider reads the same rule
+first, with no method word in it and the number filled in: "keep it if the
+report's low estimate is still above 2 points; otherwise take it out", with
+who or what produces that report. A message the decider will paste or
+approve carries only that sentence. Plus:
 
 - **Guardrails attached up front**: crashes, latency, refunds,
   unsubscribes, and the gaming guardrail from the metric's definition. A

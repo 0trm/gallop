@@ -32,8 +32,8 @@ GATHERS
   guardrails      <crashes · latency · refunds · unsubscribes · the metric's gaming guardrail: each with its limit, or "none" and why>
   segment         one, chosen from the mechanism: <segment>
   peeking         <none: one read at the horizon | always-valid bounds | group-sequential, k looks>
-  decision rule   if the interval excludes <X>, ship; else <kill | iterate>
-                  in the decider's words: <which result means ship, which means do not>; interval from <tool or person>
+  decision rule   for the decider: "<keep it> if the report's low estimate is still above <X>; otherwise <take it out>"; report from <tool or person>
+                  for the platform: if the interval excludes <X>, ship; else <kill | iterate>
                   guardrail breach: rollback, result still filed
 
 MUST SHOW
