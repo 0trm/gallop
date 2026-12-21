@@ -315,9 +315,9 @@ template:
 
 A brief with an empty header field is not ready to send. Every brief comes
 back through `checking-results`, which files what it taught (the belief,
-the knowledge entry and the prior record) before the ticket closes.
-Routing is not finished until the loop is; a finished analysis whose
-result goes nowhere is the loop staying open.
+the knowledge entry and, for an effect, the prior record) before the
+ticket closes. Routing is not finished until the loop is; a finished
+analysis whose result goes nowhere is the loop staying open.
 
 ## The six exits
 

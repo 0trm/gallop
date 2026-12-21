@@ -26,7 +26,8 @@ the next one starts.
 4. **File.** The result comes back to
    [`checking-results`](../skills/checking-results/), is held to the brief's
    must-show lines with the checks before the number, and gets a verdict.
-   Then it is filed: the belief, the knowledge entry and the prior record.
+   Then it is filed: the belief, the knowledge entry and, for an effect,
+   the prior record.
 
 The next request's lookup reads what was filed. An entry that settles the
 question sends the link; an entry whose expiry event has happened gives the
@@ -78,15 +79,16 @@ What each brief comes back as, at the return desk:
 | Analysis brief | the floor checks before any story; the cuts counted; no effect size claimed | a hypothesis goes to door C at stage 2; anything else is filed |
 | Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at door B as a metric moved |
 | Pre-registration | sample ratio and exposure, then guardrails before the primary | a verdict against its decision rule, then the filing |
-| Design brief | the four statements, then the effect with its interval | filed under its own design, never as an experiment |
+| Design brief | the four statements, then the effect with its interval, against its decision rule | filed under its own design, never as an experiment |
 | Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
 | Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |
 | Model brief | out of time, leakage screened, lift at the operating point; new units and recommended choices, when the decision has them | a passing model goes on to its launch test, a pre-registration, whose result comes back here |
 
 The verdict is one of four: passes and clears the rule, passes and misses
-it, no result, or salvaged. Every one is filed, nulls and broken tests with
-the care of wins. When the rule and the human decision diverge, both are
-recorded, with the reason.
+it, no result, or salvaged. Only a pre-registration and a design brief carry
+a rule; any other brief passes or is no result. Every verdict is filed,
+nulls and broken tests with the care of wins. When the rule and the human
+decision diverge, both are recorded, with the reason.
 
 ## Running small
 
@@ -102,7 +104,8 @@ lookup and the next MDE read it.
 
 Routing is not finished until the loop is. A request closes when its result
 has been held to its brief, the verdict and the decision are written on the
-question by name, the belief is in the knowledge entry with its expiry
-event, and the prior record is appended where the team keeps its history. A
-forecast made once closes with the knowledge entry alone. A finished
-analysis whose result goes nowhere is the loop staying open.
+question by name, and the belief is in the knowledge entry with its expiry
+event. An effect, read by a randomised test or a design brief, also needs
+its prior record where the team keeps its history; a floor brief closes on
+the dated status it leaves. A finished analysis whose result goes nowhere is
+the loop staying open.

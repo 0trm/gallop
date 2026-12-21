@@ -22,7 +22,8 @@ DIFFERENTLY       <one or two lines: the design choice that cost a week, the cov
 COST              <traffic-weeks and the surface it occupied, so the next prioritisation knows what answers cost here>
 HYPOTHESES OPENED <anything from unregistered cuts, phrased as next questions, not results; else "none">
 
-PRIOR RECORD      <when the team keeps no prior store: the record's fields, verbatim; else its id in the store>
+PRIOR RECORD      <for an effect: its id in the prior store, or the record's fields, verbatim, when the team keeps none;
+                   for any other result, "none">
 ```
 
 Filing rules: one entry per question. Label it with every surface it

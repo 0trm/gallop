@@ -16,13 +16,14 @@ wins. It lives in the team's own files; gallop keeps none of it.
 
 A result is held to the brief it ran under and gets one of four verdicts:
 passes and clears the rule, passes and misses it, no result, or salvaged.
-Every verdict is filed. Nulls, losses, broken tests and refusals are written
-with the care of wins: an archive of wins is a marketing document, and an
-archive of what did not work stops the team paying twice for the same
-lesson.
+Only a pre-registration and a design brief carry a rule; any other brief
+passes or is no result. Every verdict is filed. Nulls, losses, broken tests
+and refusals are written with the care of wins: an archive of wins is a
+marketing document, and an archive of what did not work stops the team
+paying twice for the same lesson.
 
-Filing writes three things: the belief, the knowledge entry and the prior
-record. The lookup reads all three. An entry that settles a question sends
+Filing writes the belief, the knowledge entry and, for an effect, the prior
+record. The lookup reads all of them. An entry that settles a question sends
 the link and ends the route; an entry whose expiry event has happened gives
 the next brief a prior instead of a blank page.
 
@@ -60,11 +61,13 @@ question is what someone searches for in a year. It holds:
 
 ## The prior record
 
-One record per effect, appended, never edited. It is read twice: when the
-next pre-registration sets its MDE against what the metric has actually
-moved by, and when the next result is shrunk toward that history. When the
-team keeps a prior store, the record goes there; when it does not, the same
-fields go at the foot of the knowledge entry.
+One record per effect, appended, never edited. Only a randomised test (a
+model's launch test included) and a design brief read an effect, so only
+their results write one. It is read twice: when the next pre-registration
+sets its MDE against what the metric has actually moved by, and when the
+next result is shrunk toward that history. When the team keeps a prior
+store, the record goes there; when it does not, the same fields go at the
+foot of the knowledge entry.
 
 - **The shrunk effect** is recorded, with its standard error. Recording raw
   winners re-inflates the history that exists to deflate them.
@@ -73,10 +76,11 @@ fields go at the foot of the knowledge entry.
 - **Corrections supersede.** A reanalysis adds a new record that names the
   one it replaces.
 - **The design is named as it ran**, so later sizing can weight it.
-- **Some results write no record.** A number from a provisional metric is a
-  hypothesis with an expiry, and gets no entry either. A forecast made once
-  has no effect size: its entry holds the forecast and, later, the actual.
-  An offline model score and a miss against a scenario are not effects.
+- **Every other brief writes none.** A location, a forecast and an offline
+  score are not effects: they close on the knowledge entry, and a floor
+  brief on its dated status. A forecast's entry holds the forecast and,
+  later, the actual. A number from a provisional metric is a hypothesis with
+  an expiry, and gets no entry either.
 
 With fewer than three comparable past effects in the same unit, a result is
 labelled unshrunk, and the raw number is never the forecast.

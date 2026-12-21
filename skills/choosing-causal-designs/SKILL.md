@@ -102,8 +102,10 @@ Then the effect, with its interval.
 
 **Gathers**: the change, its date and how units got it; the comparison
 candidates (untreated units, a twin, a donor pool, a long pre-period); the
-design from the selection table; other shocks in the window; for a planned
-launch with no flag, the comparison chosen before it ships.
+design from the selection table; other shocks in the window; the decision
+rule, the interval that keeps the change and the one that reverts it, fixed
+before any estimate; for a planned launch with no flag, the comparison
+chosen before it ships.
 
 **Must show**: the four statements above, plus the effect with its
 interval.

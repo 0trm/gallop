@@ -21,6 +21,7 @@ GATHERS
   design          <from the selection table, chosen before any estimate: its | did | synthetic_control | matching | iv | none>
   other shocks    <campaigns, price changes, releases, calendar events inside the window>
   post-window     <the window to read, fixed now, matched to the mechanism's timescale>
+  decision rule   if the effect's interval excludes <X>, <keep>; else <revert | iterate>; fixed before any estimate
   before launch   <for a planned launch with no flag: the comparison chosen before it ships>
 
 MUST SHOW
@@ -33,7 +34,8 @@ MUST SHOW
 COMES BACK        through routing door B to checking-results; recorded under its own design, never as an experiment
 ```
 
-The design line is filled before anyone looks at the outcome after the
-change; changing it after the estimate exists is a deviation, dated and
-said out loud. When the design is `none`, the brief is not sent: the
-question takes the exit no defensible number, and the refusal is filed.
+The design line and the decision rule are filled before anyone looks at the
+outcome after the change; changing either after the estimate exists is a
+deviation, dated and said out loud. When the design is `none`, the brief is
+not sent: the question takes the exit no defensible number, and the refusal
+is filed.
