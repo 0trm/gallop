@@ -1,6 +1,6 @@
 # Review instructions
 
-gallop is eight skills in markdown and the site that presents them. The plugin
+gallop is seven skills in markdown and the site that presents them. The plugin
 carries no version, so every merge to `main` reaches every installed copy: a
 wrong route ships to every session that loads gallop.
 
@@ -19,8 +19,14 @@ Report these as Important, always:
   link check does not read.
 - A `version` in `.claude-plugin/plugin.json` or in a marketplace entry.
 - A seventh position, or a skill that traces to none of the six.
-- A skill that states a command (a tool, a function, a query) instead of the
-  method: the test, the threshold, the inputs, what to report.
+- A skill that states a command (a tool, a function, a query) or a computation
+  to run instead of the method: the test, the threshold, what the result must
+  show.
+- A vendor named where a kind of tool belongs (bluML, the sibling plugin,
+  excepted).
+- A brief template missing a header field (Route, Decision, Known, Trust,
+  Read-back), its gathers or its must-show lines, or a brief whose must-show
+  lines `checking-results` does not hold results to.
 - Text, a label, a registry line or a task id from a holdout.
 
 Style, wording and naming are a Nit at most. Report at most five Nits.
@@ -34,7 +40,8 @@ Style, wording and naming are a Nit at most. Report at most five Nits.
 ## Always check
 
 - When `skills/routing-questions/SKILL.md` changes, check its worked-requests
-  table against the change, and the cases in `evals/routing-questions/` against
+  table against the change, its door table and sub-type map against
+  `docs/orchestration.md`, and the cases in `evals/routing-questions/` against
   the table. The worked tables of `forming-hypotheses` and `building-models`
   and their folders in `evals/` get the same check.
 - A fact the change edits in one file that another file also states (a figure

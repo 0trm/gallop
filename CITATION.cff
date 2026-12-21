@@ -3,10 +3,10 @@ message: "If you use gallop, please cite it as below."
 type: software
 title: "gallop: product data science as agent skills"
 abstract: >-
-  Eight agent skills that route a product question to the method it deserves
+  Seven agent skills that route a product question to the method it deserves
   (description, causation or prediction), on a measurement floor and under a
-  knowledge ceiling, and run the checks a wrong number fails before anything
-  ships.
+  knowledge ceiling, write the brief that method's tool needs, and check the
+  result against its brief before anything ships or is filed.
 authors:
   - given-names: Tomás
     family-names: Ravalli
