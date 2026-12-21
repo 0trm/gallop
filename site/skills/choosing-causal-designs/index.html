@@ -99,8 +99,9 @@ flip would have done.</p>
 unavailable? If the change has not fully shipped, a holdout or a staggered
 rollout is still possible and strictly better: that is a pre-registration
 (<code>designing-experiments</code>). This skill is for the past tense, and for a
-launch that will ship to everyone at once, whose design brief is written
-before it ships so the comparison is chosen before anyone sees a result.</p>
+launch that ships to everyone at once with a holdout declined, whose
+design brief is written before it ships so the comparison is chosen before
+anyone sees a result.</p>
 <h2 id="the-selection-table">The selection table</h2>
 <p>Work down; take the first row whose conditions hold.</p>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
@@ -206,8 +207,10 @@ never learns which of its designs to trust.</li>
 <h2 id="the-design-brief">The design brief</h2>
 <p><strong>Gathers</strong>: the change, its date and how units got it; the comparison
 candidates (untreated units, a twin, a donor pool, a long pre-period); the
-design from the selection table; other shocks in the window; for a planned
-launch with no flag, the comparison chosen before it ships.</p>
+design from the selection table; other shocks in the window; the decision
+rule, the interval that keeps the change and the one that reverts it, fixed
+before any estimate; for a planned launch with no flag, the comparison
+chosen before it ships.</p>
 <p><strong>Must show</strong>: the four statements above, plus the effect with its
 interval.</p>
 <p><strong>Comes back</strong>: through routing door B, recorded under its own design,
@@ -537,6 +540,7 @@ GATHERS
   design          &lt;from the selection table, chosen before any estimate: its | did | synthetic_control | matching | iv | none&gt;
   other shocks    &lt;campaigns, price changes, releases, calendar events inside the window&gt;
   post-window     &lt;the window to read, fixed now, matched to the mechanism's timescale&gt;
+  decision rule   if the effect's interval excludes &lt;X&gt;, &lt;keep&gt;; else &lt;revert | iterate&gt;; fixed before any estimate
   before launch   &lt;for a planned launch with no flag: the comparison chosen before it ships&gt;
 
 MUST SHOW
@@ -548,10 +552,11 @@ MUST SHOW
 
 COMES BACK        through routing door B to checking-results; recorded under its own design, never as an experiment
 </code></pre></div>
-<p>The design line is filled before anyone looks at the outcome after the
-change; changing it after the estimate exists is a deviation, dated and
-said out loud. When the design is <code>none</code>, the brief is not sent: the
-question takes the exit no defensible number, and the refusal is filed.</p>
+<p>The design line and the decision rule are filled before anyone looks at the
+outcome after the change; changing either after the estimate exists is a
+deviation, dated and said out loud. When the design is <code>none</code>, the brief is
+not sent: the question takes the exit no defensible number, and the refusal
+is filed.</p>
 
 </details></div></div>
 </main>

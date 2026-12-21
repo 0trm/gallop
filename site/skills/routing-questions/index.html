@@ -179,11 +179,13 @@ settles the question and says what was searched.</p>
 <p>Three outcomes:</p>
 <ul>
 <li><strong>Settled.</strong> An entry answers this question and nothing since has
-expired it, or the number already sits on a dashboard: <strong>send the link</strong>
-and stop. A lookup, not an analysis, and the cheapest exit on the map. A
-number someone needs every week or month is the job of a dashboard data
-engineering owns, never an analysis repeated each period, so a recurring
-ask for one that exists gets the link, with that reason.</li>
+expired it, or a descriptive request asks for a number that already sits
+on a dashboard: <strong>send the link</strong> and stop. A lookup, not an analysis,
+and the cheapest exit on the map. A number someone needs every week or
+month is the job of a dashboard data engineering owns, never an analysis
+repeated each period, so a recurring ask for one that exists gets the
+link, with that reason. A metric that moved and a lift someone reported
+go on: the dashboard they were read from does not answer them.</li>
 <li><strong>Stale.</strong> An entry exists but the product changed under it: its expiry
 event happened, or its conditions no longer hold. The question enters
 with a prior instead of a blank page, and the old effect is the
@@ -288,7 +290,8 @@ is once.</p>
 <ul>
 <li><strong>You can randomise, or could still hold something back</strong> → the
 <strong>pre-registration</strong> (<code>designing-experiments</code>). A change that has not
-shipped is here, even one planned for everyone.</li>
+shipped is here, even one planned for everyone, until a holdout has been
+offered and declined.</li>
 <li><strong>Assignment already happened</strong>: the change shipped by launch date,
 geography, self-selection, a rollout to everyone → the <strong>design brief</strong>
 (<code>choosing-causal-designs</code>), which hands back an effect with the
@@ -300,15 +303,15 @@ campaign that ran everywhere at once with nothing held back → the exit
 <p>Before a launch ships, &quot;can you randomise?&quot; is a choice, not a fact. Push
 the fork upstream: hold out a slice of users, stagger the rollout by
 market or cohort, or randomise the prompt rather than the feature. A
-launch that will still ship to everyone at once gets its design brief now,
-with the comparison chosen before it ships: a feature shipped without a
-flag is a feature read with an interrupted time series in three months.</p>
+launch that declines all three gets its design brief now, with the
+comparison chosen before it ships: a feature shipped without a flag is a
+feature read with an interrupted time series in three months.</p>
 <p>Watch for the trap case: &quot;users who do X retain better, should we push
-everyone to X?&quot; The observed gap is self-selection, not effect, and never
-a size. It goes to the pre-registration: randomise the prompt, sized on
-its MDE line from past effects on the metric, never a comparison of
-adopters against non-adopters. The gap is not even a ceiling, so an
-analysis brief would add nothing to that sizing.</p>
+everyone to X?&quot; The observed gap is self-selection, not effect: never a
+size, and not even a ceiling, so an analysis brief would add nothing. It
+goes to the pre-registration: randomise the prompt, never compare adopters
+with non-adopters, and size it on what the prompt itself can move, as
+<code>designing-experiments</code> sets out.</p>
 <h2 id="sub-types-to-final-nodes">Sub-types to final nodes</h2>
 <p>Each sub-type runs the spine, then takes the first row that holds.</p>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
@@ -334,6 +337,11 @@ analysis brief would add nothing to that sizing.</p>
 <td></td>
 <td>what will happen</td>
 <td>forecast brief</td>
+</tr>
+<tr>
+<td></td>
+<td>who gets what, decided continuously at volume</td>
+<td>model brief</td>
 </tr>
 <tr>
 <td></td>
@@ -372,13 +380,18 @@ analysis brief would add nothing to that sizing.</p>
 </tr>
 <tr>
 <td></td>
+<td>a randomised test, no brief</td>
+<td>the return desk, held to what a pre-registration would have required</td>
+</tr>
+<tr>
+<td></td>
 <td>no brief, and seen after a launch</td>
 <td>design brief</td>
 </tr>
 <tr>
 <td></td>
-<td>an offline model score</td>
-<td>pre-registration of an online test</td>
+<td>an offline model score, no brief</td>
+<td>model brief, validated out of time before its launch test</td>
 </tr>
 <tr>
 <td></td>
@@ -412,12 +425,17 @@ analysis brief would add nothing to that sizing.</p>
 </tr>
 <tr>
 <td></td>
+<td>a gap between self-selected groups</td>
+<td>pre-registration of the prompt</td>
+</tr>
+<tr>
+<td></td>
 <td>no size yet</td>
 <td>analysis brief (ceiling, prior-anchored estimate)</td>
 </tr>
 <tr>
 <td></td>
-<td>below the MDE</td>
+<td>the most it could move is below the MDE</td>
 <td>exit: too small to test</td>
 </tr>
 <tr>
@@ -442,13 +460,18 @@ analysis brief would add nothing to that sizing.</p>
 </tr>
 <tr>
 <td></td>
-<td>ships to everyone at once</td>
+<td>ships to everyone at once, a holdout declined</td>
 <td>design brief, written before launch</td>
 </tr>
 <tr>
 <td>4 Launch shipped</td>
 <td>it changed the measurement</td>
 <td>floor brief (record the break)</td>
+</tr>
+<tr>
+<td></td>
+<td>no record of who got it, only a proxy</td>
+<td>exit: no defensible number; log exposure next time</td>
 </tr>
 <tr>
 <td></td>
@@ -467,16 +490,20 @@ analysis brief would add nothing to that sizing.</p>
 </tr>
 </tbody>
 </table></div>
-<p>A hypothesis's size is its expected effect with a source: past effects on
-the metric that the lookup found, or an analysis brief's anchored
-estimate. A gap between groups that chose themselves is never a size
-(step 5).</p>
+<p>A hypothesis has a size once the lookup found past effects on the metric,
+or an analysis brief handed back its three numbers, &quot;unanchored&quot; included.
+The exit too small to test, below, says which of them the MDE is read
+against. A gap between self-selected groups is never a size (step 5).</p>
 <h2 id="the-eight-briefs-and-the-return-desk">The eight briefs and the return desk</h2>
 <p>Every final node but an exit or the return desk is a brief for a kind of
 tool. gallop writes the brief, the team's tool does the work, and
 <code>checking-results</code> reads the result back. Load the skill in the last
 column before writing its brief or answering for it: routing names the
-brief, and that skill holds its template and what the reply must say.</p>
+brief, and that skill holds its template and what the reply must say. The
+reply also says why the question ends there, in a sentence of its own: the
+answer at the step that decided it. For a move with no known change behind
+it, that is: this asks what happened, there is no change to evaluate, so
+the work describes and reads no effect.</p>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
 <tr>
@@ -562,24 +589,29 @@ or the light check's result) and the date it was checked.</li>
 </ul>
 <p>A brief with an empty header field is not ready to send. Every brief comes
 back through <code>checking-results</code>, which files what it taught (the belief,
-the knowledge entry and the prior record) before the ticket closes.
-Routing is not finished until the loop is; a finished analysis whose
-result goes nowhere is the loop staying open.</p>
+the knowledge entry and, for an effect, the prior record) before the
+ticket closes. Routing is not finished until the loop is; a finished
+analysis whose result goes nowhere is the loop staying open.</p>
 <h2 id="the-six-exits">The six exits</h2>
 <p>An exit is a final node with no brief. Each is written on the route record
 with its reason, and stated to the requester plainly.</p>
 <ul>
 <li><strong>Backlog</strong>: nobody decides anything differently on the answer, or the
 decision is already made (step 0).</li>
-<li><strong>Send the link</strong>: answered before, or already on a dashboard (step 1).</li>
+<li><strong>Send the link</strong>: answered before, or a descriptive request for a
+number already on a dashboard (step 1).</li>
 <li><strong>Noise</strong>: the move sits inside the metric's usual swing (door B).</li>
 <li><strong>Too small to test</strong>: the most the change could plausibly move the
-metric (its ceiling, or the largest effect on record) is below the MDE
-at the traffic the surface can afford. Decide without a test and write
-that down, or make the change bigger.</li>
+metric is below the MDE at the traffic the surface can afford. That most
+is the largest effect on record, or the change's ceiling when it is
+lower. With nothing on record the ceiling stands alone, and a hypothesis
+whose ceiling reaches the MDE goes on, the MDE labelled unanchored. The
+mean of past effects is the planning number and never decides this exit.
+Decide without a test and write that down, or make the change bigger.</li>
 <li><strong>Send back</strong>: no mechanism (door C), the first rule closing the pass.</li>
-<li><strong>No defensible number</strong>: nothing to compare with (step 5). Say so,
-refer the question to whoever owns better data, offer a holdout for the
+<li><strong>No defensible number</strong>: nothing to compare with (step 5), or only a
+proxy for who got the change. Say so in those words, refer the question
+to whoever owns better data, offer a holdout or an exposure log for the
 next one, and file the refusal through <code>checking-results</code>, so the next
 time it is a lookup.</li>
 </ul>
@@ -679,9 +711,11 @@ exit send back.</p>
 experienced the change, no method downstream can recover the number. A
 proxy for who was exposed (support tickets, a list someone reconstructs
 from memory, the accounts that &quot;look like&quot; the ones picked) is no exposure
-log: a floor brief logs exposure first. The first rule kills the questions
-that were never going to teach anything; the second kills the answers that
-were never going to be true.</p>
+log: before a launch, a floor brief logs exposure first; after one, the
+exit is no defensible number. A change that reached everyone on a known
+date has its record in that date. The first rule kills the questions that
+were never going to teach anything; the second kills the answers that were
+never going to be true.</p>
 
 <details class="refdoc" id="ref-stack-profile"><summary><span class="lab">template</span> <span class="rt">Stack profile</span> <span class="fn">stack-profile.md</span></summary>
 <h2>Stack profile</h2>

@@ -99,12 +99,12 @@ nobody decides from.</p>
 <a href="#ref-dashboard-brief">templates/dashboard-brief.md</a>.</p>
 <h2 id="which-brief-or-none">Which brief, or none</h2>
 <ul>
-<li><strong>A number that already exists</strong> on a dashboard is the exit send the
-link, even when the request asks for a query or asks every month. The
-reply opens with the link, or the dashboard by name, as the answer, and
-gives both reasons: the number exists, and a number read on a schedule is
-the job of a dashboard data engineering owns, never an analysis repeated
-each period.</li>
+<li><strong>A request for a number a dashboard already shows</strong> is the exit send
+the link, even when it asks for a query or asks every month. The reply
+opens with the link, or the dashboard by name, as the answer, and gives
+both reasons: the number exists, and a number read on a schedule is the
+job of a dashboard data engineering owns, never an analysis repeated each
+period.</li>
 <li><strong>A gap to a benchmark</strong> (an industry report, a competitor, another
 market) is not a question yet. The benchmark is another population, with
 other traffic, products and definitions, so the gap is not the team's to
@@ -179,13 +179,15 @@ output says &quot;unanchored&quot;.</li>
 <li><strong>The MDE at the surface's traffic</strong>, at the longest run it can afford.</li>
 </ul>
 <p>The verdict weighs the three against the change's cost and claims no effect
-size. Largest recorded effect at or above the MDE: a test is worth funding,
-and the hypothesis goes to routing door C at stage 2. Ceiling below the
-MDE: the exit too small to test. A gap between self-selected groups is not
-the ceiling at all, because the groups differed before the behaviour: the
-hypothesis is a prompt or a nudge to be randomised, never a comparison of
-adopters against the rest. The assumptions, the off-platform conversion
-everyone skips and the cost: <a href="#ref-sizing">reference/sizing.md</a>.</p>
+size. The exit too small to test has one rule, in <code>routing-questions</code>. A
+hypothesis that does not take it is worth a test when the ceiling justifies
+the cost, and goes to routing door C at stage 2; with nothing on record it
+goes labelled &quot;unanchored&quot;, and is not sent back here for a size. A gap
+between self-selected groups is not the ceiling at all, because the groups
+differed before the behaviour: the hypothesis is a prompt or a nudge to be
+randomised, never a comparison of adopters against the rest. The
+assumptions, the off-platform conversion everyone skips and the cost:
+<a href="#ref-sizing">reference/sizing.md</a>.</p>
 <h2 id="6-how-a-launch-is-used">6 · How a launch is used</h2>
 <p>How a shipped launch is used is description: a usage read booked a few
 weeks after launch, on its own route record. The brief gathers the
@@ -199,16 +201,18 @@ Usage is read against that base, never all users; no effect is claimed.</p>
 what was counted or who arrived, and no behavioural story is told.</li>
 <li><strong>Noise</strong> → the move is inside the usual swing.</li>
 <li><strong>A hypothesis worth testing</strong> → a localised hypothesis with its three
-numbers, to routing door C at stage 2: where to test, never the cause.</li>
-<li><strong>Too small to test</strong> → even the ceiling is below the MDE: decide without
-a test and write that down, or make the change bigger.</li>
+numbers, &quot;unanchored&quot; included, to routing door C at stage 2: where to
+test, never the cause.</li>
+<li><strong>Too small to test</strong> → the exit, by routing's rule: decide without a
+test and write that down, or make the change bigger.</li>
 </ul>
 <p>Before the work runs, the reply says in its own words, not only in the
-brief, what the work checks and what comes back. For a move: the floor, the
-baseline, mix or rate, the step, the segment (mix or rate first when the
-floor is already matched), then at best a localised, sized hypothesis to
-test, never a cause. For a size: the ceiling, the anchored estimate and the
-MDE against the cost, with nothing computed from a lift the request names.</p>
+brief, why the question is description, what the work checks and what comes
+back. For a move: the floor, the baseline, mix or rate, the step, the
+segment (mix or rate first when the floor is already matched), then at best
+a localised, sized hypothesis to test, never a cause. For a size: the
+ceiling, the anchored estimate and the MDE against the cost, with nothing
+computed from a lift the request names.</p>
 <h2 id="worked-requests">Worked requests</h2>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
@@ -456,12 +460,13 @@ guess until past effects on the metric say it is common.</li>
 <li><strong>The MDE</strong> comes from the surface's traffic, not from the size anyone
 hopes for. Sizing a change nobody could measure is sizing a belief.</li>
 </ul>
-<p>Step 5's verdicts cover the ends, and the usual case sits between them:
-anchored mean near zero, ceiling large. The opportunity is real and the
-lever is unproven; the test is worth funding if the ceiling justifies the
-traffic, and the expectation stays at the anchored mean until the result
-says otherwise. At the low end, a copy tweak on a surface with a sixteen
-percent MDE is a hope, not a hypothesis.</p>
+<p>The usual case is an anchored mean near zero under a large ceiling: the
+opportunity is real and the lever is unproven. The mean does not decide
+whether to test, because the rule for the exit too small to test, in
+<code>routing-questions</code>, never reads it. Short of that exit, the test is worth
+funding if the ceiling justifies the traffic, and the expectation stays at
+the anchored mean until the result says otherwise. At the low end, a copy
+tweak on a surface with a sixteen percent MDE is a hope, not a hypothesis.</p>
 <h3>The gap is not the prize</h3>
 <p>&quot;Users who add a payment method in their first session convert at 41%
 against 9%.&quot; The 32-point gap multiplied by every signup is not the value
