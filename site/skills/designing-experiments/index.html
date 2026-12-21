@@ -125,9 +125,8 @@ ambition. The pre-registration states it before anyone commits to the
 test, beside what this metric has actually moved by across past tests:
 the prior store when the team keeps one, the prior records in the
 knowledge base otherwise, or &quot;unanchored&quot; when there are none, said in
-that word. The verdict is fundable, or not at this traffic: when the
-largest effect this metric has ever produced sits below the MDE, the exit
-is too small to test.</p>
+that word. The verdict is fundable, or the exit too small to test, by the
+one rule <code>routing-questions</code> holds for it.</p>
 <p>Honest priors are humbling: most experiments move nothing, so the prior
 mean is roughly zero and typical true effects are a fraction of what gets
 proposed. If the MDE at your traffic is a 16% relative lift, a copy tweak
@@ -235,8 +234,10 @@ when the result comes back, in this order:</p>
 <ol>
 <li>Sample ratio and exposure pass: the trust gate, before any effect.</li>
 <li>Guardrails, read before the primary.</li>
-<li>The effect under the licence actually held: one read at a fixed
-horizon, or the sequential boundary declared here.</li>
+<li>The effect under the licence actually held (one read at a fixed
+horizon, or the sequential boundary declared here), analysed at the
+randomisation unit or with a variance clustered on it (the delta
+method, a bootstrap over units).</li>
 <li>The registered segment only.</li>
 <li>The effect shrunk toward this metric's past effects, beside the raw one.</li>
 </ol>
@@ -252,12 +253,16 @@ continuously.</li>
 <li><strong>Rows for an uplift model</strong>: the offer randomised across the eligible
 population, exposure logged, run until the outcome matures.</li>
 <li><strong>The trap case</strong> (<code>routing-questions</code> step 5): randomise the prompt,
-not the outcome. An encouragement design, sized on the MDE line from
-past effects on the metric, never from the gap between adopters and the
-rest.</li>
-<li><strong>A planned launch to everyone at once</strong>: before it ships, a holdout
-slice, a staggered rollout, or a randomised prompt. If none is possible,
-the design brief (<code>choosing-causal-designs</code>) is written now instead.</li>
+not the outcome. The prompt moves only take-up, so the MDE is read
+against the intent-to-treat effect: the extra take-up the prompt causes
+times a plausible effect per adopter, from past effects, never from the
+gap between adopters and the rest. The result shows take-up by arm and,
+when the decision needs it, the effect per complier, an instrumental
+variable reading (<code>choosing-causal-designs</code>).</li>
+<li><strong>A planned launch to everyone at once</strong>: before it ships, offer a
+holdout slice, a staggered rollout, or a randomised prompt. Only when all
+three are declined or impossible is the design brief
+(<code>choosing-causal-designs</code>) written now instead.</li>
 </ul>
 <h2 id="the-design-review-thirty-seconds">The design review, thirty seconds</h2>
 <p>Before the flag flips, the pre-registration states: unit and interference
@@ -397,6 +402,7 @@ GATHERS
   arms &amp; split    &lt;arms and intended ratio&gt;
   primary metric  &lt;name, as defined on the floor&gt;
   MDE             &lt;value&gt; (&lt;source: n past effects on this metric | unanchored&gt;)
+                  a randomised prompt: read against &lt;extra take-up it causes&gt; times &lt;plausible effect per adopter&gt;
   power / alpha   0.80 / 0.05 unless stated
   duration        &lt;days&gt;, from &lt;units/day&gt;; calendar events in window: &lt;named&gt;
   covariate       &lt;pre-period covariate, fixed before first exposure | none&gt;
@@ -409,8 +415,10 @@ GATHERS
 
 MUST SHOW
   [ ] sample ratio within the intended split (alpha 0.001); exposure equal across arms
+  [ ] analysed at the randomisation unit, or with a variance clustered on it (delta method, bootstrap over units)
   [ ] guardrails read before the primary, in the order above
   [ ] the effect and its interval under the licence actually held
+  [ ] a randomised prompt: take-up by arm, and the effect per complier when the decision needs it
   [ ] the registered segment only; anything else listed as hypotheses opened
   [ ] the effect shrunk toward this metric's past effects, beside the raw one
 

@@ -75,7 +75,7 @@
       <h1 class="d" style="font-size:34px">checking-results</h1>
       <p class="skdesc">The return desk: a result held to the brief it ran under, then filed where the next question starts.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and the prior record. Never computes. Use when a test finishes or someone reports a lift, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it, when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year.</p></details>
+        <p>The return desk: checks a result against the brief it ran under, then files what it taught. Holds an experiment to its pre-registration (the trust gate before any effect, guardrails before the primary, the effect under the licence actually held, the registered segment, the effect shrunk toward what the metric has done) and any other brief's output to its must-show lines, then writes the belief, the knowledge entry and, for an effect, the prior record. Never computes. Use when a test finishes or someone reports a lift, when an analysis, forecast, scenario, model or causal read comes back, when a number arrives with a claim that something caused it, when documenting a shipped, killed or rolled-back decision or a null, or when a question needs an entry someone can find in a year.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -91,25 +91,26 @@
 gallop writes. A brief is written before the work, with a must-show list;
 the team's tool does the work; the result comes back here and is held to
 that list, in a fixed order, with the checks before the number. Then it is
-filed: the belief, the knowledge entry and the prior record. The filing is
-what the next question's lookup reads, which is how the loop closes.</p>
+filed: the belief, the knowledge entry and, for an effect, the prior
+record. The filing is what the next question's lookup reads, which is how
+the loop closes.</p>
 <p>This skill computes nothing. It reads what the tool returned against the
 lines the brief set, and names any line the result does not meet. The
 return desk's template: <a href="#ref-return-desk">templates/return-desk.md</a>.</p>
 <h2 id="0-which-brief-did-it-run-under">0 · Which brief did it run under?</h2>
-<p>Find the brief on the route record, and its decision rule, verbatim. The
-rule is read first and the result last: reading the number before the rule
-is how the rule gets reinterpreted to fit the number. Write the filing's
-skeleton before looking at the result.</p>
+<p>Find the brief on the route record and, for a pre-registration or a design
+brief, its decision rule, verbatim. The rule is read first and the result
+last: reading the number before the rule is how the rule gets reinterpreted
+to fit it. Write the filing's skeleton before looking at the result.</p>
 <ul>
 <li><strong>A pre-registration</strong>: steps 1 to 5, in order.</li>
 <li><strong>Any other brief</strong>: step 6, against that brief's must-show lines.</li>
 <li><strong>No brief</strong>: the number is a claim, not a result. It arrives at routing
-door B as a result or claim, and is checked against what its brief would
-have required. Say so first, because every check below
-weakens without a commitment made before the data: a test with no
+door B and is checked against what its brief would have required: a
+randomised test, against steps 1 to 5. Say so first, because every check
+below weakens without a commitment made before the data: a test with no
 registered segment has no segment to read, and an effect with no
-decision rule decides nothing.</li>
+decision rule decides nothing, so it is salvaged at best.</li>
 </ul>
 <h2 id="1-the-trust-gate-before-any-effect">1 · The trust gate, before any effect</h2>
 <p>Two checks, and a failure at either stops the reading: no result exists.
@@ -182,8 +183,11 @@ like any other result.</p>
 <text x="428.9" y="103.2" text-anchor="start">15 looks: 22%</text>
 <text x="802.0" y="65.3" text-anchor="end">30 looks: 28%</text>
 </svg><figcaption>Read a fixed-horizon test every day and the false-positive rate is not 5%. Simulated under a true null at alpha 0.05, 100,000 runs: about 14% at five looks, 28% at thirty.</figcaption></figure>
-<p>The interval is read under the design that actually ran, not the one that
-was planned:</p>
+<p>The analysis respects the unit randomised: the data aggregated to it, or a
+variance clustered on it (the delta method, a bootstrap over units). A
+session-level test on user-randomised data is no result. The interval is
+then read under the design that actually ran, not the one that was
+planned:</p>
 <ul>
 <li><strong>Fixed horizon, and nobody looked early</strong>: the plain interval stands.</li>
 <li><strong>Peeked without a sequential design</strong>: the nominal p-value is broken
@@ -193,6 +197,9 @@ bounds, labelled salvaged, not as designed.</li>
 <li><strong>Sequential by design</strong>: read against the pre-declared boundary. A
 day-three crossing of an always-valid bound is a licensed stop.</li>
 </ul>
+<p><strong>A randomised prompt</strong> is read as the intent-to-treat effect, beside the
+take-up in each arm. Take-up differs by design, and is not the exposure the
+trust gate checks.</p>
 <p><strong>Variance reduction</strong> is valid only when the covariate was fully
 determined before the first unit was exposed and defined the same way for
 every unit, units with no history included. A covariate whose window
@@ -278,7 +285,7 @@ met or answered &quot;none&quot; with a reason.</p>
 <tbody>
 <tr>
 <td>Floor brief</td>
-<td>the number rebuilt from the text alone; the status it leaves, dated</td>
+<td>the number rebuilt from the text alone, one source read by every surface; its gaming guardrail, owner and sensitivity; the status it leaves, dated</td>
 <td>the parked question resumes at routing step 3; no prior record</td>
 </tr>
 <tr>
@@ -293,7 +300,7 @@ met or answered &quot;none&quot; with a reason.</p>
 </tr>
 <tr>
 <td>Design brief</td>
-<td>the four statements, then the effect with its interval</td>
+<td>the four statements, then the effect with its interval, against its decision rule</td>
 <td>filed under its own design, never as an experiment</td>
 </tr>
 <tr>
@@ -308,8 +315,8 @@ met or answered &quot;none&quot; with a reason.</p>
 </tr>
 <tr>
 <td>Model brief</td>
-<td>out of time, leakage screened, lift at the operating point</td>
-<td>the launch test comes back as a pre-registration's result</td>
+<td>out of time, leakage screened, lift at the operating point; new units and recommended choices, when the decision has them</td>
+<td>a passing model goes on to its launch test, a pre-registration, whose result comes back here</td>
 </tr>
 </tbody>
 </table></div>
@@ -318,7 +325,9 @@ An offline model score is not an experiment result. A miss against a
 scenario mixes every lever's error with the forecast's, and reads no
 lever's effect.</p>
 <h2 id="the-verdict">The verdict</h2>
-<p>One of four, stated plainly with the decision rule beside it:</p>
+<p>One of four, stated plainly. A pre-registration and a design brief carry a
+decision rule, stated beside the verdict. No other brief has one: its
+result passes, with every must-show line met, or is no result.</p>
 <ul>
 <li><strong>Passes and clears the rule</strong> → the decision the rule names; file it.</li>
 <li><strong>Passes and misses the rule</strong> → kill or iterate; file it. Nulls are
@@ -361,8 +370,9 @@ reads. Losses, nulls, broken tests and refusals are written with the care
 of wins: an archive of wins is a marketing document, and an archive of
 what did not work stops the team paying twice for the same lesson.</p>
 <h2 id="the-prior-record">The prior record</h2>
-<p>The write that makes the next test cheaper. One record per effect,
-appended, never edited:</p>
+<p>The write that makes the next test cheaper. Only a result that read an
+effect writes one: a randomised test's, a model's launch test included, or
+a design brief's. One record per effect, appended, never edited:</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-json">{&quot;id&quot;: &quot;2026-09-signup-form-simplify&quot;, &quot;metric&quot;: &quot;activation_rate&quot;,
  &quot;date&quot;: &quot;2026-09-03&quot;, &quot;surface&quot;: &quot;signup&quot;, &quot;design&quot;: &quot;experiment&quot;,
  &quot;effect&quot;: 0.0021, &quot;unit&quot;: &quot;pp&quot;, &quot;se&quot;: 0.0009, &quot;n_per_arm&quot;: 41000,
@@ -383,22 +393,20 @@ only the losses keep it there.</li>
 <code>supersedes</code>; nothing is edited.</li>
 <li><strong>The design is named as it ran</strong>: an interrupted time series is
 recorded as <code>its</code>, so later sizing can weight it accordingly.</li>
-<li><strong>Some results write no record.</strong> A number from a provisional metric is
-a hypothesis, not a decision: it states its expiry and writes neither a
-record nor a knowledge entry. A forecast made once has no effect size:
-its entry holds the forecast, its interval and the plan it set, and the
-actual goes beside them when the window closes. An offline model score
-and a miss against a scenario are not effects.</li>
+<li><strong>Every other brief writes none</strong>: a location, a forecast and an offline
+score are not effects. A forecast's entry holds the forecast, its
+interval and the plan it set, and the actual goes beside them when the
+window closes. A number from a provisional metric writes no knowledge
+entry either: it is a hypothesis, and states its expiry.</li>
 </ul>
 <h2 id="done-defined">Done, defined</h2>
 <p>The ticket closes when the result has been held to its brief, the verdict
 and the decision (ship, kill, iterate, rollback, no measurement) are
-written on the question by name, the belief is in the knowledge entry with
-its expiry event, and the prior record is appended where the team keeps
-its history. A forecast made once closes with the knowledge entry alone.
-The loop this closes is the one object in the system that gains value the
-longer it runs: measure the quarter by decisions produced and entries
-filed, not by wins.</p>
+written on the question by name, and the belief is in the knowledge entry
+with its expiry event. An effect also needs its prior record; a floor brief
+closes on the dated status it leaves. The loop this closes is the one
+object in the system that gains value the longer it runs: measure the
+quarter by decisions produced and entries filed, not by wins.</p>
 
 <details class="refdoc" id="ref-shrinkage"><summary><span class="lab">reference</span> <span class="rt">Shrinkage toward the metric&#x27;s history</span> <span class="fn">shrinkage.md</span></summary>
 <h2>Shrinkage toward the metric's history</h2>
@@ -538,7 +546,8 @@ DIFFERENTLY       &lt;one or two lines: the design choice that cost a week, the 
 COST              &lt;traffic-weeks and the surface it occupied, so the next prioritisation knows what answers cost here&gt;
 HYPOTHESES OPENED &lt;anything from unregistered cuts, phrased as next questions, not results; else &quot;none&quot;&gt;
 
-PRIOR RECORD      &lt;when the team keeps no prior store: the record's fields, verbatim; else its id in the store&gt;
+PRIOR RECORD      &lt;for an effect: its id in the prior store, or the record's fields, verbatim, when the team keeps none;
+                   for any other result, &quot;none&quot;&gt;
 </code></pre></div>
 <p>Filing rules: one entry per question. Label it with every surface it
 touches, so &quot;every coupon question ever asked&quot; is one search. Losses,
@@ -562,16 +571,17 @@ TRUST             &lt;the metric's status today, and the date it was checked&gt;
 READ-BACK         &lt;when the result came back, and who brought it&gt;
 
 GATHERS
-  brief           &lt;the brief the work ran under, linked; &quot;none&quot; makes it a claim, routed at door B&gt;
-  decision rule   &lt;verbatim from the brief, written before the result&gt;
+  brief           &lt;the brief the work ran under, linked; &quot;none&quot; makes it a claim, held to what its brief would have required&gt;
+  decision rule   &lt;a pre-registration's or a design brief's, verbatim, written before the result; any other brief, &quot;none&quot;&gt;
   result          &lt;the output as the tool produced it, linked, unedited&gt;
 
 MUST SHOW
   [ ] each of the brief's must-show lines, met or answered &quot;none&quot; with a reason
-  [ ] a verdict: passes and clears the rule · passes and misses it · no result, back to its brief · salvaged, labelled
+  [ ] a verdict: passes and clears the rule · passes and misses it · no result, back to its brief · salvaged, labelled;
+      with no rule: passes · no result
   [ ] the belief: the lever one step general, the shrunk size, the conditions, the expiry event
-  [ ] a knowledge entry on the question, losses, nulls and refusals written with the care of wins
-  [ ] a prior record, except for a provisional metric, a one-off forecast, an offline score or a scenario miss
+  [ ] a knowledge entry on the question, losses, nulls and refusals written with the care of wins; for a floor brief, its dated status
+  [ ] for an effect only, a prior record: a randomised test's result, a model's launch test included, or a design brief's
 
 COMES BACK        what it files is what the next lookup reads
 </code></pre></div>
