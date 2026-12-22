@@ -75,8 +75,11 @@ Ask all three before naming a comparison, however short the deadline:
   replace asking. A yes is a floor brief (`defining-metrics`) beside this
   one, and the window is fixed round the break.
 
-Until they are answered, the comparison, the design and the rule go in the
-Open line, and the reply names no method and offers no menu of them.
+Until they are answered, the design brief is still what the reply writes,
+and it says why: the change is already out and nobody was picked at random,
+so splitting users now cannot show what it did, and the comparison has to be
+built from what was recorded. The comparison, the design and the rule go in
+the Open line with what each waits for, not as a menu of methods.
 
 Units of different size are compared on a rate or a relative change, never
 on raw counts.
