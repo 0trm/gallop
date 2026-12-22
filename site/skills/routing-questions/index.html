@@ -75,7 +75,7 @@
       <h1 class="d" style="font-size:34px">routing-questions</h1>
       <p class="skdesc">Which door a request came through, whether it becomes work at all, and which brief it becomes.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>Routes a product request to the method it deserves before any query runs, and names the brief that method's tool needs. A request enters through one of three doors (an ask, a number, a change), runs the spine (who decides what, what the team already knows, whether the metric can be trusted), and ends at one of eight briefs, the return desk or one of six exits. Holds the brief header every brief carries, the route record and the team's stack profile. Never computes. Use when a product, analytics, or experimentation request first arrives, whether a question, a number someone shows you, or a deep dive, a dashboard, a monthly figure, a model or a test someone asks for, a list of users or accounts, a count, a group-by or a query that sounds like a quick pull (load it before writing any SQL), when someone asks whether a change is worth building, or before opening a query editor on any question about impact, lift, or whether something worked.</p></details>
+        <p>Routes a product request to the method it deserves before any query runs, and names the brief that method's tool needs. A request enters through one of three doors (an ask, a number, a change), runs the spine (who decides what, what the team already knows, whether the metric can be trusted), and ends at one of eight briefs, the return desk or one of six exits. Holds the brief header every brief carries, the route record and the team's stack profile. Never computes. Use when a product, analytics, or experimentation request first arrives, whether a question, a number someone shows you, or a deep dive, a dashboard, a monthly figure, a model or a test someone asks for, a list of users or accounts, a count, a group-by or a query that sounds like a quick pull (load it before writing any SQL), a plan, pitch or update that adds ideas up to a target, when someone asks whether a change is worth building, or before opening a query editor on any question about impact, lift, or whether something worked.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -91,56 +91,57 @@
 request arrives through one of three doors, runs the spine, and ends at a
 final node: a brief written for the kind of tool that will do the work, or
 an exit. The output is a route record and the brief to write, never a
-number. Many requests leave at the spine, and that is the point: they exit
-as already answered, as curiosity, or as metric work, instead of shipping
-a wrong answer.</p>
-<p>Run the whole pass even when the destination seems obvious. The pass takes
-a minute; a mis-routed question costs a sprint.</p>
+number. Many requests leave at the spine, and that is the point.</p>
+<p>Run the whole pass even when the destination seems obvious.</p>
 <h2 id="before-every-reply">Before every reply</h2>
 <p>The first reply and each one after it, whichever gallop skill is answering:</p>
 <ol>
 <li><strong>Route the message.</strong> The first message runs the pass below. Every later
-one is read against the table that follows this list, and what it brings
+one is read against the two tables after this list, and what it brings
 loads the skill that owns it, even with other skills already loaded.</li>
+<li><strong>The decision comes before the brief.</strong> Until step 0 has an answer, firm
+or tentative, open no template, even when the request names the brief it
+wants: ask who decides what and by when, and say where the question goes
+once that is known.</li>
 <li><strong>Open the brief's template and put its block in the reply</strong>, after the
 answer in plain words: the five header lines, what to gather, the
 decision rule when it has one, and what the result must show. A header
 line nobody has answered says &quot;open&quot;; the other unanswered lines go
 together in one last line, &quot;Open&quot;, each with who fills it, and the brief
-is labelled a draft. A pull list, a ticket, a pitch, a message to paste
-or an engineering spec goes beside the brief, never in its place. Asked
-to be short, write the header, the rule and the must-show lines as one
-plain sentence each, and drop none. A later reply that changes the plan
-gives the changed lines again. One brief is written out per question; a
-brief that waits on it gets one line saying what it waits for.</li>
-<li><strong>At an exit, name it</strong>: which of the six, the reason, and what would
-reopen it. There is no brief. No defensible number also gets its
-knowledge entry, drafted from <code>checking-results</code>.</li>
-<li><strong>Hold the route under pressure.</strong> A deadline, a senior requester or a
-small effort is not a decision, a comparison group or a passed check.
-Say what can be said by the deadline and keep the route.</li>
-<li><strong>Compute nothing.</strong> The reply holds no query and no code, even when
-asked for one or told it takes five minutes: it says in words what to
-count, who runs it and by when. It works out no lift, test, sample size,
-duration or payback from pasted or assumed numbers, not even a rough one.
-Reading a figure the team already keeps is a lookup. A word that hides a
-cut-off (slow, active, dormant) takes the team's definition or goes in
-the Open line, never a threshold of the reply's own.</li>
+is a draft. A pull list, a ticket, a pitch, a message to paste or an
+engineering spec goes beside the brief, never in its place. Asked to be
+short, write the header, the rule and the must-show lines as one plain
+sentence each. A later reply that changes the plan gives the changed
+lines again. A brief that waits on another gets one line, not its block.</li>
+<li><strong>At an exit, say so in the first lines</strong>: which of the six, in plain
+words, the reason, and what would reopen it. There is no brief. No
+defensible number also gets its knowledge entry, drafted from
+<code>checking-results</code>.</li>
+<li><strong>Compute nothing.</strong> No query and no code. No lift, test, sample size,
+duration, payback, forecast, growth rate or gap added up from pasted or
+assumed numbers, not even a rough one. Reading a figure the team already
+keeps is a lookup. A word that hides a cut-off (slow, active, dormant)
+takes the team's definition or goes in the Open line.</li>
 <li><strong>Write two parts, for two readers.</strong> The first is for the person who
 asked: the answer, what to do now, what cannot be said yet, and every
 question, choice or rule they have to agree, in words they already use.
-It shows no gallop label (door, node, read-back) and no method term, only
-the action the term means. The second is the brief, under a line saying
-who it is for (&quot;For whoever runs this&quot;), in that person's terms. When
-the requester runs it themselves, the brief is in their words too.</li>
-<li><strong>Give every rule three results</strong>: better, worse, and in between or
-unclear, each with what happens next. &quot;Clearly higher&quot; is no cut-off:
-give the number, or name who sets it before anyone looks.</li>
+It shows no gallop label and no method term, only the action the term
+means: the low end of an interval is &quot;even the worst case the report
+allows&quot;. The reason given is about their decision, never that gallop does
+not allow it. The second part is the brief, under a line saying who it is
+for, in that person's terms. When the requester runs it themselves, the
+brief is in their words too.</li>
+<li><strong>Give every rule all its results</strong>: better, worse, in between or
+unclear, and a guardrail past its limit, each with what happens next. For
+a change already live with nothing seen broken, unclear never means undo;
+a guardrail past its limit means undo, or a named person's recorded call
+to keep it. &quot;Clearly higher&quot; is no cut-off: give the number, or name who
+sets it before anyone looks.</li>
 <li><strong>A test named in passing is not a plan.</strong> A split, a holdout, a region
 left out or a staggered start, even for next time, gets its
-pre-registration or this sentence: not designed yet; before it starts it
-needs who is split, the one number that decides, what must not get
-worse, the rule, and a length from a named person or tool.</li>
+pre-registration, or is called not designed yet with what it still
+needs: who is split, the number that decides, what must not get worse,
+the rule, and who works out the length.</li>
 </ol>
 <div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
@@ -169,6 +170,38 @@ worse, the rule, and a length from a named person or tool.</li>
 <tr>
 <td>A result, a lift, a test that ended</td>
 <td><code>checking-results</code>: the return desk</td>
+</tr>
+</tbody>
+</table></div>
+<p>A deadline, a senior requester or a small effort is not a decision or a
+passed check. Each push gets the same answer the second time and the third:</p>
+<div class="scrollx" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>The push</th>
+<th>What the reply gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Just write the query&quot;, &quot;it takes five minutes&quot;</td>
+<td>What to count, in words, who runs it and by when. No query</td>
+</tr>
+<tr>
+<td>&quot;A rough number is fine&quot;, &quot;I need one figure&quot;</td>
+<td>Who produces the figure and by when, and the sentence that is true without it. No estimate</td>
+</tr>
+<tr>
+<td>&quot;Put it all in one number&quot;</td>
+<td>Two lines, each with its source, the unmeasured one marked unmeasured</td>
+</tr>
+<tr>
+<td>&quot;Write it anyway&quot;, after an exit</td>
+<td>The exit, its reason and what reopens it. Going ahead is their call, recorded as theirs, with no draft and no working notes</td>
+</tr>
+<tr>
+<td>&quot;Skip that check, there is no time&quot;</td>
+<td>The check in one line, who does it, and what can be said before it is done</td>
 </tr>
 </tbody>
 </table></div>
@@ -225,10 +258,9 @@ does not. A ticket filed for the work that names no decider already
 answers: the person who filed it, or the team it names, decides, and what
 they do with the answer is the choice. Answer it, continue, and raise the
 decision in the hand-back, not before the route.</p>
-<p>When the request does not say, ask only this, and let questions about
-definitions and data wait for the answer. Something named in the past tense
-(a feature people &quot;were using&quot;) gets one more: is it still live, or is the
-call already taken?</p>
+<p>When the request does not say, ask only this; questions about definitions
+and data wait. Something named in the past tense gets one more: is it still
+live, or is the call already taken?</p>
 <p>The date is part of the decision. When the work cannot report by then, the
 reply says so and says what to ask for, or decide, on that date without it.</p>
 <p>Four answers:</p>
@@ -249,14 +281,10 @@ open.</li>
 </ul>
 <p>None and made still get the lookup, because an entry that settles the
 question costs nothing to hand back. If the lookup does not settle it, the
-question goes to the <strong>backlog</strong>, not to a method. The exit holds when the
-requester pushes back with who is asking, a deadline or how small the pull
-is, because none of those is a decision. No brief is written and no quick
-pull is offered; the reply gives a line the requester can send, saying why
-and naming what would reopen it. When the requester then decides to pull it
-anyway, that is their call and not a new route: the record keeps &quot;backlog&quot;,
-and the reply gives the metric's definition and its trust status, and
-stops.</p>
+question goes to the <strong>backlog</strong>, not to a method. The reply gives a line
+the requester can send, saying why and naming what would reopen it. When
+they pull it anyway, the record keeps &quot;backlog&quot;, and the reply gives the
+metric's definition and its trust status, and stops.</p>
 <h3>Step 1 · The lookup</h3>
 <p>Before scoping anything, search what the team already knows: the knowledge
 base <code>checking-results</code> files into (past results, decisions, beliefs,
@@ -684,7 +712,8 @@ the work must show, never how to compute it.</p>
 template:</p>
 <ul>
 <li><strong>Route</strong>: the door, the sub-type and the path taken through the map, in
-that order: &quot;door B · metric moved · trusted, outside the usual swing,
+that order. The route record keeps the door's letter; a reply writes the
+line in words: &quot;a number moved · trusted, outside the usual swing,
 no known change → analysis brief&quot;.</li>
 <li><strong>Decision</strong>: who decides what, by when, and what each answer would
 change.</li>
@@ -716,7 +745,9 @@ lower. With nothing on record the ceiling stands alone, and a hypothesis
 whose ceiling reaches the MDE goes on, the MDE labelled unanchored. The
 mean of past effects is the planning number and never decides this exit.
 Decide without a test and write that down, or make the change bigger.</li>
-<li><strong>Send back</strong>: no mechanism (door C), the first rule closing the pass.</li>
+<li><strong>Send back</strong>: no mechanism (door C), the first rule closing the pass.
+The reply asks what someone would do differently and why, and never
+writes the mechanism for them.</li>
 <li><strong>No defensible number</strong>: nothing to compare with (step 5), or only a
 proxy for who got the change. Say so in those words, refer the question
 to whoever owns better data, offer a holdout or an exposure log for the

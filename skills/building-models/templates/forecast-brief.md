@@ -8,7 +8,7 @@ to.
 ```text
 FORECAST BRIEF    <the metric, its grain and the horizon, in one line>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
 TRUST             <the metric's status today, and the date it was checked>

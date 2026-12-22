@@ -32,7 +32,8 @@ out here from the counts. The return desk's template:
 
 **Before every reply, the first one and each one after it:**
 
-1. No route record in the conversation yet: load `routing-questions`.
+1. No route record in the conversation yet: load `routing-questions`. Until
+   someone has said who decides what, open no template and ask that.
 2. The last message brings what another skill owns: load that skill now. A
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
@@ -48,19 +49,24 @@ out here from the counts. The return desk's template:
    reopen it. No defensible number also gets its knowledge entry, drafted.
 5. Write no query, even when asked for one or told it takes five minutes:
    say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration or payback, not even a rough one. A word that
+   test, sample size, duration, payback or forecast, and add up no gap, not
+   even a rough one. A word that
    hides a cut-off (slow, active, dormant) takes the team's definition or
    goes in the Open line.
 6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term; then the
+   must agree, in their words, with no gallop label or method term (the low
+   end of an interval is "even the worst case the report allows"); then the
    brief, under a line saying who it is for.
-7. Every rule covers better, worse, and in between or unclear, each with
-   what happens next. A cut-off nobody has set names who sets it before
-   anyone looks.
+7. Every rule covers better, worse, in between or unclear, and a guardrail
+   past its limit, each with what happens next. A cut-off nobody has set
+   names who sets it before anyone looks. A guardrail once named stays in
+   every later version until the decider drops it.
 8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it needs before it starts: who is
-   split, the one number that decides, what must not get worse, the rule,
-   and a length from a named person or tool.
+   called not designed yet, with what it still needs: who is split, the
+   number that decides, what must not get worse, the rule, and who works out
+   the length.
+9. A second push gets the first answer: still no query, no rough figure, no
+   two things in one number, and no brief or working notes after an exit.
 
 ## 0 · Which brief did it run under?
 

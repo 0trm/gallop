@@ -8,7 +8,7 @@ builds or trusts the metric. The header comes from the route record
 ```text
 FLOOR BRIEF       <the metric or event, in the requester's words>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
 TRUST             <the metric's status today, and the date it was checked>

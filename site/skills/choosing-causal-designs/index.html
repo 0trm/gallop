@@ -97,7 +97,8 @@ the estimate must show, because here the assumptions do the work the coin
 flip would have done.</p>
 <p><strong>Before every reply, the first one and each one after it:</strong></p>
 <ol>
-<li>No route record in the conversation yet: load <code>routing-questions</code>.</li>
+<li>No route record in the conversation yet: load <code>routing-questions</code>. Until
+someone has said who decides what, open no template and ask that.</li>
 <li>The last message brings what another skill owns: load that skill now. A
 second figure or a broken event is <code>defining-metrics</code>; something to
 compare an unrandomised change with is <code>choosing-causal-designs</code>; a
@@ -113,19 +114,24 @@ line saying what it waits for.</li>
 reopen it. No defensible number also gets its knowledge entry, drafted.</li>
 <li>Write no query, even when asked for one or told it takes five minutes:
 say in words what to count, who runs it and by when. Work out no lift,
-test, sample size, duration or payback, not even a rough one. A word that
+test, sample size, duration, payback or forecast, and add up no gap, not
+even a rough one. A word that
 hides a cut-off (slow, active, dormant) takes the team's definition or
 goes in the Open line.</li>
 <li>Two parts: first the answer, the next step and whatever the requester
-must agree, in their words, with no gallop label or method term; then the
+must agree, in their words, with no gallop label or method term (the low
+end of an interval is &quot;even the worst case the report allows&quot;); then the
 brief, under a line saying who it is for.</li>
-<li>Every rule covers better, worse, and in between or unclear, each with
-what happens next. A cut-off nobody has set names who sets it before
-anyone looks.</li>
+<li>Every rule covers better, worse, in between or unclear, and a guardrail
+past its limit, each with what happens next. A cut-off nobody has set
+names who sets it before anyone looks. A guardrail once named stays in
+every later version until the decider drops it.</li>
 <li>A split, a holdout or a region left out that the reply only mentions is
-called not designed yet, with what it needs before it starts: who is
-split, the one number that decides, what must not get worse, the rule,
-and a length from a named person or tool.</li>
+called not designed yet, with what it still needs: who is split, the
+number that decides, what must not get worse, the rule, and who works out
+the length.</li>
+<li>A second push gets the first answer: still no query, no rough figure, no
+two things in one number, and no brief or working notes after an exit.</li>
 </ol>
 <p>Rows pasted into the conversation go to the notebook, with who runs the
 estimate and by when.</p>
@@ -153,7 +159,8 @@ requester often knows, and handing the check to the analyst does not
 replace asking. A yes is a floor brief (<code>defining-metrics</code>) beside this
 one, and the window is fixed round the break.</li>
 </ul>
-<p>Until they are answered, the design brief is still what the reply writes,
+<p>A design or a control the requester names is listed as theirs, not chosen.
+Until they are answered, the design brief is still what the reply writes,
 and it says why: the change is already out and nobody was picked at random,
 so splitting users now cannot show what it did, and the comparison has to be
 built from what was recorded. The comparison, the design and the rule go in
@@ -269,13 +276,14 @@ design from the selection table; other shocks in the window; the decision
 rule, the interval that keeps the change and the one that reverts it, fixed
 before any estimate, with an action for every result in between and a
 number for every condition in it (how flat a pre-trend, how far a
-guardrail may move, and a guardrail given a limit stays in the rule until
-the decider drops it); for a planned launch with no flag, the comparison
+guardrail may move); for a planned launch with no flag, the comparison
 chosen before it ships.</p>
 <p><strong>Must show</strong>: the four statements above, plus the effect with its
 interval.</p>
 <p>A rule that releases money or a rollout once the read is <em>reported</em> is no
-rule: it pays out on any answer. Before the read exists, what the requester
+rule: it pays out on any answer, and so is one that releases them after a
+failed check. An unclear read says what happens next, who does it and by
+when; with nothing seen broken it is not a reason to undo the change. Before the read exists, what the requester
 can say is what changed, on what date, and that the effect is not known
 yet; a first number is not given to quote until the checks have run.</p>
 <p><strong>Comes back</strong>: through routing door B, recorded under its own design,
@@ -593,7 +601,7 @@ that will ship to everyone at once. The header comes from the route record
 <code>checking-results</code> holds the result to.</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-text">DESIGN BRIEF      &lt;the change, in one line, and the outcome it is read on&gt;
 
-ROUTE             &lt;door · sub-type · path taken&gt;
+ROUTE             &lt;in words: what came in · what kind it is · why it lands here&gt;
 DECISION          &lt;who decides what, by when; what each answer would change&gt;
 KNOWN             &lt;what the lookup found, linked, or &quot;none found&quot;&gt;
 TRUST             &lt;the outcome metric's status, and the date it was checked&gt;
@@ -607,6 +615,7 @@ GATHERS
   post-window     &lt;the window to read, fixed now, matched to the mechanism's timescale&gt;
   decision rule   if the effect's interval excludes &lt;X&gt;, &lt;keep&gt;; if it excludes &lt;Y&gt;, &lt;revert&gt;; anything between, &lt;named action&gt;; fixed before any estimate
                   every condition has a number: pre-trend within &lt;limit&gt;, each guardrail within &lt;limit&gt;
+                  a guardrail past its limit: &lt;revert&gt;, or &lt;who&gt;'s recorded call to keep it; a failed check: no result, nothing released
   before launch   &lt;for a planned launch with no flag: the comparison chosen before it ships&gt;
 
 MUST SHOW

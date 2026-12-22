@@ -8,7 +8,7 @@ is what `checking-results` holds the validation to.
 ```text
 MODEL BRIEF       <the repeated decision, in one line: who gets what, how often>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
 TRUST             <the outcome's status today, and the date it was checked>

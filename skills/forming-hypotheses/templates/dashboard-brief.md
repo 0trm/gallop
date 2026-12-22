@@ -8,7 +8,7 @@ the must-show list.
 ```text
 DASHBOARD BRIEF   <the recurring number, and the review it serves>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what from it, at what cadence; what a move would change>
 KNOWN             <the dashboards and numbers that exist already, linked, or "none found">
 TRUST             <each metric's status, and the date it was checked>
