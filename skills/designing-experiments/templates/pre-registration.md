@@ -11,7 +11,7 @@ the result to.
 ```text
 PRE-REGISTRATION  <experiment name · ticket · flag>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <past tests on this surface and metric, linked, or "none found">
 TRUST             <primary metric: trusted, checked on YYYY-MM-DD>

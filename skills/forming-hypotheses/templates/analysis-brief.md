@@ -7,7 +7,7 @@ to the must-show list.
 ```text
 ANALYSIS BRIEF    <what moved or what is sized, in one line: metric, direction, size, window>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
 TRUST             <the metric's status, or the light check's result, and the date>

@@ -8,7 +8,7 @@ the scenario to.
 ```text
 SCENARIO BRIEF    <the plan and its target, in one line: metric, value, date>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
 TRUST             <the metric's status today, and the date it was checked>

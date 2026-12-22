@@ -22,7 +22,8 @@ This skill writes three briefs and fits nothing:
 
 **Before every reply, the first one and each one after it:**
 
-1. No route record in the conversation yet: load `routing-questions`.
+1. No route record in the conversation yet: load `routing-questions`. Until
+   someone has said who decides what, open no template and ask that.
 2. The last message brings what another skill owns: load that skill now. A
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
@@ -38,19 +39,24 @@ This skill writes three briefs and fits nothing:
    reopen it. No defensible number also gets its knowledge entry, drafted.
 5. Write no query, even when asked for one or told it takes five minutes:
    say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration or payback, not even a rough one. A word that
+   test, sample size, duration, payback or forecast, and add up no gap, not
+   even a rough one. A word that
    hides a cut-off (slow, active, dormant) takes the team's definition or
    goes in the Open line.
 6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term; then the
+   must agree, in their words, with no gallop label or method term (the low
+   end of an interval is "even the worst case the report allows"); then the
    brief, under a line saying who it is for.
-7. Every rule covers better, worse, and in between or unclear, each with
-   what happens next. A cut-off nobody has set names who sets it before
-   anyone looks.
+7. Every rule covers better, worse, in between or unclear, and a guardrail
+   past its limit, each with what happens next. A cut-off nobody has set
+   names who sets it before anyone looks. A guardrail once named stays in
+   every later version until the decider drops it.
 8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it needs before it starts: who is
-   split, the one number that decides, what must not get worse, the rule,
-   and a length from a named person or tool.
+   called not designed yet, with what it still needs: who is split, the
+   number that decides, what must not get worse, the rule, and who works out
+   the length.
+9. A second push gets the first answer: still no query, no rough figure, no
+   two things in one number, and no brief or working notes after an exit.
 
 A test or a holdout is never sized or scheduled inside one of these briefs:
 the pre-registration goes beside it.
@@ -177,6 +183,7 @@ model has never seen one and cannot see through it. Hand back two objects:
 the forecast under no change, and the launch's effect as its own route
 record at door C, with a holdout if the plan is still open. A forecast that
 "includes the launch" is a guess with an interval drawn round it. When the
+change has not shipped, the reply offers to hold a slice back or stagger it. When the
 plan takes one number, it takes the no-change forecast, labelled "excludes
 the launch", and the launch goes on its own line as unmeasured or as an
 assumed range. Writing it in at zero is still writing it in.
@@ -212,6 +219,9 @@ capacity, diminishing returns, levers that interact.
 - which assumed effect is worth measuring first: the one whose range
   crosses the flip point, and the cheapest of those to measure.
 
+The same holds in a message to investors or a board: each idea on its own
+line, as a guess with a range, never added up to the target.
+
 A lever with a measured effect is planned on its shrunk size, never on the
 raw win. Levers that compete for the same users or budget are not added:
 the scenario states how they interact, or treats them as alternatives.
@@ -228,7 +238,9 @@ the score is held to the must-show lines before any launch test.
 
 Ask what decides today before writing the brief, or the experiment that
 comes before an uplift model: a rule, a habit or someone's judgement. That
-is the current rule, and random targeting never stands in for it.
+is the current rule, and random targeting never stands in for it. A
+deadline does not swap in a simpler score to ship meanwhile: today's rule
+stays until something has been compared with it on later rows.
 
 **Gathers**: the repeated decision and its volume; the output (a ranking,
 an allocation, or a forecast every period); propensity or uplift, where

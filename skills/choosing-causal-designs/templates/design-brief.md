@@ -9,7 +9,7 @@ that will ship to everyone at once. The header comes from the route record
 ```text
 DESIGN BRIEF      <the change, in one line, and the outcome it is read on>
 
-ROUTE             <door · sub-type · path taken>
+ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
 TRUST             <the outcome metric's status, and the date it was checked>
@@ -23,6 +23,7 @@ GATHERS
   post-window     <the window to read, fixed now, matched to the mechanism's timescale>
   decision rule   if the effect's interval excludes <X>, <keep>; if it excludes <Y>, <revert>; anything between, <named action>; fixed before any estimate
                   every condition has a number: pre-trend within <limit>, each guardrail within <limit>
+                  a guardrail past its limit: <revert>, or <who>'s recorded call to keep it; a failed check: no result, nothing released
   before launch   <for a planned launch with no flag: the comparison chosen before it ships>
 
 MUST SHOW
