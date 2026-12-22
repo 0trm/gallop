@@ -1,6 +1,6 @@
 ---
 name: routing-questions
-description: "Routes a product request to the method it deserves before any query runs, and names the brief that method's tool needs. A request enters through one of three doors (an ask, a number, a change), runs the spine (who decides what, what the team already knows, whether the metric can be trusted), and ends at one of eight briefs, the return desk or one of six exits. Holds the brief header every brief carries, the route record and the team's stack profile. Never computes. Use when a product, analytics, or experimentation request first arrives, whether a question, a number someone shows you, or a deep dive, a dashboard, a monthly figure, a model or a test someone asks for, when someone asks whether a change is worth building, or before opening a query editor on any question about impact, lift, or whether something worked."
+description: "Routes a product request to the method it deserves before any query runs, and names the brief that method's tool needs. A request enters through one of three doors (an ask, a number, a change), runs the spine (who decides what, what the team already knows, whether the metric can be trusted), and ends at one of eight briefs, the return desk or one of six exits. Holds the brief header every brief carries, the route record and the team's stack profile. Never computes. Use when a product, analytics, or experimentation request first arrives, whether a question, a number someone shows you, or a deep dive, a dashboard, a monthly figure, a model or a test someone asks for, a list of users or accounts, a count, a group-by or a query that sounds like a quick pull (load it before writing any SQL), when someone asks whether a change is worth building, or before opening a query editor on any question about impact, lift, or whether something worked."
 ---
 
 # Routing questions
@@ -25,27 +25,43 @@ The first reply and each one after it, whichever gallop skill is answering:
    loads the skill that owns it, even with other skills already loaded.
 2. **Open the brief's template and put its block in the reply**, after the
    answer in plain words: the five header lines, what to gather, the
-   decision rule when it has one, and what the result must show. A line
-   nobody has answered says "open" and who fills it, and a brief with an
-   open line is labelled a draft. A pull list, a ticket, a pitch or an
-   engineering spec goes beside the brief, never in its place. Asked to be
-   short, or told to skip the brief, write the header, the rule and the
-   must-show lines as one plain sentence each, and drop none. A later reply
-   that changes the plan gives the changed lines again.
+   decision rule when it has one, and what the result must show. A header
+   line nobody has answered says "open"; the other unanswered lines go
+   together in one last line, "Open", each with who fills it, and the brief
+   is labelled a draft. A pull list, a ticket, a pitch, a message to paste
+   or an engineering spec goes beside the brief, never in its place. Asked
+   to be short, write the header, the rule and the must-show lines as one
+   plain sentence each, and drop none. A later reply that changes the plan
+   gives the changed lines again. One brief is written out per question; a
+   brief that waits on it gets one line saying what it waits for.
 3. **At an exit, name it**: which of the six, the reason, and what would
-   reopen it. There is no brief.
+   reopen it. There is no brief. No defensible number also gets its
+   knowledge entry, drafted from `checking-results`.
 4. **Hold the route under pressure.** A deadline, a senior requester or a
    small effort is not a decision, a comparison group or a passed check.
    Say what can be said by the deadline and keep the route.
-5. **Compute nothing.** The reply holds no query and no code, and works out
-   no lift, test, sample size or duration from pasted or assumed numbers. It
-   names the number, who or what produces it, and when it is needed. Reading
-   a figure the team already keeps is a lookup.
-6. **Use the requester's words.** gallop's own labels (door, stage, node,
-   read-back) are explained in a few words the first time a reply shows
-   them, to an analyst too. To anyone else a method term is given as the
-   action it means, and a step only an engineer can take is addressed to the
-   engineer.
+5. **Compute nothing.** The reply holds no query and no code, even when
+   asked for one or told it takes five minutes: it says in words what to
+   count, who runs it and by when. It works out no lift, test, sample size,
+   duration or payback from pasted or assumed numbers, not even a rough one.
+   Reading a figure the team already keeps is a lookup. A word that hides a
+   cut-off (slow, active, dormant) takes the team's definition or goes in
+   the Open line, never a threshold of the reply's own.
+6. **Write two parts, for two readers.** The first is for the person who
+   asked: the answer, what to do now, what cannot be said yet, and every
+   question, choice or rule they have to agree, in words they already use.
+   It shows no gallop label (door, node, read-back) and no method term, only
+   the action the term means. The second is the brief, under a line saying
+   who it is for ("For whoever runs this"), in that person's terms. When
+   the requester runs it themselves, the brief is in their words too.
+7. **Give every rule three results**: better, worse, and in between or
+   unclear, each with what happens next. "Clearly higher" is no cut-off:
+   give the number, or name who sets it before anyone looks.
+8. **A test named in passing is not a plan.** A split, a holdout, a region
+   left out or a staggered start, even for next time, gets its
+   pre-registration or this sentence: not designed yet; before it starts it
+   needs who is split, the one number that decides, what must not get
+   worse, the rule, and a length from a named person or tool.
 
 | A later message brings | Load before answering, and write |
 |---|---|
@@ -89,6 +105,11 @@ does not. A ticket filed for the work that names no decider already
 answers: the person who filed it, or the team it names, decides, and what
 they do with the answer is the choice. Answer it, continue, and raise the
 decision in the hand-back, not before the route.
+
+When the request does not say, ask only this, and let questions about
+definitions and data wait for the answer. Something named in the past tense
+(a feature people "were using") gets one more: is it still live, or is the
+call already taken?
 
 The date is part of the decision. When the work cannot report by then, the
 reply says so and says what to ask for, or decide, on that date without it.
@@ -177,7 +198,8 @@ a wrong definition without ever raising an error. Do not run the analysis
 The floor brief is its own brief with its own owner, written in the same
 reply even when another brief was asked for. A to-do line inside the other
 brief ("agree the definition") is not one. The brief that waits on it is
-marked parked, and the floor brief is the requester's first next step.
+one line, its kind and what unparks it, and the floor brief is the
+requester's first next step.
 
 **With no registry, the check runs light.** A team that keeps no metric
 registry, often a team of one, would stop every routine question at the
@@ -392,7 +414,9 @@ analysis whose result goes nowhere is the loop staying open.
 ## The six exits
 
 An exit is a final node with no brief. Each is written on the route record
-with its reason, and stated to the requester plainly.
+with its reason, and stated to the requester plainly. The record states
+only what has happened: a call reads "pending: <who>" until that person
+makes it, and nothing is written as agreed or withdrawn for them.
 
 - **Backlog**: nobody decides anything differently on the answer, or the
   decision is already made (step 0).
@@ -456,7 +480,8 @@ exit send back.
 **No exposure log, no effect.** If nothing records who actually
 experienced the change, no method downstream can recover the number. A
 proxy for who was exposed (support tickets, a list someone reconstructs
-from memory, the accounts that "look like" the ones picked) is no exposure
+from memory, the accounts that "look like" the ones picked, a list of who
+is meant to get it, a check today of who has it) is no exposure
 log: before a launch, a floor brief logs exposure first; after one, the
 exit is no defensible number. A change that reached everyone on a known
 date has its record in that date. The first rule kills the questions that

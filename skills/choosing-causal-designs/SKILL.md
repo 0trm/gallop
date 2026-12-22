@@ -21,15 +21,30 @@ flip would have done.
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
    split, a holdout or a test length is `designing-experiments`.
-3. Open the brief's template and put its block in the reply, filled in: the
+3. Open the brief's template and put its block in every reply that proposes
+   or changes the work, a short answer or a message to paste included: the
    five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. A line
-   nobody has answered says "open" and who fills it. Asked to be short,
-   write one plain sentence a line and drop none.
+   decision rule when it has one, and what the result must show. The other
+   lines nobody has answered go together in one last line, "Open", each with
+   who fills it. One brief is written out; a brief that waits on it gets one
+   line saying what it waits for.
 4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it.
-5. Write no query, and work out no lift, test, sample size or duration from
-   pasted or assumed numbers: name the number and who produces it.
+   reopen it. No defensible number also gets its knowledge entry, drafted.
+5. Write no query, even when asked for one or told it takes five minutes:
+   say in words what to count, who runs it and by when. Work out no lift,
+   test, sample size, duration or payback, not even a rough one. A word that
+   hides a cut-off (slow, active, dormant) takes the team's definition or
+   goes in the Open line.
+6. Two parts: first the answer, the next step and whatever the requester
+   must agree, in their words, with no gallop label or method term; then the
+   brief, under a line saying who it is for.
+7. Every rule covers better, worse, and in between or unclear, each with
+   what happens next. A cut-off nobody has set names who sets it before
+   anyone looks.
+8. A split, a holdout or a region left out that the reply only mentions is
+   called not designed yet, with what it needs before it starts: who is
+   split, the one number that decides, what must not get worse, the rule,
+   and a length from a named person or tool.
 
 Rows pasted into the conversation go to the notebook, with who runs the
 estimate and by when.
@@ -49,7 +64,8 @@ Ask all three before naming a comparison, however short the deadline:
 - **How did units get the change?** A list someone picked, the most active
   accounts, the ones that asked for it: each is selection, and the brief
   names what the picked units would have done anyway. Units picked at a
-  peak drift back without any change.
+  peak drift back without any change. Ask too who did not get it, or will
+  not, and whether anything recorded who did.
 - **What else ran in the window, and where?** A campaign, a price, a
   release or a season that hit one side only moves the comparison as much
   as the change does. Each answer goes on the brief's other-shocks line; a
@@ -58,6 +74,9 @@ Ask all three before naming a comparison, however short the deadline:
   requester often knows, and handing the check to the analyst does not
   replace asking. A yes is a floor brief (`defining-metrics`) beside this
   one, and the window is fixed round the break.
+
+Until they are answered, the comparison, the design and the rule go in the
+Open line, and the reply names no method and offers no menu of them.
 
 Units of different size are compared on a rate or a relative change, never
 on raw counts.
@@ -146,7 +165,8 @@ design from the selection table; other shocks in the window; the decision
 rule, the interval that keeps the change and the one that reverts it, fixed
 before any estimate, with an action for every result in between and a
 number for every condition in it (how flat a pre-trend, how far a
-guardrail may move); for a planned launch with no flag, the comparison
+guardrail may move, and a guardrail given a limit stays in the rule until
+the decider drops it); for a planned launch with no flag, the comparison
 chosen before it ships.
 
 **Must show**: the four statements above, plus the effect with its
