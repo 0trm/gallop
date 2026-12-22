@@ -27,15 +27,30 @@ This skill writes three briefs and fits nothing:
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
    split, a holdout or a test length is `designing-experiments`.
-3. Open the brief's template and put its block in the reply, filled in: the
+3. Open the brief's template and put its block in every reply that proposes
+   or changes the work, a short answer or a message to paste included: the
    five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. A line
-   nobody has answered says "open" and who fills it. Asked to be short,
-   write one plain sentence a line and drop none.
+   decision rule when it has one, and what the result must show. The other
+   lines nobody has answered go together in one last line, "Open", each with
+   who fills it. One brief is written out; a brief that waits on it gets one
+   line saying what it waits for.
 4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it.
-5. Write no query, and work out no lift, test, sample size or duration from
-   pasted or assumed numbers: name the number and who produces it.
+   reopen it. No defensible number also gets its knowledge entry, drafted.
+5. Write no query, even when asked for one or told it takes five minutes:
+   say in words what to count, who runs it and by when. Work out no lift,
+   test, sample size, duration or payback, not even a rough one. A word that
+   hides a cut-off (slow, active, dormant) takes the team's definition or
+   goes in the Open line.
+6. Two parts: first the answer, the next step and whatever the requester
+   must agree, in their words, with no gallop label or method term; then the
+   brief, under a line saying who it is for.
+7. Every rule covers better, worse, and in between or unclear, each with
+   what happens next. A cut-off nobody has set names who sets it before
+   anyone looks.
+8. A split, a holdout or a region left out that the reply only mentions is
+   called not designed yet, with what it needs before it starts: who is
+   split, the one number that decides, what must not get worse, the rule,
+   and a length from a named person or tool.
 
 A test or a holdout is never sized or scheduled inside one of these briefs:
 the pre-registration goes beside it.

@@ -24,15 +24,30 @@ This skill writes two briefs and runs neither: the **analysis brief**,
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
    split, a holdout or a test length is `designing-experiments`.
-3. Open the brief's template and put its block in the reply, filled in: the
+3. Open the brief's template and put its block in every reply that proposes
+   or changes the work, a short answer or a message to paste included: the
    five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. A line
-   nobody has answered says "open" and who fills it. Asked to be short,
-   write one plain sentence a line and drop none.
+   decision rule when it has one, and what the result must show. The other
+   lines nobody has answered go together in one last line, "Open", each with
+   who fills it. One brief is written out; a brief that waits on it gets one
+   line saying what it waits for.
 4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it.
-5. Write no query, and work out no lift, test, sample size or duration from
-   pasted or assumed numbers: name the number and who produces it.
+   reopen it. No defensible number also gets its knowledge entry, drafted.
+5. Write no query, even when asked for one or told it takes five minutes:
+   say in words what to count, who runs it and by when. Work out no lift,
+   test, sample size, duration or payback, not even a rough one. A word that
+   hides a cut-off (slow, active, dormant) takes the team's definition or
+   goes in the Open line.
+6. Two parts: first the answer, the next step and whatever the requester
+   must agree, in their words, with no gallop label or method term; then the
+   brief, under a line saying who it is for.
+7. Every rule covers better, worse, and in between or unclear, each with
+   what happens next. A cut-off nobody has set names who sets it before
+   anyone looks.
+8. A split, a holdout or a region left out that the reply only mentions is
+   called not designed yet, with what it needs before it starts: who is
+   split, the one number that decides, what must not get worse, the rule,
+   and a length from a named person or tool.
 
 ## Which brief, or none
 
@@ -79,7 +94,14 @@ period a year ago, the trend, the season, never just last week), beside the
 usual swing: the metric's week-to-week standard deviation over the last
 year. Both are gathered before the analysis starts, so the noise verdict is
 not made after looking. A move inside the usual swing is the exit noise:
-say so and stop.
+say so and stop. When nobody has given the usual swing, the first reply
+asks for it, for the total and for any segment the requester named, and
+offers no cause and no reading of a segment until it is known.
+
+A change that shipped on the same date is a suspect, not a cause. With
+nothing seen broken, the reply advises no rollback, however cheap one is:
+it says what would show a fault, and a switch-off the requester chooses is
+recorded as their call.
 
 ## 2 · Mix, or rate
 

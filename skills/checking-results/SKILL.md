@@ -37,22 +37,39 @@ out here from the counts. The return desk's template:
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
    split, a holdout or a test length is `designing-experiments`.
-3. Open the brief's template and put its block in the reply, filled in: the
+3. Open the brief's template and put its block in every reply that proposes
+   or changes the work, a short answer or a message to paste included: the
    five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. A line
-   nobody has answered says "open" and who fills it. Asked to be short,
-   write one plain sentence a line and drop none.
+   decision rule when it has one, and what the result must show. The other
+   lines nobody has answered go together in one last line, "Open", each with
+   who fills it. One brief is written out; a brief that waits on it gets one
+   line saying what it waits for.
 4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it.
-5. Write no query, and work out no lift, test, sample size or duration from
-   pasted or assumed numbers: name the number and who produces it.
+   reopen it. No defensible number also gets its knowledge entry, drafted.
+5. Write no query, even when asked for one or told it takes five minutes:
+   say in words what to count, who runs it and by when. Work out no lift,
+   test, sample size, duration or payback, not even a rough one. A word that
+   hides a cut-off (slow, active, dormant) takes the team's definition or
+   goes in the Open line.
+6. Two parts: first the answer, the next step and whatever the requester
+   must agree, in their words, with no gallop label or method term; then the
+   brief, under a line saying who it is for.
+7. Every rule covers better, worse, and in between or unclear, each with
+   what happens next. A cut-off nobody has set names who sets it before
+   anyone looks.
+8. A split, a holdout or a region left out that the reply only mentions is
+   called not designed yet, with what it needs before it starts: who is
+   split, the one number that decides, what must not get worse, the rule,
+   and a length from a named person or tool.
 
 ## 0 · Which brief did it run under?
 
 Find the brief on the route record and, for a pre-registration or a design
 brief, its decision rule, verbatim. The rule is read first and the result
 last: reading the number before the rule is how the rule gets reinterpreted
-to fit it. Write the filing's skeleton before looking at the result.
+to fit it. Write the filing's skeleton before looking at the result. When
+only part of the plan arrives, ask for its guardrail limits and its
+registered segment, and keep both open until they come.
 
 - **A pre-registration**: steps 1 to 5, in order.
 - **Any other brief**: step 6, against that brief's must-show lines.
@@ -60,7 +77,8 @@ to fit it. Write the filing's skeleton before looking at the result.
   pre-registration would have required. Every check weakens without a
   commitment made before the data: a test with no registered segment has no
   segment to read, and an effect with no decision rule decides nothing, so
-  it is salvaged at best.
+  it is salvaged at best. Before any verdict, ask whether a rule or a length
+  was written first, and whether anyone looked before the end.
 - **No brief, anything else**: not read here, as above.
 
 ## 1 · The trust gate, before any effect
@@ -171,6 +189,8 @@ The past effects come from the prior store when the team keeps one, or
 from the prior records at the foot of the knowledge entries for this
 metric. With fewer than three comparable past effects in the same unit,
 the result is labelled unshrunk, and the raw number is never the forecast.
+A sentence written for someone to quote or plan from carries that label in
+plain words: likely overstated, not a forecast.
 
 ## 6 · The other briefs
 
@@ -198,7 +218,9 @@ lever's effect.
 
 One of four, stated plainly. A pre-registration and a design brief carry a
 decision rule, stated beside the verdict. No other brief has one: its
-result passes, with every must-show line met, or is no result.
+result passes, with every must-show line met, or is no result. The reply
+that states a verdict also drafts what is filed, after the lines the
+requester asked for.
 
 - **Passes and clears the rule** → the decision the rule names; file it.
 - **Passes and misses the rule** → kill or iterate; file it. Nulls are

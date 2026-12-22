@@ -18,15 +18,30 @@ computes; this skill computes nothing. No pre-registration, no flag.
    second figure or a broken event is `defining-metrics`; something to
    compare an unrandomised change with is `choosing-causal-designs`; a
    split, a holdout or a test length is `designing-experiments`.
-3. Open the brief's template and put its block in the reply, filled in: the
+3. Open the brief's template and put its block in every reply that proposes
+   or changes the work, a short answer or a message to paste included: the
    five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. A line
-   nobody has answered says "open" and who fills it. Asked to be short,
-   write one plain sentence a line and drop none.
+   decision rule when it has one, and what the result must show. The other
+   lines nobody has answered go together in one last line, "Open", each with
+   who fills it. One brief is written out; a brief that waits on it gets one
+   line saying what it waits for.
 4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it.
-5. Write no query, and work out no lift, test, sample size or duration from
-   pasted or assumed numbers: name the number and who produces it.
+   reopen it. No defensible number also gets its knowledge entry, drafted.
+5. Write no query, even when asked for one or told it takes five minutes:
+   say in words what to count, who runs it and by when. Work out no lift,
+   test, sample size, duration or payback, not even a rough one. A word that
+   hides a cut-off (slow, active, dormant) takes the team's definition or
+   goes in the Open line.
+6. Two parts: first the answer, the next step and whatever the requester
+   must agree, in their words, with no gallop label or method term; then the
+   brief, under a line saying who it is for.
+7. Every rule covers better, worse, and in between or unclear, each with
+   what happens next. A cut-off nobody has set names who sets it before
+   anyone looks.
+8. A split, a holdout or a region left out that the reply only mentions is
+   called not designed yet, with what it needs before it starts: who is
+   split, the one number that decides, what must not get worse, the rule,
+   and a length from a named person or tool.
 
 Until every line of the pre-registration is filled, the reply calls the
 test "not designed yet". An engineering spec is written from it, never
@@ -64,7 +79,8 @@ one unit changes another unit's experience. The full decision guides are
   design before the decision date. When they cannot, the reply says the
   test cannot support the decision by then and offers a later date or a
   decision without it. A user split is not the fallback for a named
-  shared resource.
+  shared resource, and a small or cosmetic change does not lift this: a win
+  on a user split cannot tell a gain from a transfer between users.
 - One live test per surface, in its own layer. Splitting the same scarce
   audience across concurrent tests buys the same answers with wider
   intervals plus an interaction risk nobody will notice.
@@ -85,7 +101,8 @@ may know: eligible units per week, the base rate, the take-up when only
 some will act, and any figure the platform already reports. The reply
 states no MDE, duration, split or volume built on an assumed rate, spread
 or correlation, and gives no table of them. The line stays open, with who
-runs the power calculation, and so does the verdict.
+runs the power calculation, and so does the verdict. The days left before
+the decision are a limit on the test, not its length.
 
 Honest priors are humbling: most experiments move nothing, so the prior
 mean is roughly zero and typical true effects are a fraction of what gets
@@ -145,7 +162,9 @@ because the test looks exactly like a test that ran.
 
 Written on the ticket before traffic starts, in the form: *if the interval
 excludes X, we ship; otherwise we do not.* X is a number the decider
-confirmed. That form is for the platform. The decider reads the same rule
+confirmed: ask them first, in product words, how much better or worse it
+has to get for them to choose each way, and offer a break-even against the
+cost only when they cannot say. That form is for the platform. The decider reads the same rule
 first, with no method word in it and the number filled in: "keep it if the
 report's low estimate is still above 2 points; otherwise take it out", with
 who or what produces that report. A message the decider will paste or
