@@ -87,9 +87,19 @@ no guardrail reading and no rate recomputed from the arms, because each
 compares the same broken arms. Turning the variant off meanwhile is a
 precaution, not a reading. More days do not repair the run, and a run
 stopped on an early look is not topped up: fix the cause and run the full
-horizon again. One cause leaves the assignment sound, an expected ratio
-nobody updated after the ramp changed: correct the expectation and read the
-gate again from the start.
+horizon again.
+
+Two causes leave the assignment sound, and only these are not a rerun:
+
+- **An expected ratio nobody updated** after the ramp changed: correct the
+  expectation and read the gate again from the start.
+- **A loss in the reporting alone**: units were assigned as intended and
+  dropped out of the count afterwards. The platform may rebuild the result
+  over every unit assigned, once the assignment log itself passes the ratio
+  test; the conditions are in [reference/trust-gate.md](reference/trust-gate.md).
+  Until the rebuilt result returns, the verdict stays "no result". It is
+  then read from the start of this step, under the licence the run already
+  had: a run stopped on an early look is still salvaged at best.
 
 ## 2 · Guardrails before the primary
 
@@ -194,9 +204,10 @@ result passes, with every must-show line met, or is no result.
 - **Passes and misses the rule** → kill or iterate; file it. Nulls are
   filed with the same care as wins.
 - **No result** → the trust gate failed, or the output cannot meet a
-  must-show line. Back to its brief: diagnose, fix, rerun. Filed too: a
-  broken test is a lesson about the pipeline. Its knowledge entry is drafted
-  in the same reply, with the counts per arm and the cause marked open.
+  must-show line. Back to its brief: diagnose, fix, rerun, or rebuild in
+  the one case step 1 allows. Filed too: a broken test is a lesson about the
+  pipeline. Its knowledge entry is drafted in the same reply, with the
+  counts per arm and the cause marked open.
 - **Salvaged** (peeked without licence, diluted exposure) → a labelled,
   weaker number with its caveat in the same sentence, and a note that the
   next design fixes the licence.

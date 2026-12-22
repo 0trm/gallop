@@ -17,7 +17,7 @@ the test is broken, with high confidence.
 entered) one arm non-randomly. The remaining populations differ in
 whatever made those units leave, which is usually correlated with the
 outcome. Reweighting cannot recover a comparison that randomisation no
-longer underwrites.
+longer underwrites, and trimming the larger arm to match cannot either.
 
 **The cause taxonomy** (Fabijan et al.), worked in order, stopping at the
 first that fits:
@@ -29,12 +29,32 @@ first that fits:
 3. **Logging**: telemetry differs by variant; a slower page fires fewer
    beacons.
 4. **Experiment definition**: the ramp changed mid-flight and the expected
-   ratio was not updated. The one benign cause: fix the expectation, not
-   the test.
+   ratio was not updated. The benign cause: fix the expectation, not the
+   test.
 5. **Triggering**: the trigger condition is itself affected by treatment.
 6. **Interference**: units move between variants or share state.
 7. **Filtering**: a bot or outlier filter removes units at different rates
    by variant.
+
+**When a rebuild replaces the rerun.** Causes 3 and 7 can lose units from
+the report without touching who was assigned what. The groups are then
+still the ones randomisation made, and only the count of them is wrong. The
+result may be rebuilt when all four hold, each one shown by the platform
+and none supposed:
+
+- the assignment log is complete, and passes the ratio test at the intended
+  split on its own;
+- every unit is counted in the arm it was first given, and none was served
+  both;
+- the rebuild covers every unit assigned, not only the ones the report
+  kept;
+- the outcomes and the guardrails come from a source the loss did not
+  touch.
+
+One that fails, or that nobody can show, makes it a rerun. The rebuilt
+result is a new result: the gate, the guardrails and the effect are read
+again from the start. A run still going finishes its planned horizon; a run
+already stopped gets no added days.
 
 The check belongs to every day of the run, not only the end: a mismatch
 caught on day two costs two days; caught at read time it costs the whole
