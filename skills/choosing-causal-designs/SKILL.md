@@ -18,10 +18,11 @@ flip would have done.
 
 1. No route record in the conversation yet: load `routing-questions`. Until
    someone has said who decides what, open no template and ask that.
-2. The last message brings what another skill owns: load that skill now. A
-   second figure or a broken event is `defining-metrics`; something to
-   compare an unrandomised change with is `choosing-causal-designs`; a
-   split, a holdout or a test length is `designing-experiments`.
+2. After the first message, open
+   `../routing-questions/reference/later-messages.md` from this skill's folder
+   before every answer, whatever the message says and even when it was
+   opened before. It names the skill to load for what the message brings,
+   and what a push gets: a route changes on a new fact, never on a push.
 3. Open the brief's template and put its block in every reply that proposes
    or changes the work, a short answer or a message to paste included: the
    five header lines (Route, Decision, Known, Trust, Read-back), the
@@ -49,8 +50,6 @@ flip would have done.
    called not designed yet, with what it still needs: who is split, the
    number that decides, what must not get worse, the rule, and who works out
    the length.
-9. A second push gets the first answer: still no query, no rough figure, no
-   two things in one number, and no brief or working notes after an exit.
 
 Rows pasted into the conversation go to the notebook, with who runs the
 estimate and by when.

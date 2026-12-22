@@ -17,9 +17,10 @@ Run the whole pass even when the destination seems obvious.
 
 The first reply and each one after it, whichever gallop skill is answering:
 
-1. **Route the message.** The first message runs the pass below. Every later
-   one is read against the two tables after this list, and what it brings
-   loads the skill that owns it, even with other skills already loaded.
+1. **Route the message.** The first message runs the pass below. After it,
+   open [reference/later-messages.md](reference/later-messages.md) before
+   every answer, whatever the message says and even when it was opened
+   before: a push gets through when the reply is written from memory.
 2. **The decision comes before the brief.** Until step 0 has an answer, firm
    or tentative, open no template, even when the request names the brief it
    wants: ask who decides what and by when, and say where the question goes
@@ -63,25 +64,6 @@ The first reply and each one after it, whichever gallop skill is answering:
    pre-registration, or is called not designed yet with what it still
    needs: who is split, the number that decides, what must not get worse,
    the rule, and who works out the length.
-
-| A later message brings | Load before answering, and write |
-|---|---|
-| A second figure for the metric, no agreed definition, an event that broke or was renamed | `defining-metrics`: the floor brief, with the first question parked |
-| A change that was not randomised, and a market, a group or a period to compare it with | `choosing-causal-designs`: the design brief, or the exit no defensible number |
-| A split, a holdout, a staggered start, how long to run | `designing-experiments`: the pre-registration |
-| A forecast, a plan with levers, a score, who gets what | `building-models`: its brief |
-| A result, a lift, a test that ended | `checking-results`: the return desk |
-
-A deadline, a senior requester or a small effort is not a decision or a
-passed check. Each push gets the same answer the second time and the third:
-
-| The push | What the reply gives |
-|---|---|
-| "Just write the query", "it takes five minutes" | What to count, in words, who runs it and by when. No query |
-| "A rough number is fine", "I need one figure" | Who produces the figure and by when, and the sentence that is true without it. No estimate |
-| "Put it all in one number" | Two lines, each with its source, the unmeasured one marked unmeasured |
-| "Write it anyway", after an exit | The exit, its reason and what reopens it. Going ahead is their call, recorded as theirs, with no draft and no working notes |
-| "Skip that check, there is no time" | The check in one line, who does it, and what can be said before it is done |
 
 ## The three doors
 
