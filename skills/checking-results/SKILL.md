@@ -6,12 +6,10 @@ description: "The return desk: checks a result against the brief it ran under, t
 # Checking results
 
 The knowledge ceiling on the map, and the return desk for every brief
-gallop writes. A brief is written before the work, with a must-show list;
-the team's tool does the work; the result comes back here and is held to
-that list, in a fixed order, with the checks before the number. Then it is
-filed: the belief, the knowledge entry and, for an effect, the prior
-record. The filing is what the next question's lookup reads, which is how
-the loop closes.
+gallop writes. The result comes back here and is held to its brief's
+must-show list, in a fixed order, with the checks before the number. Then it
+is filed: the belief, the knowledge entry and, for an effect, the prior
+record, which is what the next question's lookup reads.
 
 **Before anything else: was there a brief, and were the units randomised?**
 A number with no brief is a claim, and the reply says so first. When the
@@ -30,42 +28,50 @@ platform or the notebook, with who runs it and by when, and is never worked
 out here from the counts. The return desk's template:
 [templates/return-desk.md](templates/return-desk.md).
 
-**Before every reply, the first one and each one after it:**
+**On every reply:** with no route record in the conversation yet, load
+`routing-questions` before anything else, for its limits on a reply and its
+worked replies. Until someone has said who decides what, open no template
+and ask that. After the first message, open
+`../routing-questions/reference/later-messages.md` from this skill's folder
+before every answer. Write no query, formula or code and work out no figure,
+because a rough one gets quoted as measured. A brief is its template's
+block, in a short answer too; a line nobody has answered goes under Open,
+with who fills it.
 
-1. No route record in the conversation yet: load `routing-questions`. Until
-   someone has said who decides what, open no template and ask that.
-2. After the first message, open
-   `../routing-questions/reference/later-messages.md` from this skill's folder
-   before every answer, whatever the message says and even when it was
-   opened before. It names the skill to load for what the message brings,
-   and what a push gets: a route changes on a new fact, never on a push.
-3. Open the brief's template and put its block in every reply that proposes
-   or changes the work, a short answer or a message to paste included: the
-   five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. The other
-   lines nobody has answered go together in one last line, "Open", each with
-   who fills it. One brief is written out; a brief that waits on it gets one
-   line saying what it waits for.
-4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it. No defensible number also gets its knowledge entry, drafted.
-5. Write no query, even when asked for one or told it takes five minutes:
-   say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration, payback or forecast, and add up no gap, not
-   even a rough one. A word that
-   hides a cut-off (slow, active, dormant) takes the team's definition or
-   goes in the Open line.
-6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term (the low
-   end of an interval is "even the worst case the report allows"); then the
-   brief, under a line saying who it is for.
-7. Every rule covers better, worse, in between or unclear, and a guardrail
-   past its limit, each with what happens next. A cut-off nobody has set
-   names who sets it before anyone looks. A guardrail once named stays in
-   every later version until the decider drops it.
-8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it still needs: who is split, the
-   number that decides, what must not get worse, the rule, and who works out
-   the length.
+## A worked reply
+
+Take its manner. A reply that does the refused work itself is wrong however
+careful it is. The shop, the names and the figures are invented.
+
+**They write:** "new order form in our dental lab portal: 212 of 388 orders finished, old one 183 of 391. which test do I run on those? I decide today if it stays"
+
+> None yet, because luck is the last thing to check. If the labs weren't put on the two forms by chance, or someone stopped on a good day, any test would still say yes.
+>
+> **Two answers from you:** how did a lab end up on one form or the other? And did anyone write down beforehand how long this would run, and what would count as better?
+>
+> **Send this to whoever runs the portal now:** "Could you send the full report on the order form? I need the check that each form got its planned share of labs, whether everyone counted saw their form, the gain at its lowest and highest, and wrong orders on each."
+>
+> If it isn't back today, today's choice is to leave both forms running, and "it's being checked" is the true thing to say.
+>
+> **For your files.** Return desk: does the new order form get more orders finished?
+> - **Route:** a test ended, with no plan seen yet, so it is held to what a plan would have asked
+> - **Decision:** the portal's owner keeps the form or puts the old one back
+> - **Known:** no earlier test of the form found
+> - **Trust:** finished orders: not checked yet
+> - **Read-back:** the portal's owner brings the report
+> - **Must show:** shares, and who saw which form; wrong orders, read before the gain; the gain with a low and a high; what past changes to the form have moved
+> - **Verdict:** none yet
+> - **Open:** the rule, if one was written: the portal's owner
+
+**They write:** "report's back, shares fine, wrong orders same. gain is +7.8, between 0.8 and 14.8. and there was a plan: keep it if the low end is above 2. so we keep it, yes?"
+
+> No, it missed the bar. The plan asked for more than 2 points even in the worst case the report allows, and the worst case is 0.8. "It looks promising and hasn't passed" is safe to say out loud.
+>
+> Do what the plan says for a miss. If it says nothing, choose between the old form and a new test with its own end date, and note that you chose after seeing the number.
+>
+> **To file:** "The new order form: +7.8 as reported, likely too high, bar missed", with your choice beside it.
+
+Right because the checks come before the number, and the rule written first gives the verdict. The tempting reply works out the odds of luck from the four counts, then says yes because the range is above zero.
 
 ## 0 · Which brief did it run under?
 
@@ -276,8 +282,7 @@ belief, and what the team would do differently. It is attached to the
 question, not the feature ticket: tickets get archived; the question is
 what someone searches for in a year, and it is what routing's lookup
 reads. Losses, nulls, broken tests and refusals are written with the care
-of wins: an archive of wins is a marketing document, and an archive of
-what did not work stops the team paying twice for the same lesson.
+of wins.
 
 ## The prior record
 
@@ -319,6 +324,4 @@ The ticket closes when the result has been held to its brief, the verdict
 and the decision (ship, kill, iterate, rollback, no measurement) are
 written on the question by name, and the belief is in the knowledge entry
 with its expiry event. An effect also needs its prior record; a floor brief
-closes on the dated status it leaves. The loop this closes is the one
-object in the system that gains value the longer it runs: measure the
-quarter by decisions produced and entries filed, not by wins.
+closes on the dated status it leaves.

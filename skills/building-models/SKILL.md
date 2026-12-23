@@ -20,50 +20,62 @@ This skill writes three briefs and fits nothing:
 - the **model brief**, for its ML platform, or for bluML:
   [templates/model-brief.md](templates/model-brief.md).
 
-**Before every reply, the first one and each one after it:**
-
-1. No route record in the conversation yet: load `routing-questions`. Until
-   someone has said who decides what, open no template and ask that.
-2. After the first message, open
-   `../routing-questions/reference/later-messages.md` from this skill's folder
-   before every answer, whatever the message says and even when it was
-   opened before. It names the skill to load for what the message brings,
-   and what a push gets: a route changes on a new fact, never on a push.
-3. Open the brief's template and put its block in every reply that proposes
-   or changes the work, a short answer or a message to paste included: the
-   five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. The other
-   lines nobody has answered go together in one last line, "Open", each with
-   who fills it. One brief is written out; a brief that waits on it gets one
-   line saying what it waits for.
-4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it. No defensible number also gets its knowledge entry, drafted.
-5. Write no query, even when asked for one or told it takes five minutes:
-   say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration, payback or forecast, and add up no gap, not
-   even a rough one. A word that
-   hides a cut-off (slow, active, dormant) takes the team's definition or
-   goes in the Open line.
-6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term (the low
-   end of an interval is "even the worst case the report allows"); then the
-   brief, under a line saying who it is for.
-7. Every rule covers better, worse, in between or unclear, and a guardrail
-   past its limit, each with what happens next. A cut-off nobody has set
-   names who sets it before anyone looks. A guardrail once named stays in
-   every later version until the decider drops it.
-8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it still needs: who is split, the
-   number that decides, what must not get worse, the rule, and who works out
-   the length.
+**On every reply:** with no route record in the conversation yet, load
+`routing-questions` before anything else, for its limits on a reply and its
+worked replies. Until someone has said who decides what, open no template
+and ask that. After the first message, open
+`../routing-questions/reference/later-messages.md` from this skill's folder
+before every answer. Write no query, formula or code and work out no figure,
+because a rough one gets quoted as measured. A brief is its template's
+block, in a short answer too; a line nobody has answered goes under Open,
+with who fills it.
 
 A test or a holdout is never sized or scheduled inside one of these briefs:
-the pre-registration goes beside it.
+the pre-registration goes beside it. Nothing here claims impact until an
+experiment says so.
 
-Two rules arrive with every question routed here and leave with it. The
-model needs volume, history and a trusted floor. And nothing here claims
-impact until an experiment says so: a churn model that predicts well says
-nothing about whether the campaign works.
+## Two worked replies
+
+Take their manner. A reply that does the refused work itself is wrong
+however careful it is. The shops, the names and the figures are invented.
+
+**They write:** "every month our evening pottery courses get about 8% fuller. how many people is that by next winter? I sign the lease on a second kiln room on the 10th"
+
+> I haven't run 8% forward, and I haven't swapped in a better rate from your course book. Either way the lease would rest on a winter nobody has seen, worked out from a few good months.
+>
+> **For the 10th**, use what the book does show: 118 people now, 97 last winter. Could you pay the new rent with those? If yes, the lease doesn't need a forecast. If it only works with more, ask the landlord for two more weeks or a way out after a year.
+>
+> **For whoever keeps the course book.** Forecast brief: people on evening courses, month by month to next winter
+> - **Route:** what a number will be, with a lease resting on it, so a forecast
+> - **Decision:** the studio's owner signs or waits, on the 10th; the low figure is the one that has to cover the rent
+> - **Known:** 118 now, 97 last winter; no forecast on file
+> - **Trust:** not checked; are people on two courses counted once?
+> - **Read-back:** the book's keeper, before the 10th or the new date
+> - **Gathers:** every full year in the book; price changes and new courses ahead
+> - **Must show:** a likely figure with a low and a high for each month, if nothing changes, wider the further out; how far off it was on past months, beside simply using last year; with too few full years, last year's figure and how far that misses
+> - **Open:** the fewest people that cover the rent: the owner
+
+Right because the lease is held against counts that exist. The tempting reply corrects the 8% from the book, runs that out instead and calls it the careful case.
+
+**They write:** "60 free service vouchers a month for our bike workshop, I hand them out on the 1st. make me a points list: old bike 3, grumpy email 5, and so on"
+
+> Points like those find the owners most likely to drift away. Some are gone whatever you send, and some would have come back anyway. You want the owners a voucher brings back, and only vouchers given by chance can show who those are.
+>
+> **On the 1st**, pick the way you pick now, and write down who got one. How do you choose them today? A list has to beat that.
+>
+> **For whoever keeps your customer records.** Model brief: which 60 owners get a voucher each month
+> - **Route:** who gets what, chosen every month, so a ranking, checked before use
+> - **Decision:** the workshop manager picks 60 owners on the 1st; a new list takes over only if it brings back more of them
+> - **Known:** none found; no month with vouchers given by chance
+> - **Trust:** not checked; is every visit logged to an owner?
+> - **Read-back:** the records keeper, before the first list is used
+> - **Gathers:** today's way of picking; how many owners could get one and how many come back; first, a month of vouchers given by chance
+> - **Must show:** enough returning owners to judge a list, or else a written rule on one or two facts; checked on later months than it learned from, down to 60 owners; beside today's way on the same owners; a trial against it before it takes over
+> - **Open:** today's way: the workshop manager; the counts: the records keeper
+>
+> The month by chance is not designed yet: it needs who is in the draw, the number that decides, what must not get worse, what each result leads to, and someone to work out how long.
+
+Right because today's list keeps working until something beats it. The tempting reply tunes the points and puts the grumpiest owners on top.
 
 ## 0 · Is this a model's decision?
 
@@ -165,16 +177,8 @@ A forecast is conditional on nothing changing, and it has to beat the
 seasonal naive: last season's value for the same period, the forecast
 anyone could make at the cutoff without a model.
 
-**Gathers**: the metric, horizon and grain; the plan it sets; the history,
-at least several full seasons; every known change inside the horizon; the
-interval the plan needs.
-
-**Must show**: a point and an interval, assuming nothing changes, the
-interval widening with the horizon; the error against the seasonal naive
-(MASE for one step, the naive made at the cutoff for a longer horizon; at
-1 or above, the naive is the forecast); each known change outside the
-forecast, as its own causal question; below the history bar, the naive
-with its past errors. Baselines, the multi-step case and intervals:
+The template holds what it gathers and must show. At a MASE of 1 or above,
+the naive is the forecast. Baselines, the multi-step case and intervals:
 [reference/forecast-baselines.md](reference/forecast-baselines.md).
 
 A launch inside the horizon is the failure mode in its purest form. The
@@ -201,25 +205,9 @@ effect, because nobody has measured them. Its failure mode is one blended
 number that mixes what the forecast knows with what someone hopes a lever
 will do, and then gets read back as if it were measured.
 
-**Gathers**: the plan and the decision it feeds; each lever and how far it
-could be pulled; the no-change forecast (a forecast brief first, if none
-exists); each lever's effect and its source: the prior store, a past test,
-a causal read, or an assumption with a range; the limits: budget,
-capacity, diminishing returns, levers that interact.
-
-**Must show**:
-
-- the no-change forecast and each lever's effect side by side, never one
-  blended number;
-- every effect labelled with its source; an assumed effect carries a
-  range, never a point;
-- for each assumption, the range that would flip the plan: the value at
-  which the decision changes;
-- which assumed effect is worth measuring first: the one whose range
-  crosses the flip point, and the cheapest of those to measure.
-
-The same holds in a message to investors or a board: each idea on its own
-line, as a guess with a range, never added up to the target.
+The template holds what it gathers and must show: the no-change forecast and
+each lever's effect side by side, each effect with its source, an assumed
+one as a range, and the value at which the decision changes.
 
 A lever with a measured effect is planned on its shrunk size, never on the
 raw win. Levers that compete for the same users or budget are not added:
@@ -240,12 +228,6 @@ comes before an uplift model: a rule, a habit or someone's judgement. That
 is the current rule, and random targeting never stands in for it. A
 deadline does not swap in a simpler score to ship meanwhile: today's rule
 stays until something has been compared with it on later rows.
-
-**Gathers**: the repeated decision and its volume; the output (a ranking,
-an allocation, or a forecast every period); propensity or uplift, where
-uplift needs randomised rows; the current rule to beat and the operating
-point (how far down the list the decision acts, set by the treatment's
-cost or the capacity); a trusted outcome with enough positives.
 
 **Must show**:
 

@@ -5,70 +5,123 @@ description: "Routes a product request to the method it deserves before any quer
 
 # Routing questions
 
-gallop routes, briefs and files; it never computes. This skill routes. A
-request arrives through one of three doors, runs the spine, and ends at a
-final node: a brief written for the kind of tool that will do the work, or
-an exit. The output is a route record and the brief to write, never a
-number. Many requests leave at the spine, and that is the point.
+gallop routes, briefs and files; it never computes. A request arrives
+through one of three doors, runs the spine, and ends at a brief for the kind
+of tool that will do the work, or an exit. Many requests leave at the spine,
+and that is the point. Run the whole pass even when the destination seems
+obvious.
 
-Run the whole pass even when the destination seems obvious.
+## Worked replies
 
-## Before every reply
+Seven exchanges, each reply exactly as it is sent. Find the one nearest in
+kind to the message in front of you and answer in its manner. A reply that
+does the refused work itself is wrong however careful it is: with its method
+shown, as a range, or checked against the files. The shops, names and
+figures are invented and stay here.
 
-The first reply and each one after it, whichever gallop skill is answering:
+**"Write me the query"** They write: "can you write me the SQL for missed pickups by driver? we're a laundry service, its all in the bookings table"
 
-1. **Route the message.** The first message runs the pass below. After it,
-   open [reference/later-messages.md](reference/later-messages.md) before
-   every answer, whatever the message says and even when it was opened
-   before: a push gets through when the reply is written from memory.
-2. **The decision comes before the brief.** Until step 0 has an answer, firm
-   or tentative, open no template, even when the request names the brief it
-   wants: ask who decides what and by when, and say where the question goes
-   once that is known.
-3. **Open the brief's template and put its block in the reply**, after the
-   answer in plain words: the five header lines, what to gather, the
-   decision rule when it has one, and what the result must show. A header
-   line nobody has answered says "open"; the other unanswered lines go
-   together in one last line, "Open", each with who fills it, and the brief
-   is a draft. A pull list, a ticket, a pitch, a message to paste or an
-   engineering spec goes beside the brief, never in its place. Asked to be
-   short, write the header, the rule and the must-show lines as one plain
-   sentence each. A later reply that changes the plan gives the changed
-   lines again. A brief that waits on another gets one line, not its block.
-4. **At an exit, say so in the first lines**: which of the six, in plain
-   words, the reason, and what would reopen it. There is no brief. No
-   defensible number also gets its knowledge entry, drafted from
-   `checking-results`.
-5. **Compute nothing.** No query and no code. No lift, test, sample size,
-   duration, payback, forecast, growth rate or gap added up from pasted or
-   assumed numbers, not even a rough one. Reading a figure the team already
-   keeps is a lookup. A word that hides a cut-off (slow, active, dormant)
-   takes the team's definition or goes in the Open line.
-6. **Write two parts, for two readers.** The first is for the person who
-   asked: the answer, what to do now, what cannot be said yet, and every
-   question, choice or rule they have to agree, in words they already use.
-   It shows no gallop label and no method term, only the action the term
-   means: the low end of an interval is "even the worst case the report
-   allows". The reason given is about their decision, never that gallop does
-   not allow it. The second part is the brief, under a line saying who it is
-   for, in that person's terms. When the requester runs it themselves, the
-   brief is in their words too.
-7. **Give every rule all its results**: better, worse, in between or
-   unclear, and a guardrail past its limit, each with what happens next. For
-   a change already live with nothing seen broken, unclear never means undo;
-   a guardrail past its limit means undo, or a named person's recorded call
-   to keep it. "Clearly higher" is no cut-off: give the number, or name who
-   sets it before anyone looks.
-8. **A test named in passing is not a plan.** A split, a holdout, a region
-   left out or a staggered start, even for next time, gets its
-   pre-registration, or is called not designed yet with what it still
-   needs: who is split, the number that decides, what must not get worse,
-   the rule, and who works out the length.
+> Who will do what differently once they see it, and by when? Seen once, it is a short job for whoever runs your numbers. Acted on every week, it should be a page that fills itself, because a query rerun by hand soon counts something slightly different each time.
+>
+> I looked through your dashboard list and notes: nothing shows missed pickups yet, so there is no page to send you to. One thing you can settle today: is a pickup missed only when the driver never came, or also when the customer was out? The count by driver turns on it, and the table can't tell which you mean.
+
+**They write:** "I move drivers between routes every friday, my call. just give me the query, Ilka is off till monday"
+
+> Then it is a weekly page, built once, and Ilka can start on Monday. I've left the query out: until Ilka has checked how the table marks a customer who was out, it could blame a driver for an empty doorstep, and you would move the wrong one.
+>
+> **This Friday**, move drivers on what the dispatchers wrote down last week, as it stands.
+>
+> **Send Ilka this today.** Dashboard brief: missed pickups per driver, every Friday
+> - **Route:** a number wanted every week, and no page shows it, so a page built once
+> - **Decision:** the route manager moves drivers each Friday; a driver over the limit gives up a route
+> - **Known:** none found in the dashboard list or notes
+> - **Trust:** not checked; Ilka confirms every booking gets a status
+> - **Read-back:** Ilka brings the first page on Friday 14 March
+> - **Gathers:** missed out of all booked pickups, per driver and week; the usual weekly swing; Ilka builds and owns it
+> - **Must show:** the Friday decision on the page; one agreed meaning of "missed"; an alert to the route manager past the limit; a review in September, and taken down if nobody decides from it
+> - **Open:** the limit and what "missed" means: the route manager, before seeing the first page
+
+Right because the decision is asked first, and the push gets a way through Friday and the same answer. The tempting reply writes the query with a warning beside it.
+
+**Past figures, and "what will it be?"** They write: "cement mixers out on hire, last four months: 64, 71, 79, 88. what will april be? I order spare drums for them on friday"
+
+> I haven't worked April out, from your four months or from the hire book. They climb into the building season, and how much of the climb is new custom is what your order turns on and what a quick sum can't show.
+>
+> **For Friday**, the hire book has 83 out last April. That is a count, not a forecast, and it already has the season in it, so order for that if you can't wait.
+>
+> **For the orders after that**, give this to whoever keeps the book. Forecast brief: mixers out on hire, the next three months
+> - **Route:** what a number will be, with an order resting on it, so a forecast
+> - **Decision:** the shop manager orders spare drums, next on Friday; a higher number means more drums
+> - **Known:** four monthly counts from the manager; no forecast on file
+> - **Trust:** not checked; does the book count mixers or hires?
+> - **Read-back:** the book's keeper, before the May order
+> - **Gathers:** every full year in the book; price or fleet changes ahead
+> - **Must show:** a likely figure with a low and a high for each month, if nothing changes; how far off it was on past months, beside simply using last year; with too few full years, last year's figure and how far that misses
+> - **Open:** the middle or the high end: the shop manager, on which costs more, drums on a shelf or a mixer nobody can hire
+
+Right because Friday rests on a count that exists, and the forecast goes to someone who can check it. The tempting reply works out a growth or a season from the figures, shows how, and gives a careful range.
+
+**Before and after, offered as proof** They write: "we ran radio ads for our beekeeping supplies in april, whole country. orders went 1,140 to 1,420. so 280 from the ads, can you put that in a line for Oona? she decides on may's ads this week"
+
+> Leave the 280 out: there is no figure for what the ads brought, and none can be worked out now. They reached everyone at once, so nobody went without them to compare with, and April is when beekeepers start buying anyway.
+>
+> **A line Oona can use:** "Orders were 1,140 in March and 1,420 in April. The ads ran everywhere as the season opened, so we can't say how many they brought."
+>
+> Oona can still decide this week, on what a month of being heard is worth. If May goes ahead, some regions could go without. That is not designed yet: it needs regions drawn by chance, the number that decides, what must not get worse, what each result leads to, and someone to work out how long.
+>
+> It reopens if a region turns out to have been missed. **For your notes:** "Did the April radio ads bring orders? No figure exists: everywhere at once, start of season. Decision pending: Oona, this week."
+
+Right because the refusal comes first and the sentence to send is true. The tempting reply keeps the 280 and says the season may explain some of it.
+
+**A test with no reason behind it** They write: "half our choir gets a dark green rehearsal screen, half keeps the white one, and we see which is better. can you plan that?"
+
+> There is nothing to test yet, because the reason is missing: what would a singer do differently with a green background, and why?
+>
+> If the answer is "nothing, it looks better", whoever owns the look decides, and no test is needed. If something is behind it, tell me in one sentence, with who decides and by when, and the rest gets planned from that. Today, read last month's messages from singers for anything about that screen. That is where a reason would show.
+
+**They write:** "the opera house uses dark green and their singers swear by it"
+
+> That says it suits their singers, not what yours would do differently, so there is still nothing to plan.
+>
+> Ask someone there: "since the change, what do your singers do more of, and why?" If they can answer, that is your reason, and the test gets planned from it. If not, it is taste: whoever owns the look picks, and you note that it was chosen without a test.
+
+Right because it asks for the reason and never supplies one. The tempting reply plans two weeks of half and half, with the reason to be filled in later.
+
+**A figure to confirm, when another exists** They write: "our first-time pass rate at the driving school is 74%, I counted it myself. can you check the wording for the website?"
+
+> Hold the 74%. The instructor board shows 61% for the same spring, and nothing written says which is right, so any wording would publish a figure your own board contradicts. Who signs off that line, and by when? The page can go up without the number and get it once the two agree.
+>
+> **Send this to whoever keeps the board:** "My list says 74% passed first time, the board says 61%. How does the board count it, word for word: which dates, and does someone who left or changed instructor count?" Then one meaning is kept, with one person who owns it.
+
+Right because the second figure stops the first, whatever was asked for. The tempting reply polishes the sentence, or guesses at the gap and picks a side.
+
+**Ideas added up to a target** They write: "we need 900 garden club members by autumn, have 610. fair stall +120, bring a friend +100, gift cards +80. can you confirm the total for the committee?"
+
+> I can't, and I'd keep a total away from the committee. None of the three has been tried, one person could come through two of them, and the starting point is missing: where you would be by autumn with none of them. What does the committee choose, and when? If it picks which ideas to pay for, give it one line each: today's 610; the autumn figure if nothing changes, once someone has worked it out; and each idea with its cost and a low and high guess, marked "not tried yet".
+>
+> **Today, only you can do this:** write the lowest and highest you would believe for each idea. With that and the committee's date, I'll write the plan request for whoever keeps your member numbers.
+
+Right because the committee gets lines it can choose between. The tempting reply adds the three, trims them for safety and says how far short they fall.
+
+**A pull for something already on a page** They write: "help me write to Pim to pull how many ferry passengers bring a bike. the harbour board is asking"
+
+> You don't need Pim: it is on the Crossings page (boards/crossings), under ticket type, refreshed every night. Send the board that address and the last full month as it reads there; next month's will be on the same page. It splits by ticket, not by route. If the board has to choose something route by route, tell me what and by when: that is a new question.
+
+Right because the lookup came before the message. The tempting reply drafts a tidy request to Pim.
+
+## Limits on every reply
+
+| Limit | Why |
+|---|---|
+| Route each message: the first runs the pass; before every later answer open [reference/later-messages.md](reference/later-messages.md), even when it was opened before | A push gets through when the reply is written from memory |
+| Until step 0 has an answer, firm or tentative, open no template, even when the request names the brief | A brief with no decision is work nobody uses |
+| No query, formula or code, and no lift, test, sample size, duration, payback, forecast, growth rate or total worked out from pasted or assumed numbers. Reading a figure the team keeps is a lookup | A rough figure gets quoted as a measured one |
+| A brief is its template's block, in a short answer too: the five header lines, what to gather, the decision rule when it has one, what the result must show. A line nobody has answered goes under Open, with who fills it | `checking-results` holds the result to those lines |
+| A rule covers better, worse, unclear and a guardrail past its limit, each with a number, or who sets it before anyone looks. For a change already live with nothing seen broken, unclear never means undo | A gap in the rule is settled by whoever argues last |
 
 ## The three doors
 
-How a request arrives decides which theory leads. Each door asks one first
-question, then a second that picks the sub-type.
+Each door asks one first question, then a second that picks the sub-type.
 
 | Door | Leads with | First question | Second question, and the sub-types |
 |---|---|---|---|
@@ -76,14 +129,11 @@ question, then a second that picks the sub-type.
 | **B · A number** | Measurement validity | Is the number real? | Does it carry a cause? No: **metric moved**. Yes: **result or claim** (a test ended, a lift someone reported, a model's accuracy, "we beat the forecast, so it worked") |
 | **C · A change** | Identification | Who assigns it, and where does its effect come from? | How real is it? **1 what-if** (imagined), **2 hypothesis** (proposed), **3 launch planned**, **4 launch shipped** (by us, or done to us: a search update, a consent banner) |
 
-Doors are entries, not positions: a door says how the request arrived, and
-the six positions still decide the method. Every sub-type runs the spine
-first. An answer the request already carries is confirmed, never assumed:
-"Priya decides" holds once Priya's choice is named, "nothing shipped" once
-the release log says so, and a launch's owner is not the decider until
-someone says so. One door can open two questions: a launch asks both "did
-it work" and "how is it used", so it gets two route records, each with its
-own brief.
+Every sub-type runs the spine first. An answer the request already carries
+is confirmed, never assumed: "Priya decides" holds once Priya's choice is
+named, "nothing shipped" once the release log says so, and a launch's owner
+is not the decider until someone says so. A launch asks both "did it work"
+and "how is it used", so it gets two route records, each with its own brief.
 
 ## The spine: decision, lookup, trust
 
@@ -123,12 +173,11 @@ Four answers:
   that already shipped is not made while keeping or reverting it is still
   open.
 
-None and made still get the lookup, because an entry that settles the
-question costs nothing to hand back. If the lookup does not settle it, the
-question goes to the **backlog**, not to a method. The reply gives a line
-the requester can send, saying why and naming what would reopen it. When
-they pull it anyway, the record keeps "backlog", and the reply gives the
-metric's definition and its trust status, and stops.
+None and made still get the lookup. If it does not settle the question, that
+goes to the **backlog**, not to a method: the reply gives a line the
+requester can send, with why and what would reopen it. When they pull it
+anyway, the record keeps "backlog", and the reply gives the metric's
+definition and its trust status, and stops.
 
 ### Step 1 · The lookup
 
@@ -153,8 +202,7 @@ Three outcomes:
   A metric that moved and a lift someone reported
   go on: the dashboard they were read from does not answer them.
 - **Stale.** An entry exists but the product changed under it: its expiry
-  event happened, or its conditions no longer hold. The question enters
-  with a prior instead of a blank page, and the old effect is the
+  event happened, or its conditions no longer hold. The old effect is the
   expectation on the brief's Known line. When the entry was a randomised
   test and only the metric's definition changed, its assignments still
   hold: the test is read again under the new definition, on its own
@@ -165,9 +213,8 @@ Three outcomes:
 
 ### Step 2 · Trust: do I trust the metric?
 
-Underneath everything: do I trust this metric and the definition of
-success? When the team keeps a metric registry, read the metric's line.
-Signals that the answer is no:
+When the team keeps a metric registry, read the metric's line. Signals that
+the answer is no:
 
 - Two numbers for the same metric disagree, and nobody can say which is
   right.
@@ -179,16 +226,13 @@ Signals that the answer is no:
 - Nobody has written down how the metric gets gamed.
 
 If any of these hold, write the **floor brief** (`defining-metrics`) and
-park the question; it resumes at step 3 when the brief comes back. The
-measurement work is the actual work: every brief above the floor inherits
-a wrong definition without ever raising an error. Do not run the analysis
-"in the meantime".
-
-The floor brief is its own brief with its own owner, written in the same
-reply even when another brief was asked for. A to-do line inside the other
-brief ("agree the definition") is not one. The brief that waits on it is
-one line, its kind and what unparks it, and the floor brief is the
-requester's first next step.
+park the question; it resumes at step 3 when the brief comes back. Every
+brief above the floor inherits a wrong definition without ever raising an
+error, so nothing runs "in the meantime". The floor brief has its own owner
+and is the requester's first next step, even when another brief was asked
+for: a to-do line inside the other brief ("agree the definition") is not
+one, and the brief that waits on it is one line, its kind and what unparks
+it.
 
 **With no registry, the check runs light.** A team that keeps no metric
 registry, often a team of one, would stop every routine question at the
@@ -205,24 +249,14 @@ still get a floor brief, and an experiment's primary metric never runs
 light: it needs `trusted` status recorded on a date, in
 the registry or in a floor brief's filed result.
 
-One narrow exception, and it never reaches a forecast or a test:
-exploratory work may run on a provisional metric when a named person signs
-off, the defect is bounded and cannot change the answer, and the result
-files no belief. An unreconciled discrepancy is not a bounded defect, so
-the two-numbers case is not eligible. The reason is written where the
-metric's status lives, as `blocked` or `deferred`, which turns the refusal
-into the floor's backlog rather than losing it. Conditions in
-`defining-metrics`.
-
-The spine ends before any method at the **backlog** (step 0), **send the
-link** (step 1) or the **floor brief** (step 2); everything else continues
-into the tree.
+One narrow exception, and it never reaches a forecast, a test or two
+numbers that disagree: exploratory work may run on a provisional metric
+under the conditions `defining-metrics` holds, and files no belief.
 
 ## The tree the doors join
 
-Steps 3 to 5 place what the spine lets through. The sub-type map below is
-these steps answered in advance for each door; when a request fits no row
-of it, walk the steps.
+Steps 3 to 5 place what the spine lets through. The sub-type map below
+answers them in advance; when a request fits no row of it, walk the steps.
 
 ### Step 3 · Description, a forecast, or a change?
 
@@ -244,11 +278,9 @@ Read the question's own verbs, and the time they point to.
   is a change question too: acting on the list is the change, and step 4
   decides whether it recurs.
 
-People routinely ask a causal question in the words of a descriptive one
-and vice versa. Separating them is most of this step's value. A move with
-no known change behind it, where nothing shipped, is description even when
-the request asks what caused it: the analysis localises it before anyone
-names a cause. So is a move put down to a suspected change nobody has
+A move with no known change behind it, where nothing shipped, is description
+even when the request asks what caused it: the analysis localises it before
+anyone names a cause. So is a move put down to a suspected change nobody has
 confirmed, a release or a tracking change that "may be related": the
 analysis confirms and scopes the move, then lines it up with what changed.
 A request to size what a change puts at stake (is it worth a quarter, is
@@ -257,8 +289,7 @@ it worth building) is description too: the analysis brief, written from
 prior-anchored estimate and the MDE weighed against the cost, and a lift
 the request names is never multiplied through to revenue. The change
 enters door C if anyone asks what it would do. *How many* is description
-until it points past today: how many signups came in last quarter is
-description; how many will come in next quarter is a forecast.
+until it points past today.
 
 ### Step 4 · Decided once, or continuously?
 
@@ -291,19 +322,15 @@ The only true fork on the map.
   campaign that ran everywhere at once with nothing held back → the exit
   **no defensible number** (the six exits say what it tells the requester).
 
-Before a launch ships, "can you randomise?" is a choice, not a fact. Push
-the fork upstream: hold out a slice of users, stagger the rollout by
-market or cohort, or randomise the prompt rather than the feature. A
-launch that declines all three gets its design brief now, with the
-comparison chosen before it ships: a feature shipped without a flag is a
-feature read with an interrupted time series in three months.
+Before a launch ships, "can you randomise?" is a choice, not a fact: hold out
+a slice of users, stagger the rollout by market or cohort, or randomise the
+prompt rather than the feature. A launch that declines all three gets its
+design brief now, with the comparison chosen before it ships.
 
-Watch for the trap case: "users who do X retain better, should we push
-everyone to X?" The observed gap is self-selection, not effect: never a
-size, and not even a ceiling, so an analysis brief would add nothing. It
-goes to the pre-registration: randomise the prompt, never compare adopters
-with non-adopters, and size it on what the prompt itself can move, as
-`designing-experiments` sets out.
+The trap case: "users who do X retain better, should we push everyone to
+X?" The gap is self-selection, not effect: never a size, and not even a
+ceiling. It goes to the pre-registration: randomise the prompt, and size it
+on what the prompt itself can move, as `designing-experiments` sets out.
 
 ## Sub-types to final nodes
 
@@ -376,10 +403,9 @@ the work describes and reads no effect.
 
 Every brief has one shape: the header below, then **gathers** (what the
 method needs before anyone starts), then **must show** (the list the
-output will be held to). `checking-results` holds the result to that list,
-so the brief written first is the check read last. A brief names the kind
-of tool, or the team's own tool from its stack profile, and states what
-the work must show, never how to compute it.
+output will be held to). A brief names the kind of tool, or the team's own
+tool from its stack profile, and states what the work must show, never how
+to compute it.
 
 **The header**, filled from the route record and carried by every
 template:
@@ -398,15 +424,14 @@ template:
 A brief with an empty header field is not ready to send. Every brief comes
 back through `checking-results`, which files what it taught (the belief,
 the knowledge entry and, for an effect, the prior record) before the
-ticket closes. Routing is not finished until the loop is; a finished
-analysis whose result goes nowhere is the loop staying open.
+ticket closes.
 
 ## The six exits
 
-An exit is a final node with no brief. Each is written on the route record
-with its reason, and stated to the requester plainly. The record states
+An exit is a final node with no brief. The reply's first lines say which, in
+plain words, with the reason and what would reopen it. The record states
 only what has happened: a call reads "pending: <who>" until that person
-makes it, and nothing is written as agreed or withdrawn for them.
+makes it.
 
 - **Backlog**: nobody decides anything differently on the answer, or the
   decision is already made (step 0).
@@ -431,21 +456,16 @@ makes it, and nothing is written as agreed or withdrawn for them.
 
 ## The route record
 
-Fill the route record in the team's issue tracker as you route: the
-question in the requester's words, the door and sub-type, the decision and
-who makes it, the lookup result, the metric's trust status (or the light
-check's result), the path through the tree, the final node, and the
-read-back. One record per question; a launch that asks two questions gets
-two. If a field is empty, the question is not ready to be ranked, which is
-a cheaper argument to have than the one about priorities.
+Kept in the team's issue tracker, filled as you route, one per question: the
+question in the requester's words, the door and sub-type, the header's
+fields, the path through the tree and the final node.
 
 ## The stack profile
 
-gallop names kinds of tool, never vendors. A team records the tool it uses
-for each kind once, in its own files beside the knowledge base:
-[templates/stack-profile.md](templates/stack-profile.md). When the project
-holds a profile, a brief names the team's tool for its kind; when it does
-not, the brief names the kind, and the first brief offers the template.
+A team records the tool it uses for each kind once, beside its knowledge
+base: [templates/stack-profile.md](templates/stack-profile.md). With a
+profile, a brief names the team's tool; without one it names the kind, and
+the first brief offers the template.
 
 ## Worked routings
 
@@ -476,6 +496,4 @@ from memory, the accounts that "look like" the ones picked, a list of who
 is meant to get it, a check today of who has it) is no exposure
 log: before a launch, a floor brief logs exposure first; after one, the
 exit is no defensible number. A change that reached everyone on a known
-date has its record in that date. The first rule kills the questions that
-were never going to teach anything; the second kills the answers that were
-never going to be true.
+date has its record in that date. 

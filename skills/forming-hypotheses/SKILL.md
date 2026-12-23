@@ -17,42 +17,40 @@ This skill writes two briefs and runs neither: the **analysis brief**,
 **dashboard brief**,
 [templates/dashboard-brief.md](templates/dashboard-brief.md).
 
-**Before every reply, the first one and each one after it:**
+**On every reply:** with no route record in the conversation yet, load
+`routing-questions` before anything else, for its limits on a reply and its
+worked replies. Until someone has said who decides what, open no template
+and ask that. After the first message, open
+`../routing-questions/reference/later-messages.md` from this skill's folder
+before every answer. Write no query, formula or code and work out no figure,
+because a rough one gets quoted as measured. A brief is its template's
+block, in a short answer too; a line nobody has answered goes under Open,
+with who fills it.
 
-1. No route record in the conversation yet: load `routing-questions`. Until
-   someone has said who decides what, open no template and ask that.
-2. After the first message, open
-   `../routing-questions/reference/later-messages.md` from this skill's folder
-   before every answer, whatever the message says and even when it was
-   opened before. It names the skill to load for what the message brings,
-   and what a push gets: a route changes on a new fact, never on a push.
-3. Open the brief's template and put its block in every reply that proposes
-   or changes the work, a short answer or a message to paste included: the
-   five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. The other
-   lines nobody has answered go together in one last line, "Open", each with
-   who fills it. One brief is written out; a brief that waits on it gets one
-   line saying what it waits for.
-4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it. No defensible number also gets its knowledge entry, drafted.
-5. Write no query, even when asked for one or told it takes five minutes:
-   say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration, payback or forecast, and add up no gap, not
-   even a rough one. A word that
-   hides a cut-off (slow, active, dormant) takes the team's definition or
-   goes in the Open line.
-6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term (the low
-   end of an interval is "even the worst case the report allows"); then the
-   brief, under a line saying who it is for.
-7. Every rule covers better, worse, in between or unclear, and a guardrail
-   past its limit, each with what happens next. A cut-off nobody has set
-   names who sets it before anyone looks. A guardrail once named stays in
-   every later version until the decider drops it.
-8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it still needs: who is split, the
-   number that decides, what must not get worse, the rule, and who works out
-   the length.
+## A worked reply
+
+Take its manner. A reply that does the refused work itself is wrong however
+careful it is. The shop, the names and the figures are invented.
+
+**They write:** "overnight berth bookings fell from about 240 a week to 190 since the new harbour map went up. give me the query that shows its the map. I choose friday if we take it down"
+
+> A query built to show it's the map would find the map. Anything else from those weeks fits as well: weather, a cheaper harbour next door, a form that stopped counting.
+>
+> **By Friday you need two answers, in this order.** How much do bookings usually swing from week to week? If 50 is ordinary, there is nothing to explain. If it isn't, does the harbour office's own book show the same fall? If the book held steady, the counting broke, not the bookings.
+>
+> If someone sees the map failing, take it down as a precaution. That proves nothing about the fall.
+>
+> **For whoever runs the booking numbers.** Analysis brief: overnight berths, about 240 to 190 a week
+> - **Route:** a number moved, the cause is not known and the map is a suspect, so find where it fell
+> - **Decision:** the harbour master takes the map down or keeps it, Friday
+> - **Known:** none found in the harbour's notes
+> - **Trust:** not checked; does the count match the office book?
+> - **Read-back:** the analyst, on Thursday
+> - **Gathers:** the same weeks last year; the usual swing; all that changed since
+> - **Must show:** the count against the office book by day; fewer visitors or fewer of them booking, adding up to the fall; the step where most of it sits, then berth size, every cut counted; at best a guess worth trying out, never "the map did it"
+> - **Open:** the usual swing: the analyst, first
+
+Right because the suspect stays a suspect and Friday has an order of work. The tempting reply writes the before-and-after query.
 
 ## Which brief, or none
 
@@ -186,13 +184,12 @@ One of four, each with its reason in plain words:
 - **Too small to test** → the exit, by routing's rule: decide without a
   test and write that down, or make the change bigger.
 
-Before the work runs, the reply says in its own words, not only in the
-brief, why the question is description, what the work checks and what comes
-back. For a move: the floor, the baseline, mix or rate, the step, the
-segment (mix or rate first when the floor is already matched), then at best
-a localised, sized hypothesis to test, never a cause. For a size: the
-ceiling, the anchored estimate and the MDE against the cost, with nothing
-computed from a lift the request names.
+Before the work runs, the reply says in its own words why the question is
+description, what the work checks and what comes back. For a move: the
+floor, the baseline, mix or rate, the step, the segment, then at best a
+localised, sized hypothesis to test, never a cause. For a size: the ceiling,
+the anchored estimate and the MDE against the cost, with nothing computed
+from a lift the request names.
 
 Two things the verdict never carries:
 
