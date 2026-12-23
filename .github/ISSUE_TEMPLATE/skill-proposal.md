@@ -13,7 +13,7 @@ Routing, the measurement floor, description, causation, prediction, or the
 knowledge ceiling. A proposal that needs a seventh position will be declined;
 argue the position, not the topic.
 
-**Why the existing six do not cover it**
+**Why the existing seven skills do not cover it**
 
 **The evidence that would prove it**
 A query where behaviour with the skill visibly beats behaviour without it.

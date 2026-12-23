@@ -58,9 +58,10 @@ a substitute metric.
 
 ## The design-time question
 
-Ask it in one sentence at the review: **if we treat half the users, does
-the other half's experience change through any shared resource?** Name the
+Ask it in one sentence at the review: **if we treat half the users, does the
+other half's experience change through any shared resource?** Name the
 resource or name "none" on the pre-registration's interference line. If a
-resource is named, the design is switchback or cluster, and the MDE and
-the duration are stated again at the new unit, which usually changes the
-answer to "is this testable at our traffic".
+resource is named, the design is switchback, cluster or, for ads and
+ranking, a budget or slate split, and the MDE and the duration are stated
+again at the new unit, which usually changes the answer to "is this testable
+at our traffic".

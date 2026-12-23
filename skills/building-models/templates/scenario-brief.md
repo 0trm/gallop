@@ -11,7 +11,7 @@ SCENARIO BRIEF    <the plan and its target, in one line: metric, value, date>
 ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
-TRUST             <the metric's status today, and the date it was checked>
+TRUST             <the metric's status today, or the light check's result, and the date>
 READ-BACK         <when the result comes back, and who brings it>
 
 GATHERS
@@ -27,6 +27,8 @@ MUST SHOW
   [ ] for each assumption, the value at which the plan changes
   [ ] the assumed effect to measure first: its range crosses that value, and it is the cheapest of those to measure
   [ ] competing levers stated as overlapping or as alternatives, never added
+
+OPEN              <each line nobody has answered, and who fills it, or "none">
 
 COMES BACK        the effect to measure first goes to routing door C as a hypothesis; the rest is filed by checking-results
 ```

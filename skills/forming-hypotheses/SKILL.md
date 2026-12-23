@@ -77,11 +77,11 @@ behavioural story told about a tracking change is this position's most
 expensive wrong answer. The output's first lines are the floor checks,
 before a single segment is cut: the numerator and the denominator events at
 their usual volumes, day by day; what shipped in the window; a
-source-of-truth count the tracking does not touch; and the calendar. When
-every funnel step falls by the same share on the same day and the step
-rates stay flat, the flow did not change: what is counted did, or who
-arrived. If any check is live, the question goes to the floor brief
-(`defining-metrics`). Checklist and tells:
+source-of-truth count the tracking does not touch; the calendar; and whether
+the metric's definition changed. When every funnel step falls by the same
+share on the same day and the step rates stay flat, the flow did not change:
+what is counted did, or who arrived. If any check is live, the question goes
+to the floor brief (`defining-metrics`). Checklist and tells:
 [reference/floor-first.md](reference/floor-first.md).
 
 When the requester has already matched the number to a source of truth, the
@@ -95,11 +95,13 @@ advance, and a swollen denominator shows in the split as mix.
 The move is stated against a baseline that could have been wrong (the same
 period a year ago, the trend, the season, never just last week), beside the
 usual swing: the metric's week-to-week standard deviation over the last
-year. Both are gathered before the analysis starts, so the noise verdict is
-not made after looking. A move inside the usual swing is the exit noise:
-say so and stop. When nobody has given the usual swing, the first reply
-asks for it, for the total and for any segment the requester named, and
-offers no cause and no reading of a segment until it is known.
+year, or over the history there is when that is shorter, never under eight
+weeks and with its length stated. Both are gathered before the analysis
+starts, so the noise verdict is not made after looking. A move inside the
+usual swing is the exit noise: say so and stop. When nobody has given the
+usual swing, the first reply asks for it, for the total and for any segment
+the requester named, and offers no cause and no reading of a segment until
+it is known.
 
 A change that shipped on the same date is a suspect, not a cause. With
 nothing seen broken, the reply advises no rollback, however cheap one is:

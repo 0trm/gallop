@@ -105,11 +105,12 @@ The cause taxonomy and the exposure cases:
   is a different population per arm. Counts with no test beside them leave
   this line unmet: name the counts, ask the platform for the test, and read
   nothing below until it returns.
-- **Exposure.** Did the variant reach anyone, at the same rate in both
-  arms? Differential exposure is a trigger bug and invalidates the
-  comparison. Uniform under-exposure dilutes the effect toward zero; the
-  result shows the diluted and the scaled numbers, each labelled. When the
-  tool returned only one of them, the other is an unmet line.
+- **Exposure.** Did the variant reach anyone, at the same rate in both arms?
+  Differential exposure is a trigger bug and invalidates the comparison.
+  Uniform under-exposure dilutes the effect toward zero; the result shows
+  the diluted effect beside the exposed-only one, each labelled, or beside
+  the scaled one when only the treatment arm logged exposure. When the tool
+  returned only one, the other is an unmet line.
 
 After a failed gate the reply opens with "no result" and gives no effect,
 no guardrail reading and no rate recomputed from the arms, because each
@@ -132,11 +133,12 @@ Two causes leave the assignment sound, and only these are not a rerun:
 
 ## 2 · Guardrails before the primary
 
-The guardrails are read first, in the pre-registration's order. A win on
-the primary with a guardrail breach is a rollback, not a trade-off
-discussion, because the trade was made when the guardrail was registered.
-A rollback triggered by a guardrail is the system working, and it is filed
-like any other result.
+The guardrails are read first, in the pre-registration's order, and one
+whose metric is not trusted is marked so beside the result. A win on the
+primary with a guardrail breach is a rollback, not a trade-off discussion,
+because the trade was made when the guardrail was registered. A rollback
+triggered by a guardrail is the system working, and it is filed like any
+other result.
 
 ## 3 · The effect, under the licence actually held
 
@@ -148,9 +150,10 @@ planned:
 
 - **Fixed horizon, and nobody looked early**: the plain interval stands.
 - **Peeked without a sequential design**: the nominal p-value is broken
-  (daily peeking roughly triples the false positive rate) and the effect is
-  selected on noise. The result shows the effect against always-valid
-  bounds, labelled salvaged, not as designed.
+  (daily peeking takes a 5% false positive rate to about 14% in five days
+  and 28% in thirty) and the effect is selected on noise. The result shows
+  the effect against always-valid bounds, labelled salvaged, not as
+  designed.
 - **Sequential by design**: read against the pre-declared boundary. A
   day-three crossing of an always-valid bound is a licensed stop.
 
@@ -213,8 +216,8 @@ met or answered "none" with a reason.
 | Brief | Held to, first | Comes back as |
 |---|---|---|
 | Floor brief | the number rebuilt from the text alone, one source read by every surface; its gaming guardrail, owner and sensitivity; the status it leaves, dated | the parked question resumes at routing step 3; no prior record |
-| Analysis brief | the floor checks run before any story; the cuts counted; no effect size claimed | a hypothesis goes to routing door C at stage 2; anything else is filed |
-| Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at routing door B as a metric moved |
+| Analysis brief | the floor checks run before any story; the cuts counted; no effect size claimed | a knowledge entry; a hypothesis also goes to routing door C at stage 2 |
+| Dashboard brief | the decision each tile serves; trusted definitions only; a retire-by date | its alerts arrive at routing door B as a metric moved |
 | Design brief | the four statements, then the effect with its interval, against its decision rule | filed under its own design, never as an experiment |
 | Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |
 | Scenario brief | no blended number; every effect labelled with its source | the effect to measure first goes to door C |

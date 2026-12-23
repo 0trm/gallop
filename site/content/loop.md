@@ -38,11 +38,11 @@ longer a team runs it.
 ## Where a route stops early
 
 The spine can end a route before any method: the **backlog** when nobody
-decides anything on the answer or the decision is already made, **send the
-link** when it was answered before or a descriptive request asks for a
-number already on a dashboard, and the **floor brief** when the metric or
-its events are not trusted. A floor brief parks the question; it resumes at
-step 3 when the brief comes back.
+decides anything on the answer or the decision is already made, and the
+lookup settles nothing, **send the link** when it was answered before or a
+descriptive request asks for a number already on a dashboard, and the
+**floor brief** when the metric or its events are not trusted. A floor brief
+parks the question; it resumes at step 3 when the brief comes back.
 
 The tree can end it at four more exits: **noise**, **too small to test**,
 **send back** and **no defensible number**. An exit is written on the route
@@ -65,11 +65,11 @@ Every brief opens with the same header, filled from the route record:
 Then what it gathers, then what the result must show. The brief is in the
 reply itself, after the answer in plain words, and shrinks to one sentence a
 line when someone wants it short; a pull list or an engineering spec goes
-beside it, never in its place. A line nobody has answered says
-"open" and who fills it, and a brief with an open header field is a draft,
-not ready to send. The must-show lines are the contract:
-the return desk reads the result against them, in the order the brief lists
-them, and sends back any output that misses a line, with that line named.
+beside it, never in its place. A line nobody has answered goes under Open,
+with who fills it, and a brief with an open header field is a draft, not
+ready to send. The must-show lines are the contract: the return desk reads
+the result against them, in the order the brief lists them, and sends back
+any output that misses a line, with that line named.
 
 gallop names kinds of tool, never vendors. A team records the tool it uses
 for each kind once, in a stack profile beside its knowledge base; a brief
@@ -82,8 +82,8 @@ What each brief comes back as, at the return desk:
 | Brief | Held to, first | Comes back as |
 |---|---|---|
 | Floor brief | the number rebuilt from the text alone, one source read by every surface; its gaming guardrail, owner and sensitivity; the status it leaves, dated | the parked question resumes at routing step 3 |
-| Analysis brief | the floor checks before any story; the cuts counted; no effect size claimed | a hypothesis goes to door C at stage 2; anything else is filed |
-| Dashboard brief | a decision and an owner per tile; trusted definitions only; a retire-by date | its alerts arrive at door B as a metric moved |
+| Analysis brief | the floor checks before any story; the cuts counted; no effect size claimed | a knowledge entry; a hypothesis also goes to door C at stage 2 |
+| Dashboard brief | the decision each tile serves; trusted definitions only; a retire-by date | its alerts arrive at door B as a metric moved |
 | Pre-registration | sample ratio and exposure, then guardrails before the primary | a verdict against its decision rule, then the filing |
 | Design brief | the four statements, then the effect with its interval, against its decision rule | filed under its own design, never as an experiment |
 | Forecast brief | the seasonal naive beaten on the same dates; the interval widening | a knowledge entry; no prior record |

@@ -174,11 +174,12 @@ There is no correction: a biased assignment is not a smaller sample, it
 is a different population per arm. Counts with no test beside them leave
 this line unmet: name the counts, ask the platform for the test, and read
 nothing below until it returns.</li>
-<li><strong>Exposure.</strong> Did the variant reach anyone, at the same rate in both
-arms? Differential exposure is a trigger bug and invalidates the
-comparison. Uniform under-exposure dilutes the effect toward zero; the
-result shows the diluted and the scaled numbers, each labelled. When the
-tool returned only one of them, the other is an unmet line.</li>
+<li><strong>Exposure.</strong> Did the variant reach anyone, at the same rate in both arms?
+Differential exposure is a trigger bug and invalidates the comparison.
+Uniform under-exposure dilutes the effect toward zero; the result shows
+the diluted effect beside the exposed-only one, each labelled, or beside
+the scaled one when only the treatment arm logged exposure. When the tool
+returned only one, the other is an unmet line.</li>
 </ul>
 <p>After a failed gate the reply opens with &quot;no result&quot; and gives no effect,
 no guardrail reading and no rate recomputed from the arms, because each
@@ -199,11 +200,12 @@ then read from the start of this step, under the licence the run already
 had: a run stopped on an early look is still salvaged at best.</li>
 </ul>
 <h2 id="2-guardrails-before-the-primary">2 · Guardrails before the primary</h2>
-<p>The guardrails are read first, in the pre-registration's order. A win on
-the primary with a guardrail breach is a rollback, not a trade-off
-discussion, because the trade was made when the guardrail was registered.
-A rollback triggered by a guardrail is the system working, and it is filed
-like any other result.</p>
+<p>The guardrails are read first, in the pre-registration's order, and one
+whose metric is not trusted is marked so beside the result. A win on the
+primary with a guardrail breach is a rollback, not a trade-off discussion,
+because the trade was made when the guardrail was registered. A rollback
+triggered by a guardrail is the system working, and it is filed like any
+other result.</p>
 <h2 id="3-the-effect-under-the-licence-actually-held">3 · The effect, under the licence actually held</h2>
 <figure class="fig"><svg viewBox="0 0 840 300" role="img" aria-label="False-positive rate of a fixed-horizon test read repeatedly during the run, rising from 5% at one look to about 28% at thirty looks.">
 <line class="grid" x1="56" y1="256.0" x2="816" y2="256.0"/>
@@ -262,9 +264,10 @@ planned:</p>
 <ul>
 <li><strong>Fixed horizon, and nobody looked early</strong>: the plain interval stands.</li>
 <li><strong>Peeked without a sequential design</strong>: the nominal p-value is broken
-(daily peeking roughly triples the false positive rate) and the effect is
-selected on noise. The result shows the effect against always-valid
-bounds, labelled salvaged, not as designed.</li>
+(daily peeking takes a 5% false positive rate to about 14% in five days
+and 28% in thirty) and the effect is selected on noise. The result shows
+the effect against always-valid bounds, labelled salvaged, not as
+designed.</li>
 <li><strong>Sequential by design</strong>: read against the pre-declared boundary. A
 day-three crossing of an always-valid bound is a licensed stop.</li>
 </ul>
@@ -364,11 +367,11 @@ met or answered &quot;none&quot; with a reason.</p>
 <tr>
 <td>Analysis brief</td>
 <td>the floor checks run before any story; the cuts counted; no effect size claimed</td>
-<td>a hypothesis goes to routing door C at stage 2; anything else is filed</td>
+<td>a knowledge entry; a hypothesis also goes to routing door C at stage 2</td>
 </tr>
 <tr>
 <td>Dashboard brief</td>
-<td>a decision and an owner per tile; trusted definitions only; a retire-by date</td>
+<td>the decision each tile serves; trusted definitions only; a retire-by date</td>
 <td>its alerts arrive at routing door B as a metric moved</td>
 </tr>
 <tr>
@@ -632,7 +635,7 @@ an entry is written for someone searching in a year.</p>
 FILED             &lt;date · surfaces · route record id · status: settled | decision pending: &lt;who decides, by when&gt; | superseded by &lt;link&gt;&gt;
 
 DECISION          &lt;what changed on the answer, and who made the call: a named person, a named choice&gt;
-METHOD            &lt;the brief it ran under and the design: experiment · its · did · synthetic_control · matching · iv · forecast · scenario · model · no measurement; one line on why&gt;
+METHOD            &lt;the brief it ran under and the design: experiment · its · did · synthetic_control · matching · iv · analysis · dashboard · forecast · scenario · model · no measurement; one line on why&gt;
 THE NUMBER        &lt;the shrunk effect, unit, interval, n, dates; for a null, the interval and the MDE;
                    for a refusal, why no number exists; for a forecast, the point, the interval and
                    the baseline it beat, and the actual beside them once the window closes&gt;
@@ -681,6 +684,8 @@ MUST SHOW
   [ ] the belief: the lever one step general, the shrunk size, the conditions, the expiry event
   [ ] a knowledge entry on the question, losses, nulls and refusals written with the care of wins; for a floor brief, its dated status
   [ ] for an effect only, a prior record: a randomised test's result, a model's launch test included, or a design brief's
+
+OPEN              &lt;each line nobody has answered, and who fills it, or &quot;none&quot;&gt;
 
 COMES BACK        what it files is what the next lookup reads
 </code></pre></div>

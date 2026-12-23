@@ -75,7 +75,7 @@
       <h1 class="d" style="font-size:34px">building-models</h1>
       <p class="skdesc">The forecast, scenario and model briefs: whether a model fits the question, validated out of time, and the holdout that measures its impact.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform or bluML (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention. When the model will run inside the product, is not an uplift model and bluML is installed, bluML's framing-models takes it after steps 0 to 2.</p></details>
+        <p>Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention. When the model will run inside the product, is not an uplift model and bluML is installed, bluML's framing-models takes it after steps 0 to 2.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -98,7 +98,7 @@ because the model learned a world in which nobody had acted on it yet.</p>
 <a href="#ref-forecast-brief">templates/forecast-brief.md</a>;</li>
 <li>the <strong>scenario brief</strong>, for its planning model:
 <a href="#ref-scenario-brief">templates/scenario-brief.md</a>;</li>
-<li>the <strong>model brief</strong>, for its ML platform, or for bluML:
+<li>the <strong>model brief</strong>, for its ML platform, unless bluML takes the build:
 <a href="#ref-model-brief">templates/model-brief.md</a>.</li>
 </ul>
 <p><strong>On every reply:</strong> with no route record in the conversation yet, load
@@ -160,11 +160,11 @@ once, for a plan (a hiring plan, a budget, a target), or every period. A
 ranking or an allocation belongs here only when it is decided
 continuously. A ship-or-kill call made once needs an effect size, not a
 forecast: send it back to routing door C.</li>
-<li><strong>The floor holds.</strong> The outcome the model predicts is trusted, on a
-date: the registry's line, or a floor brief's filed result. A model fits
-noise and reports confidence; it amplifies an instrumentation problem
-rather than revealing it. If the outcome is provisional or disputed, the
-floor brief comes first.</li>
+<li><strong>The floor holds.</strong> The outcome the model predicts passed routing's trust
+check on a date: <code>trusted</code> status, or the light check when the team keeps
+no registry. A model fits noise and reports confidence; it amplifies an
+instrumentation problem rather than revealing it. If the outcome is
+provisional or disputed, the floor brief comes first.</li>
 <li><strong>Volume and history.</strong> For a classifier, a few hundred positive
 outcomes in the out-of-time window alone, and about a thousand in total;
 for a forecast, several full seasons. Below that the validation cannot
@@ -185,10 +185,11 @@ checkable.</li>
 <ul>
 <li><strong>A forecast</strong>: a metric's value in a future window, a point and an
 interval conditional on nothing changing. The forecast brief.</li>
-<li><strong>A plan's levers</strong>: where the number lands if someone pulls a lever,
-or what it would take to reach a target. The scenario brief, built on a
-no-change forecast. A change already decided inside the horizon is not a
-lever being weighed: it is step 3's two objects.</li>
+<li><strong>A plan's levers</strong>: where the number lands if someone pulls a lever, or
+which of the levers named would reach a target. The scenario brief, built
+on a no-change forecast. A target with no lever is a forecast. A change
+already decided inside the horizon is not a lever being weighed: it is
+step 3's two objects.</li>
 <li><strong>A ranking</strong>: units ordered by an expected outcome, acted on from the
 top, with the operating point: how far down the list the decision goes.
 The model brief.</li>
@@ -241,8 +242,10 @@ platform.</p>
 <p>A forecast is conditional on nothing changing, and it has to beat the
 seasonal naive: last season's value for the same period, the forecast
 anyone could make at the cutoff without a model.</p>
-<p>The template holds what it gathers and must show. At a MASE of 1 or above,
-the naive is the forecast. Baselines, the multi-step case and intervals:
+<p>The template holds what it gathers and must show. On a one-step horizon, a
+MASE of 1 or above makes the naive the forecast; on a longer one, the
+model's error against the naive made at the cutoff decides. Baselines, the
+multi-step case and intervals:
 <a href="#ref-forecast-baselines">reference/forecast-baselines.md</a>.</p>
 <p>A launch inside the horizon is the failure mode in its purest form. The
 model has never seen one and cannot see through it. Hand back two objects:
@@ -367,8 +370,8 @@ and the prior record, from the experiment's numbers.</li>
 </tr>
 <tr>
 <td>&quot;Which users get the win-back discount this week?&quot;</td>
-<td>ranking</td>
-<td>Continuous, at volume; validate out of time, ship behind a holdout</td>
+<td>ranking, by uplift</td>
+<td>Continuous, at volume; a discount is an intervention, so uplift on randomised rows; validate out of time, ship behind a holdout</td>
 </tr>
 <tr>
 <td>&quot;Forecast Q4 signups. New pricing lands in November.&quot;</td>
@@ -381,7 +384,7 @@ and the prior record, from the experiment's numbers.</li>
 <td>Random folds on time-ordered data; rerun out of time, report lift at k</td>
 </tr>
 <tr>
-<td>&quot;We have 300 conversions a month. Build a propensity model.&quot;</td>
+<td>&quot;We have 300 conversions a month and three months of history. Build a propensity model.&quot;</td>
 <td>not fundable</td>
 <td>Too few outcomes to separate a model from the base rate; hand back a rule</td>
 </tr>
@@ -422,9 +425,9 @@ that has not been tested.</p>
 error on the training window (Hyndman and Koehler's MASE):</p>
 <ul>
 <li><strong>MASE below 1</strong>: the model beats the naive by that factor.</li>
-<li><strong>MASE at or above 1</strong>: the naive did as well. The naive is the
-forecast, and the model is retired or reworked. This is a verdict, not
-a tuning note.</li>
+<li><strong>MASE at or above 1</strong>: on a one-step horizon, the naive did as well. The
+naive is the forecast, and the model is retired or reworked. This is a
+verdict, not a tuning note.</li>
 </ul>
 <p>The result also shows the naive's error on the test window: the naive
 forecast made at the cutoff, scored on the same dates as the model. That
@@ -666,7 +669,7 @@ to.</p>
 ROUTE             &lt;in words: what came in · what kind it is · why it lands here&gt;
 DECISION          &lt;who decides what, by when; what each answer would change&gt;
 KNOWN             &lt;what the lookup found, linked, or &quot;none found&quot;&gt;
-TRUST             &lt;the metric's status today, and the date it was checked&gt;
+TRUST             &lt;the metric's status today, or the light check's result, and the date&gt;
 READ-BACK         &lt;when the result comes back, and who brings it&gt;
 
 GATHERS
@@ -683,6 +686,8 @@ MUST SHOW
   [ ] each known change outside the forecast, never folded into it
   [ ] below several full seasons: the naive, an interval from its past errors, and the history at which a model becomes checkable
 
+OPEN              &lt;each line nobody has answered, and who fills it, or &quot;none&quot;&gt;
+
 COMES BACK        no prior record; checking-results files the forecast as a knowledge entry, and the actual goes beside it when the window closes
 </code></pre></div>
 <p>A line that does not apply says &quot;none&quot; and why (&quot;loss: none, the forecast
@@ -692,24 +697,23 @@ never read as an effect: that is a design brief's question, at door C.</p>
 </details>
 <details class="refdoc" id="ref-model-brief"><summary><span class="lab">template</span> <span class="rt">Model brief</span> <span class="fn">model-brief.md</span></summary>
 <h2>Model brief</h2>
-<p>Written for the team's ML platform, or for bluML when the model will run
-inside the product, before any model is fitted. The header comes from the
-route record (<code>routing-questions</code> defines each field); the must-show list
-is what <code>checking-results</code> holds the validation to.</p>
+<p>Written for the team's ML platform, before any model is fitted. The header
+comes from the route record (<code>routing-questions</code> defines each field); the
+must-show list is what <code>checking-results</code> holds the validation to.</p>
 <div class="codecopy"><button type="button" class="copy">Copy</button><pre><code class="language-text">MODEL BRIEF       &lt;the repeated decision, in one line: who gets what, how often&gt;
 
 ROUTE             &lt;in words: what came in · what kind it is · why it lands here&gt;
 DECISION          &lt;who decides what, by when; what each answer would change&gt;
 KNOWN             &lt;what the lookup found, linked, or &quot;none found&quot;&gt;
-TRUST             &lt;the outcome's status today, and the date it was checked&gt;
+TRUST             &lt;the outcome's status today, or the light check's result, and the date&gt;
 READ-BACK         &lt;when the result comes back, and who brings it&gt;
 
 GATHERS
-  output          &lt;a ranking | an allocation | a forecast every period&gt;
+  output          &lt;a ranking | an allocation&gt;
   kind            &lt;propensity | uplift; uplift needs randomised rows, else a pre-registration first&gt;
   outcome         &lt;the label · its horizon in days · positives in total and in the out-of-time window&gt;
   current rule    &lt;what decides today, as the requester describes it; the model and its launch test are judged against it, never against random picks&gt;
-  volume          &lt;eligible units per period and positives, as the team counts them, or &quot;open: &lt;who counts&gt;&quot;; never assumed&gt;
+  volume          &lt;eligible units per period and positives, as the team counts them, or a line under OPEN with who counts; never assumed&gt;
   operating point &lt;how far down the ranking the decision acts, set by the treatment's cost or the capacity&gt;
   features        &lt;each source, and when it is known at scoring time&gt;
 
@@ -725,11 +729,14 @@ MUST SHOW
   [ ] a launch test against the current rule, with a permanent holdout when the decision runs continuously
   [ ] below the volume bar: a written rule, and the volume at which a model becomes checkable
 
+OPEN              &lt;each line nobody has answered, and who fills it, or &quot;none&quot;&gt;
+
 COMES BACK        the launch test returns through routing door B as a result; offline scores are filed with their expiry event and never enter the prior store
 </code></pre></div>
-<p>A line that does not apply says &quot;none&quot; and why (&quot;kind: none, a forecast
-every period&quot;), never blank. An uplift model stays with this brief to the
-end; any other model that runs inside the product goes to bluML with it.</p>
+<p>A line that does not apply says &quot;none&quot; and why (&quot;calibration: none, the
+scores only rank&quot;), never blank. An uplift model stays with this brief to
+the end; with bluML installed, any other model that runs inside the product
+goes to bluML instead, before this brief is written.</p>
 
 </details>
 <details class="refdoc" id="ref-scenario-brief"><summary><span class="lab">template</span> <span class="rt">Scenario brief</span> <span class="fn">scenario-brief.md</span></summary>
@@ -743,7 +750,7 @@ the scenario to.</p>
 ROUTE             &lt;in words: what came in · what kind it is · why it lands here&gt;
 DECISION          &lt;who decides what, by when; what each answer would change&gt;
 KNOWN             &lt;what the lookup found, linked, or &quot;none found&quot;&gt;
-TRUST             &lt;the metric's status today, and the date it was checked&gt;
+TRUST             &lt;the metric's status today, or the light check's result, and the date&gt;
 READ-BACK         &lt;when the result comes back, and who brings it&gt;
 
 GATHERS
@@ -759,6 +766,8 @@ MUST SHOW
   [ ] for each assumption, the value at which the plan changes
   [ ] the assumed effect to measure first: its range crosses that value, and it is the cheapest of those to measure
   [ ] competing levers stated as overlapping or as alternatives, never added
+
+OPEN              &lt;each line nobody has answered, and who fills it, or &quot;none&quot;&gt;
 
 COMES BACK        the effect to measure first goes to routing door C as a hypothesis; the rest is filed by checking-results
 </code></pre></div>

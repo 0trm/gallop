@@ -44,13 +44,14 @@ Style, wording and naming are a Nit at most. Report at most five Nits.
   `docs/orchestration.md`, and the cases in `evals/routing-questions/` against
   the table. The worked tables of `forming-hypotheses` and `building-models`
   and their folders in `evals/` get the same check.
-- A fact the change edits in one file that another file also states (a figure
-  and its page, a skill and `docs/orchestration.md` or the loop page, the install
-  line on the install, about and home pages) changes in every copy in the same
-  pull request. [#17](https://github.com/0trm/gallop/pull/17),
+- A fact the change edits in one file that another file also states (a
+  figure and its page, a skill and `docs/orchestration.md` or the loop page,
+  the install line in the README and on the install and home pages) changes
+  in every copy in the same pull request.
+  [#17](https://github.com/0trm/gallop/pull/17),
   [#18](https://github.com/0trm/gallop/pull/18) and
-  [#20](https://github.com/0trm/gallop/pull/20) each left a copy behind, which
-  [#22](https://github.com/0trm/gallop/pull/22) and
+  [#20](https://github.com/0trm/gallop/pull/20) each left a copy behind,
+  which [#22](https://github.com/0trm/gallop/pull/22) and
   [#23](https://github.com/0trm/gallop/pull/23) fixed for #20.
 - A change to the hand-off between `building-models` and bluML, or a fix bluML
   shares, names its sibling pull request in 0trm/bluml, as

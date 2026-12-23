@@ -42,16 +42,16 @@ as long as it is labelled description:
 
 - The metric's trajectory annotated with the event date, against its own
   seasonal history, with no effect claimed.
-- Bounding: "if the entire month-over-month change were the campaign, the
-  ceiling is X; the floor is indistinguishable from zero." Bounds are
-  defensible where point estimates are not.
+- The counts as they stand, before and after, with the dates and what else
+  ran. The change between them is not the effect, and not a ceiling on it:
+  without the campaign the metric might have fallen.
 - A forward monitoring plan: what would have to stay elevated, for how
   long, to be even consistent with an effect.
 
 ## File the refusal
 
 The routing and the reason go into the knowledge base through
-`checking-results` (decision: `no-measurement`, with the offer recorded).
+`checking-results` (decision: no measurement, with the offer recorded).
 Eight months later, when the question returns, the entry is the difference
 between re-litigating the refusal and pointing at it, and the count of
 refusals per quarter is itself the argument for the holdout policy.

@@ -78,15 +78,17 @@ one unit changes another unit's experience. The full decision guides are
   breaks the analysis before it starts.
 - If units share supply, a feed, a market, an inventory, or each other's
   attention, the control group gets treated through the back door and the
-  effect reads larger than it is. That is **switchback or cluster
-  randomisation, decided now or never**. No sample size fixes interference,
-  and no correction factor does. Ask what the platform can assign, and
-  check that the primary and the guardrails can be read by arm under that
-  design before the decision date. When they cannot, the reply says the
-  test cannot support the decision by then and offers a later date or a
-  decision without it. A user split is not the fallback for a named
-  shared resource, and a small or cosmetic change does not lift this: a win
-  on a user split cannot tell a gain from a transfer between users.
+  effect is biased: usually too large when units compete for one supply, in
+  either direction on a feed. That is **switchback or cluster randomisation,
+  or a split of the shared budget or slate, decided now or never**. No
+  sample size fixes interference, and no correction factor does. Ask what
+  the platform can assign, and check that the primary and the guardrails can
+  be read by arm under that design before the decision date. When they
+  cannot, the reply says the test cannot support the decision by then and
+  offers a later date or a decision without it. A user split is not the
+  fallback for a named shared resource, and a small or cosmetic change does
+  not lift this: a win on a user split cannot tell a gain from a transfer
+  between users.
 - One live test per surface, in its own layer. Splitting the same scarce
   audience across concurrent tests buys the same answers with wider
   intervals plus an interaction risk nobody will notice.
@@ -133,11 +135,11 @@ value:
    or decide it untested and record that we did.
 
 Plan **CUPED** now, not at read time. A pre-period covariate cuts the
-standard error by the square root of one minus its squared correlation
-with the outcome, so the covariate is named in the pre-registration and
-fully determined before the first unit is exposed. A covariate chosen
-after launch may overlap the test, and then it subtracts part of the true
-effect.
+standard error to a share of what it was, the square root of one minus its
+squared correlation with the outcome, so the covariate is named in the
+pre-registration and fully determined before the first unit is exposed. A
+covariate chosen after launch may overlap the test, and then it subtracts
+part of the true effect.
 
 The duration is the run that reaches the MDE at the traffic the surface
 has. A test needing seven weeks will contain a holiday or a season;
@@ -166,15 +168,15 @@ because the test looks exactly like a test that ran.
 
 ## Choice 4 · The decision rule, before launch
 
-Written on the ticket before traffic starts, in the form: *if the interval
-excludes X, we ship; otherwise we do not.* X is a number the decider
-confirmed: ask them first, in product words, how much better or worse it
-has to get for them to choose each way, and offer a break-even against the
-cost only when they cannot say. That form is for the platform. The decider reads the same rule
-first, with no method word in it and the number filled in: "keep it if the
-report's low estimate is still above 2 points; otherwise take it out", with
-who or what produces that report. A message the decider will paste or
-approve carries only that sentence. Plus:
+Written on the ticket before traffic starts, in the form: *if the whole
+interval is better than X, we ship; otherwise we do not.* X is a number the
+decider confirmed: ask them first, in product words, how much better or
+worse it has to get for them to choose each way, and offer a break-even
+against the cost only when they cannot say. That form is for the platform.
+The decider reads the same rule first, with no method word in it and the
+number filled in: "keep it if the report's low estimate is still above 2
+points; otherwise take it out", with who or what produces that report. A
+message the decider will paste or approve carries only that sentence. Plus:
 
 - **Guardrails attached up front**: crashes, latency, refunds,
   unsubscribes, and the gaming guardrail from the metric's definition. A

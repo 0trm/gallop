@@ -1,10 +1,10 @@
 # The promotion checklist
 
 A metric moves from `provisional` to `trusted` only when every item below
-passes. Trusted is the status that licenses primary or guardrail duty in an
-experiment; everything else is context. Each item is a line the floor
-brief's result must show. Record the date the checklist passed, and run it
-again after any definition change.
+passes. Trusted is the status that licenses a metric as an experiment's
+primary; a guardrail without it is a mark on the result. Each item is a line
+the floor brief's result must show. Record the date the checklist passed,
+and run it again after any definition change.
 
 ## 1 · Definition closed
 
@@ -51,9 +51,9 @@ who arbitrates the next disagreement and who signs off on version changes.
 Enough history exists to know the metric's normal variance: week-over-week
 movement under no intervention, the shape of its seasonality, and the size
 of day-level noise. Without this, no experiment on the metric can be sized
-honestly and no move on it can be told from noise. The result shows at
-least eight weeks of daily values and records the typical week-over-week
-swing beside the definition.
+honestly and no move on it can be told from noise. The result shows at least
+eight weeks of daily values and records the typical week-over-week swing
+beside the definition, with the length of history it comes from.
 
 ## 7 · Sensitivity plausible
 

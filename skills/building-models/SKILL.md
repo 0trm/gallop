@@ -1,6 +1,6 @@
 ---
 name: building-models
-description: "Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform or bluML (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention. When the model will run inside the product, is not an uplift model and bluML is installed, bluML's framing-models takes it after steps 0 to 2."
+description: "Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention. When the model will run inside the product, is not an uplift model and bluML is installed, bluML's framing-models takes it after steps 0 to 2."
 ---
 
 # Building models
@@ -17,7 +17,7 @@ This skill writes three briefs and fits nothing:
   [templates/forecast-brief.md](templates/forecast-brief.md);
 - the **scenario brief**, for its planning model:
   [templates/scenario-brief.md](templates/scenario-brief.md);
-- the **model brief**, for its ML platform, or for bluML:
+- the **model brief**, for its ML platform, unless bluML takes the build:
   [templates/model-brief.md](templates/model-brief.md).
 
 **On every reply:** with no route record in the conversation yet, load
@@ -87,11 +87,11 @@ Three things have to be true. Routing checked only the first.
   ranking or an allocation belongs here only when it is decided
   continuously. A ship-or-kill call made once needs an effect size, not a
   forecast: send it back to routing door C.
-- **The floor holds.** The outcome the model predicts is trusted, on a
-  date: the registry's line, or a floor brief's filed result. A model fits
-  noise and reports confidence; it amplifies an instrumentation problem
-  rather than revealing it. If the outcome is provisional or disputed, the
-  floor brief comes first.
+- **The floor holds.** The outcome the model predicts passed routing's trust
+  check on a date: `trusted` status, or the light check when the team keeps
+  no registry. A model fits noise and reports confidence; it amplifies an
+  instrumentation problem rather than revealing it. If the outcome is
+  provisional or disputed, the floor brief comes first.
 - **Volume and history.** For a classifier, a few hundred positive
   outcomes in the out-of-time window alone, and about a thousand in total;
   for a forecast, several full seasons. Below that the validation cannot
@@ -113,10 +113,11 @@ The request names one output, and the output names the brief.
 
 - **A forecast**: a metric's value in a future window, a point and an
   interval conditional on nothing changing. The forecast brief.
-- **A plan's levers**: where the number lands if someone pulls a lever,
-  or what it would take to reach a target. The scenario brief, built on a
-  no-change forecast. A change already decided inside the horizon is not a
-  lever being weighed: it is step 3's two objects.
+- **A plan's levers**: where the number lands if someone pulls a lever, or
+  which of the levers named would reach a target. The scenario brief, built
+  on a no-change forecast. A target with no lever is a forecast. A change
+  already decided inside the horizon is not a lever being weighed: it is
+  step 3's two objects.
 - **A ranking**: units ordered by an expected outcome, acted on from the
   top, with the operating point: how far down the list the decision goes.
   The model brief.
@@ -177,8 +178,10 @@ A forecast is conditional on nothing changing, and it has to beat the
 seasonal naive: last season's value for the same period, the forecast
 anyone could make at the cutoff without a model.
 
-The template holds what it gathers and must show. At a MASE of 1 or above,
-the naive is the forecast. Baselines, the multi-step case and intervals:
+The template holds what it gathers and must show. On a one-step horizon, a
+MASE of 1 or above makes the naive the forecast; on a longer one, the
+model's error against the naive made at the cutoff decides. Baselines, the
+multi-step case and intervals:
 [reference/forecast-baselines.md](reference/forecast-baselines.md).
 
 A launch inside the horizon is the failure mode in its purest form. The
@@ -304,10 +307,10 @@ One of four, stated with the evidence beside it:
 |---|---|---|
 | "Build a churn model so we can see if the retention emails work." | split | The model targets; the emails' effect is an experiment |
 | "Score users by churn risk and send the riskiest 20% the discount." | uplift, not propensity | Sure things and lost causes top a propensity list; randomise the offer first |
-| "Which users get the win-back discount this week?" | ranking | Continuous, at volume; validate out of time, ship behind a holdout |
+| "Which users get the win-back discount this week?" | ranking, by uplift | Continuous, at volume; a discount is an intervention, so uplift on randomised rows; validate out of time, ship behind a holdout |
 | "Forecast Q4 signups. New pricing lands in November." | two objects | A forecast under no change, and the pricing effect as a causal question |
 | "Our churn model has 0.94 AUC on cross-validation. Ship it?" | not validated | Random folds on time-ordered data; rerun out of time, report lift at k |
-| "We have 300 conversions a month. Build a propensity model." | not fundable | Too few outcomes to separate a model from the base rate; hand back a rule |
+| "We have 300 conversions a month and three months of history. Build a propensity model." | not fundable | Too few outcomes to separate a model from the base rate; hand back a rule |
 | "Build a demand forecast for the regional warehouse." | forecast | Beat the seasonal naive or ship the naive; intervals widen with horizon |
 | "The forecast beat plan by 8%, so the campaign worked." | refuse | A forecast error is not an effect size; route to the causal branch |
 | "We need 12,000 paid signups next year. What would it take: more ad spend, a price cut, or both?" | scenario | The no-change forecast and each lever's effect side by side, each with its source; the range that flips the plan, and which effect to measure first |

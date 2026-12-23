@@ -35,6 +35,8 @@ MUST SHOW
   [ ] a break: its date and size, recorded where every later read sees it
   [ ] the status it leaves: trusted, provisional or deprecated, dated
 
+OPEN              <each line nobody has answered, and who fills it, or "none">
+
 COMES BACK        the parked question resumes at routing step 3
 ```
 

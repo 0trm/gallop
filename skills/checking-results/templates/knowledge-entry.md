@@ -10,7 +10,7 @@ an entry is written for someone searching in a year.
 FILED             <date · surfaces · route record id · status: settled | decision pending: <who decides, by when> | superseded by <link>>
 
 DECISION          <what changed on the answer, and who made the call: a named person, a named choice>
-METHOD            <the brief it ran under and the design: experiment · its · did · synthetic_control · matching · iv · forecast · scenario · model · no measurement; one line on why>
+METHOD            <the brief it ran under and the design: experiment · its · did · synthetic_control · matching · iv · analysis · dashboard · forecast · scenario · model · no measurement; one line on why>
 THE NUMBER        <the shrunk effect, unit, interval, n, dates; for a null, the interval and the MDE;
                    for a refusal, why no number exists; for a forecast, the point, the interval and
                    the baseline it beat, and the actual beside them once the window closes>
