@@ -27,6 +27,8 @@ MUST SHOW
   [ ] a knowledge entry on the question, losses, nulls and refusals written with the care of wins; for a floor brief, its dated status
   [ ] for an effect only, a prior record: a randomised test's result, a model's launch test included, or a design brief's
 
+OPEN              <each line nobody has answered, and who fills it, or "none">
+
 COMES BACK        what it files is what the next lookup reads
 ```
 

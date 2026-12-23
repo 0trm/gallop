@@ -15,7 +15,7 @@ push, and the route stays.
 
 | The message brings | Load, and write |
 |---|---|
-| A second figure for the metric, no agreed definition, an event that broke or was renamed | `defining-metrics`: the floor brief, with the first question parked |
+| A second figure for the metric, no agreed definition, an event that broke or was renamed | `defining-metrics`: the floor brief, with the first question parked; for a change already out and a break with a known date the read can go round, the floor brief beside the design brief |
 | A change that was not randomised, and a market, a group or a period to compare it with | `choosing-causal-designs`: the design brief, or the exit no defensible number |
 | A split, a holdout, a staggered start, how long to run | `designing-experiments`: the pre-registration |
 | A forecast, a plan with levers, a score, who gets what | `building-models`: its brief |

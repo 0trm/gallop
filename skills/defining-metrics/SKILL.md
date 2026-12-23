@@ -146,14 +146,13 @@ the numbers before and after are read as two series.
 
 ## The promotion gate
 
-A metric is **trusted**, fit for primary or guardrail duty in an
-experiment, only when the checklist in
-[reference/promotion.md](reference/promotion.md) passes: definition closed,
-one source of truth, instrumentation validated end to end, gaming
-statement, owner, stability known, sensitivity plausible. Until then it is
-**provisional**: usable for exploration, barred from decisions and from
-the prior store. Retired definitions become **deprecated**, kept so old
-results stay interpretable.
+A metric is **trusted**, fit to be an experiment's primary, only when the
+checklist in [reference/promotion.md](reference/promotion.md) passes:
+definition closed, one source of truth, instrumentation validated end to
+end, gaming statement, owner, stability known, sensitivity plausible. Until
+then it is **provisional**: usable for exploration, barred from decisions
+and from the prior store. Retired definitions become **deprecated**, kept so
+old results stay interpretable.
 
 ## The provisional exit
 
@@ -175,10 +174,11 @@ proceed on a provisional metric when all three hold:
   prior record and no knowledge entry. It answers one decision and dies
   with it.
 
-The exit opens toward description only, where a hypothesis is the
-hand-back anyway. An experiment's primary or guardrail metric is trusted
-or the experiment does not run; `designing-experiments` has no equivalent
-hatch, and this one does not reach it.
+The exit opens toward description only, where a hypothesis is the hand-back
+anyway. An experiment's primary metric is trusted or the experiment does not
+run; `designing-experiments` has no equivalent hatch, and this one does not
+reach it. An untrusted guardrail does not stop the experiment: it is a mark
+on the result.
 
 ## The exit's backlog
 

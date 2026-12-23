@@ -366,7 +366,7 @@ Each sub-type runs the spine, then takes the first row that holds.
 | 3 Launch planned | no exposure log | floor brief (log exposure first) |
 | | a flag or a holdout | pre-registration |
 | | ships to everyone at once, a holdout declined | design brief, written before launch |
-| 4 Launch shipped | it changed the measurement | floor brief (record the break) |
+| 4 Launch shipped | it changed the measurement | floor brief (record the break; if dated, a design brief too) |
 | | no record of who got it, only a proxy | exit: no defensible number; log exposure next time |
 | | a comparison exists | design brief, and a booked read |
 | | none | exit: no defensible number; a holdout next time |
@@ -434,7 +434,7 @@ only what has happened: a call reads "pending: <who>" until that person
 makes it.
 
 - **Backlog**: nobody decides anything differently on the answer, or the
-  decision is already made (step 0).
+  decision is already made, and the lookup settles nothing (step 0).
 - **Send the link**: answered before, or a descriptive request for a
   number already on a dashboard (step 1).
 - **Noise**: the move sits inside the metric's usual swing (door B).
@@ -457,8 +457,8 @@ makes it.
 ## The route record
 
 Kept in the team's issue tracker, filled as you route, one per question: the
-question in the requester's words, the door and sub-type, the header's
-fields, the path through the tree and the final node.
+question in the requester's words, the door and sub-type, the metric it
+rests on, the header's fields, the path through the tree and the final node.
 
 ## The stack profile
 

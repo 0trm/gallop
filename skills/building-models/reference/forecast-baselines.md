@@ -21,9 +21,9 @@ MASE scales the model's error on the test window by the seasonal naive's
 error on the training window (Hyndman and Koehler's MASE):
 
 - **MASE below 1**: the model beats the naive by that factor.
-- **MASE at or above 1**: the naive did as well. The naive is the
-  forecast, and the model is retired or reworked. This is a verdict, not
-  a tuning note.
+- **MASE at or above 1**: on a one-step horizon, the naive did as well. The
+  naive is the forecast, and the model is retired or reworked. This is a
+  verdict, not a tuning note.
 
 The result also shows the naive's error on the test window: the naive
 forecast made at the cutoff, scored on the same dates as the model. That

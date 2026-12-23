@@ -28,6 +28,8 @@ MUST SHOW
   [ ] alerts fire at the stated swing
   [ ] a review booked on the retire-by date, and removal if nobody decides from it
 
+OPEN              <each line nobody has answered, and who fills it, or "none">
+
 COMES BACK        its alerts arrive at routing door B as "metric moved"
 ```
 

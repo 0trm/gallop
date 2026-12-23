@@ -21,7 +21,7 @@ GATHERS
   design          <from the selection table, chosen before any estimate: its | did | synthetic_control | matching | iv | none>
   other shocks    <campaigns, price changes, releases, calendar events inside the window, and which units each reached; asked, not assumed>
   post-window     <the window to read, fixed now, matched to the mechanism's timescale>
-  decision rule   if the effect's interval excludes <X>, <keep>; if it excludes <Y>, <revert>; anything between, <named action>; fixed before any estimate
+  decision rule   if the effect's whole interval is better than <X>, <keep>; if all of it is worse than <Y>, <revert>; anything between, <named action>; fixed before any estimate
                   every condition has a number: pre-trend within <limit>, each guardrail within <limit>
                   a guardrail past its limit: <revert>, or <who>'s recorded call to keep it; a failed check: no result, nothing released
   before launch   <for a planned launch with no flag: the comparison chosen before it ships>
@@ -32,6 +32,8 @@ MUST SHOW
   [ ] the falsification checks the design's reference lists, run and passed
   [ ] what would change the answer: the threat the design cannot exclude
   [ ] the effect with its interval, wider than its standard error where assumption risk dominates
+
+OPEN              <each line nobody has answered, and who fills it, or "none">
 
 COMES BACK        through routing door B to checking-results; recorded under its own design, never as an experiment
 ```

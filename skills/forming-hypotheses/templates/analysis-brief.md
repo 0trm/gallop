@@ -15,14 +15,14 @@ READ-BACK         <when the result comes back, and who brings it>
 
 GATHERS
   move            <the move against a baseline that could have been wrong: same period last year, trend, season>
-  usual swing     <the metric's week-to-week standard deviation over the last year>
+  usual swing     <the metric's week-to-week standard deviation over the last year, or the shorter history there is, eight weeks at least, its length stated>
   shipped         <every release, tag, app version, consent or filter change in the window>
   cuts            <the dimensions and levels planned, counted in advance: N cuts>
   sizing          <the surface's traffic · past effects on this metric, or "none on record" · the change's cost>
   usage read      <the feature's exposure, the base every rate divides by · the questions set before launch>
 
 MUST SHOW
-  [ ] the floor checks run: raw volumes by day, what shipped, a source-of-truth count, the calendar
+  [ ] the floor checks run: raw volumes by day, what shipped, a source-of-truth count, the calendar, any change to the definition
   [ ] mix and rate summing to the change, and the funnel step carrying most of it
   [ ] every cut examined, counted, beside the false-discovery adjustment
   [ ] sizing: the ceiling, the anchored estimate (or "unanchored"), the MDE at this traffic,
@@ -31,7 +31,9 @@ MUST SHOW
   [ ] the verdict, with no effect size claimed: the floor first · noise · a hypothesis · too small to test
   [ ] a hypothesis written as: if we change X, metric Y moves by about Z, because W
 
-COMES BACK        a hypothesis goes to routing door C at stage 2; anything else is filed by checking-results
+OPEN              <each line nobody has answered, and who fills it, or "none">
+
+COMES BACK        checking-results files a knowledge entry; a hypothesis also goes to routing door C at stage 2
 ```
 
 One brief per question, attached to the question issue. A line that does

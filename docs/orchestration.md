@@ -20,7 +20,8 @@ request arrives
              1 what-if · 2 hypothesis · 3 launch planned · 4 launch shipped
        │
        ├─ the spine, for every sub-type
-       │     step 0 · the decision    none, or already made: exit, the backlog
+       │     step 0 · the decision    none, or already made, and the lookup
+       │                              settles nothing: exit, the backlog
        │     step 1 · the lookup      settled, or a descriptive request for a number
        │                              on a dashboard: exit, send the link
        │     step 2 · trust           not trusted: the floor brief (defining-metrics),
@@ -33,8 +34,8 @@ request arrives
                       forecast        building-models: forecast brief, scenario brief
              step 4 · continuous      building-models: model brief
                                       (with bluML installed, a model that runs inside
-                                      the product goes to bluML after steps 0 to 2,
-                                      uplift excepted)
+                                      the product goes to bluML after steps 0 to 2 of
+                                      building-models, uplift excepted)
              step 5 · who assigns     designing-experiments: pre-registration
                                       choosing-causal-designs: design brief
                                       (exits: send back for no mechanism; no
@@ -60,7 +61,7 @@ check read last.
 | Brief | Skill | Kind of tool | Comes back as |
 |---|---|---|---|
 | Floor brief | `defining-metrics` | semantic layer, tracking plan | the parked question resumes at routing step 3 |
-| Analysis brief | `forming-hypotheses` | product analytics notebook | a hypothesis at door C, stage 2; else filed |
+| Analysis brief | `forming-hypotheses` | product analytics notebook | a knowledge entry; a hypothesis also at door C, stage 2 |
 | Dashboard brief | `forming-hypotheses` | BI tool, owned by data engineering | its alerts arrive at door B as a metric moved |
 | Pre-registration | `designing-experiments` | experimentation platform | a result at door B |
 | Design brief | `choosing-causal-designs` | causal inference notebook | a result at door B, filed under its own design |

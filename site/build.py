@@ -72,8 +72,8 @@ FIGURES = {
         "One illustrative result. The prior is tight and the result is noisy, so the weight on "
         "the data is 0.08 and the planning number is a third of the reported one."),
     ("skills/designing-experiments", "p:Plan <strong>CUPED</strong>"): ("cuped.svg",
-        "Why the covariate is planned now: the standard error falls by sqrt(1 minus rho squared), "
-        "so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic."),
+        "Why the covariate is planned now: the standard error falls to sqrt(1 minus rho squared) of what "
+        "it was, so a pre-period covariate at rho 0.7 buys the same precision as doubling the traffic."),
     ("loop", "Route, brief, file"): ("loop.svg",
         "Solid arrows are the path a request takes; the dashed one brings what was filed back to the "
         "next lookup. The tool's work is the one step outside gallop.", "wide"),

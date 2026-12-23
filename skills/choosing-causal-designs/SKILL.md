@@ -106,14 +106,14 @@ a failure. Saying "there is no defensible number here" out loud beats
 shipping a number that dissolves under the first follow-up question, and
 the reference file says what to offer instead.
 
-One row needs guarding against a tempting misread: a **campaign or
-marketing push that ran everywhere at once is not an ITS candidate**, even
-though "everyone, one date" appears to match. ITS needs a discrete switch
-in the product itself; a media flight is a diffuse, ramping shock whose
-effect shape is unknown, it usually arrives with seasonality and other
-pushes, and the pre-trend projection cannot separate any of that. That
-case takes the last row: bounds at most, a referral to whoever owns mix
-modelling or panel data, and a holdout designed into the next flight.
+One row needs guarding against a tempting misread: a **campaign or marketing
+push that ran everywhere at once is not an ITS candidate**, even though
+"everyone, one date" appears to match. ITS needs a discrete switch in the
+product itself; a media flight is a diffuse, ramping shock whose effect
+shape is unknown, it usually arrives with seasonality and other pushes, and
+the pre-trend projection cannot separate any of that. That case takes the
+last row: no figure, a referral to whoever owns mix modelling or panel data,
+and a holdout designed into the next flight.
 
 The second row has its own misread: **two units, one treated, is still
 DiD.** An Android switch with iOS untouched has a comparison group, and the

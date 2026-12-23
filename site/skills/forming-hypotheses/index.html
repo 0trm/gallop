@@ -151,11 +151,11 @@ behavioural story told about a tracking change is this position's most
 expensive wrong answer. The output's first lines are the floor checks,
 before a single segment is cut: the numerator and the denominator events at
 their usual volumes, day by day; what shipped in the window; a
-source-of-truth count the tracking does not touch; and the calendar. When
-every funnel step falls by the same share on the same day and the step
-rates stay flat, the flow did not change: what is counted did, or who
-arrived. If any check is live, the question goes to the floor brief
-(<code>defining-metrics</code>). Checklist and tells:
+source-of-truth count the tracking does not touch; the calendar; and whether
+the metric's definition changed. When every funnel step falls by the same
+share on the same day and the step rates stay flat, the flow did not change:
+what is counted did, or who arrived. If any check is live, the question goes
+to the floor brief (<code>defining-metrics</code>). Checklist and tells:
 <a href="#ref-floor-first">reference/floor-first.md</a>.</p>
 <p>When the requester has already matched the number to a source of truth, the
 first analytical step is mix or rate (step 2), listed first in the reply.
@@ -166,11 +166,13 @@ advance, and a swollen denominator shows in the split as mix.</p>
 <p>The move is stated against a baseline that could have been wrong (the same
 period a year ago, the trend, the season, never just last week), beside the
 usual swing: the metric's week-to-week standard deviation over the last
-year. Both are gathered before the analysis starts, so the noise verdict is
-not made after looking. A move inside the usual swing is the exit noise:
-say so and stop. When nobody has given the usual swing, the first reply
-asks for it, for the total and for any segment the requester named, and
-offers no cause and no reading of a segment until it is known.</p>
+year, or over the history there is when that is shorter, never under eight
+weeks and with its length stated. Both are gathered before the analysis
+starts, so the noise verdict is not made after looking. A move inside the
+usual swing is the exit noise: say so and stop. When nobody has given the
+usual swing, the first reply asks for it, for the total and for any segment
+the requester named, and offers no cause and no reading of a segment until
+it is known.</p>
 <p>A change that shipped on the same date is a suspect, not a cause. With
 nothing seen broken, the reply advises no rollback, however cheap one is:
 it says what would show a fault, and a switch-off the requester chooses is
@@ -557,14 +559,14 @@ READ-BACK         &lt;when the result comes back, and who brings it&gt;
 
 GATHERS
   move            &lt;the move against a baseline that could have been wrong: same period last year, trend, season&gt;
-  usual swing     &lt;the metric's week-to-week standard deviation over the last year&gt;
+  usual swing     &lt;the metric's week-to-week standard deviation over the last year, or the shorter history there is, eight weeks at least, its length stated&gt;
   shipped         &lt;every release, tag, app version, consent or filter change in the window&gt;
   cuts            &lt;the dimensions and levels planned, counted in advance: N cuts&gt;
   sizing          &lt;the surface's traffic · past effects on this metric, or &quot;none on record&quot; · the change's cost&gt;
   usage read      &lt;the feature's exposure, the base every rate divides by · the questions set before launch&gt;
 
 MUST SHOW
-  [ ] the floor checks run: raw volumes by day, what shipped, a source-of-truth count, the calendar
+  [ ] the floor checks run: raw volumes by day, what shipped, a source-of-truth count, the calendar, any change to the definition
   [ ] mix and rate summing to the change, and the funnel step carrying most of it
   [ ] every cut examined, counted, beside the false-discovery adjustment
   [ ] sizing: the ceiling, the anchored estimate (or &quot;unanchored&quot;), the MDE at this traffic,
@@ -573,7 +575,9 @@ MUST SHOW
   [ ] the verdict, with no effect size claimed: the floor first · noise · a hypothesis · too small to test
   [ ] a hypothesis written as: if we change X, metric Y moves by about Z, because W
 
-COMES BACK        a hypothesis goes to routing door C at stage 2; anything else is filed by checking-results
+OPEN              &lt;each line nobody has answered, and who fills it, or &quot;none&quot;&gt;
+
+COMES BACK        checking-results files a knowledge entry; a hypothesis also goes to routing door C at stage 2
 </code></pre></div>
 <p>One brief per question, attached to the question issue. A line that does
 not apply says &quot;none&quot; and why (a usage read has no sizing line). If a floor
@@ -608,6 +612,8 @@ MUST SHOW
   [ ] only trusted definitions, each linked to where it is defined
   [ ] alerts fire at the stated swing
   [ ] a review booked on the retire-by date, and removal if nobody decides from it
+
+OPEN              &lt;each line nobody has answered, and who fills it, or &quot;none&quot;&gt;
 
 COMES BACK        its alerts arrive at routing door B as &quot;metric moved&quot;
 </code></pre></div>

@@ -11,7 +11,7 @@ FORECAST BRIEF    <the metric, its grain and the horizon, in one line>
 ROUTE             <in words: what came in · what kind it is · why it lands here>
 DECISION          <who decides what, by when; what each answer would change>
 KNOWN             <what the lookup found, linked, or "none found">
-TRUST             <the metric's status today, and the date it was checked>
+TRUST             <the metric's status today, or the light check's result, and the date>
 READ-BACK         <when the result comes back, and who brings it>
 
 GATHERS
@@ -27,6 +27,8 @@ MUST SHOW
   [ ] the error against the seasonal naive: MASE for one step, the naive made at the cutoff for a longer horizon; at 1 or above, the naive is the forecast
   [ ] each known change outside the forecast, never folded into it
   [ ] below several full seasons: the naive, an interval from its past errors, and the history at which a model becomes checkable
+
+OPEN              <each line nobody has answered, and who fills it, or "none">
 
 COMES BACK        no prior record; checking-results files the forecast as a knowledge entry, and the actual goes beside it when the window closes
 ```

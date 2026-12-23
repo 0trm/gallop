@@ -11,9 +11,9 @@ tools run every query, test and model.
 - **Route.** Every request enters through `routing-questions`: one of three
   doors (an ask, a number, a change), then the spine (the decision, the
   lookup, trust), then the tree to a final node or an exit.
-- **Brief.** Each final node but the return desk is a brief for a kind of
-  tool, written before the work: a shared header, what it gathers, and
-  what the result must show. Five skills hold the eight brief templates.
+- **Brief.** Each final node but an exit or the return desk is a brief for a
+  kind of tool, written before the work: a shared header, what it gathers,
+  and what the result must show. Five skills hold the eight brief templates.
 - **File.** `checking-results` holds the result to the brief's must-show
   lines, then files the belief, the knowledge entry and, for an effect, the
   prior record, which the next lookup reads.

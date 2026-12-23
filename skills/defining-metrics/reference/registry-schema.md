@@ -20,8 +20,8 @@ knowledge base through `checking-results`.
 | `status` | yes | `trusted`, `provisional`, or `deprecated`, with the date it was checked. Only trusted metrics carry a decision |
 | `provisional_reason` | if provisional | `blocked` (the promotion work cannot be done now) or `deferred` (it could be and has not been ranked) |
 | `promotion_blocker` | if provisional | The unmet [promotion checklist](promotion.md) item, by number, and for `blocked`, who owns closing it |
-| `owner` | no | The person who answers for the definition |
-| `notes` | no | Stability facts (typical weekly swing, seasonality), proxy bridge, version history |
+| `owner` | if trusted | The person who answers for the definition |
+| `notes` | stability facts, if trusted | Stability facts (typical weekly swing, seasonality), proxy bridge, version history |
 
 A `provisional` entry without `provisional_reason` and `promotion_blocker`
 is incomplete, the same way a route record with an empty field is not
