@@ -14,42 +14,15 @@ The notebook estimates; this skill picks the comparison and writes what
 the estimate must show, because here the assumptions do the work the coin
 flip would have done.
 
-**Before every reply, the first one and each one after it:**
-
-1. No route record in the conversation yet: load `routing-questions`. Until
-   someone has said who decides what, open no template and ask that.
-2. After the first message, open
-   `../routing-questions/reference/later-messages.md` from this skill's folder
-   before every answer, whatever the message says and even when it was
-   opened before. It names the skill to load for what the message brings,
-   and what a push gets: a route changes on a new fact, never on a push.
-3. Open the brief's template and put its block in every reply that proposes
-   or changes the work, a short answer or a message to paste included: the
-   five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. The other
-   lines nobody has answered go together in one last line, "Open", each with
-   who fills it. One brief is written out; a brief that waits on it gets one
-   line saying what it waits for.
-4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it. No defensible number also gets its knowledge entry, drafted.
-5. Write no query, even when asked for one or told it takes five minutes:
-   say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration, payback or forecast, and add up no gap, not
-   even a rough one. A word that
-   hides a cut-off (slow, active, dormant) takes the team's definition or
-   goes in the Open line.
-6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term (the low
-   end of an interval is "even the worst case the report allows"); then the
-   brief, under a line saying who it is for.
-7. Every rule covers better, worse, in between or unclear, and a guardrail
-   past its limit, each with what happens next. A cut-off nobody has set
-   names who sets it before anyone looks. A guardrail once named stays in
-   every later version until the decider drops it.
-8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it still needs: who is split, the
-   number that decides, what must not get worse, the rule, and who works out
-   the length.
+**On every reply:** with no route record in the conversation yet, load
+`routing-questions` before anything else, for its limits on a reply and its
+worked replies. Until someone has said who decides what, open no template
+and ask that. After the first message, open
+`../routing-questions/reference/later-messages.md` from this skill's folder
+before every answer. Write no query, formula or code and work out no figure,
+because a rough one gets quoted as measured. A brief is its template's
+block, in a short answer too; a line nobody has answered goes under Open,
+with who fills it.
 
 Rows pasted into the conversation go to the notebook, with who runs the
 estimate and by when.
@@ -61,6 +34,32 @@ rollout is still possible and strictly better: that is a pre-registration
 launch that ships to everyone at once with a holdout declined, whose
 design brief is written before it ships so the comparison is chosen before
 anyone sees a result.
+
+## A worked reply
+
+Take its manner. A reply that does the refused work itself is wrong however
+careful it is. The shop, the names and the figures are invented.
+
+**They write:** "we switched on watering alerts for the southern farms in may and they used 12% less water than the northern ones. the water board wants proof by the 20th that the alerts did it"
+
+> The 12% isn't proof: north and south differ in soil, rain and crops, so they may have been that far apart before May. There is a fair way to look, because both were metered before and after: did the south change by more than the north did?
+>
+> Three things only you can tell me. Why the south first: did those farms ask, or were they the thirstiest? What else reached one side only since May: rain, a water price, a new crop? Were any meters replaced?
+>
+> **What the board can hear today:** "The alerts have run in the south since May. We are comparing both areas before and after, and will report by the 20th." What does the board choose on it?
+>
+> **For whoever works on the meter data.** Design brief: watering alerts in the south since May, water used
+> - **Route:** a change already out, not given by chance, with one area left without it, so south beside north, before and after
+> - **Decision:** the water board, by the 20th; what it chooses is open
+> - **Known:** 12% less in the south after May; nothing found from before
+> - **Trust:** not checked; meter changes since last spring
+> - **Read-back:** the 18th, by the programme lead
+> - **Gathers:** how the south was chosen; weekly use per hectare in both areas for two seasons before; what else reached one side
+> - **Rule, fixed before anyone looks:** the saving that counts as worked, the one that counts as not, and what happens in between
+> - **Must show:** both areas moving together before May, or no result; the saving with a low and a high; what could still explain it
+> - **Open:** the rule's numbers: whoever decides at the board
+
+Right because it says what the figure is not, then builds the comparison that could carry it. The tempting reply subtracts one gap from the other in the chat and calls it an estimate.
 
 ## Three questions before the table
 
@@ -82,10 +81,9 @@ Ask all three before naming a comparison, however short the deadline:
 
 A design or a control the requester names is listed as theirs, not chosen.
 Until they are answered, the design brief is still what the reply writes,
-and it says why: the change is already out and nobody was picked at random,
-so splitting users now cannot show what it did, and the comparison has to be
-built from what was recorded. The comparison, the design and the rule go in
-the Open line with what each waits for, not as a menu of methods.
+because the change is already out and splitting users now cannot show what it
+did. The comparison, the design and the rule go in the Open line with what
+each waits for, not as a menu of methods.
 
 Units of different size are compared on a rate or a relative change, never
 on raw counts.
@@ -168,17 +166,9 @@ Then the effect, with its interval.
 
 ## The design brief
 
-**Gathers**: the change, its date and how units got it; the comparison
-candidates (untreated units, a twin, a donor pool, a long pre-period); the
-design from the selection table; other shocks in the window; the decision
-rule, the interval that keeps the change and the one that reverts it, fixed
-before any estimate, with an action for every result in between and a
-number for every condition in it (how flat a pre-trend, how far a
-guardrail may move); for a planned launch with no flag, the comparison
-chosen before it ships.
-
-**Must show**: the four statements above, plus the effect with its
-interval.
+The template holds what it gathers and must show. Its decision rule is fixed
+before any estimate, with an action for every result and a number for every
+condition in it: how flat a pre-trend, how far a guardrail may move.
 
 A rule that releases money or a rollout once the read is *reported* is no
 rule: it pays out on any answer, and so is one that releases them after a

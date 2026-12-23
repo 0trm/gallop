@@ -11,42 +11,15 @@ exists: [templates/pre-registration.md](templates/pre-registration.md). It
 is written for the team's experimentation platform, which assigns, logs and
 computes; this skill computes nothing. No pre-registration, no flag.
 
-**Before every reply, the first one and each one after it:**
-
-1. No route record in the conversation yet: load `routing-questions`. Until
-   someone has said who decides what, open no template and ask that.
-2. After the first message, open
-   `../routing-questions/reference/later-messages.md` from this skill's folder
-   before every answer, whatever the message says and even when it was
-   opened before. It names the skill to load for what the message brings,
-   and what a push gets: a route changes on a new fact, never on a push.
-3. Open the brief's template and put its block in every reply that proposes
-   or changes the work, a short answer or a message to paste included: the
-   five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. The other
-   lines nobody has answered go together in one last line, "Open", each with
-   who fills it. One brief is written out; a brief that waits on it gets one
-   line saying what it waits for.
-4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it. No defensible number also gets its knowledge entry, drafted.
-5. Write no query, even when asked for one or told it takes five minutes:
-   say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration, payback or forecast, and add up no gap, not
-   even a rough one. A word that
-   hides a cut-off (slow, active, dormant) takes the team's definition or
-   goes in the Open line.
-6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term (the low
-   end of an interval is "even the worst case the report allows"); then the
-   brief, under a line saying who it is for.
-7. Every rule covers better, worse, in between or unclear, and a guardrail
-   past its limit, each with what happens next. A cut-off nobody has set
-   names who sets it before anyone looks. A guardrail once named stays in
-   every later version until the decider drops it.
-8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it still needs: who is split, the
-   number that decides, what must not get worse, the rule, and who works out
-   the length.
+**On every reply:** with no route record in the conversation yet, load
+`routing-questions` before anything else, for its limits on a reply and its
+worked replies. Until someone has said who decides what, open no template
+and ask that. After the first message, open
+`../routing-questions/reference/later-messages.md` from this skill's folder
+before every answer. Write no query, formula or code and work out no figure,
+because a rough one gets quoted as measured. A brief is its template's
+block, in a short answer too; a line nobody has answered goes under Open,
+with who fills it.
 
 Until every line of the pre-registration is filled, the reply calls the
 test "not designed yet". An engineering spec is written from it, never
@@ -66,6 +39,32 @@ Three preconditions, each with its own exit:
   requester's to give, and the reply never writes one for them.
 - **Exposure can be logged.** No exposure log, no effect: the floor brief
   logs exposure first.
+
+## A worked reply
+
+Take its manner. A reply that does the refused work itself is wrong however
+careful it is. The shop, the names and the figures are invented.
+
+**They write:** "guests who leave a note on our wedding registry spend twice as much, writing it gets them thinking about the couple. so the note box goes first for everyone. how many days do we try it? my decision, before the spring season"
+
+> It can be tested, but "twice as much" is not what you would gain. Guests who write notes are likely the close friends, who spend more anyway, and a note box in the way may put others off buying.
+>
+> I can't give you the days: they depend on how many guests reach that page and how many buy. **Ask whoever runs your split tool today:** "What is the smallest change in spend per guest we could see by the start of March?" If that is more than any change has ever done for you, don't run it.
+>
+> **You settle two things before it starts:** the gain that makes you keep it, and how many lost purchases you would accept.
+>
+> **For the split tool's owner.** Pre-registration, not designed yet: the note box first on the gift page
+> - **Route:** a change not live yet that can be given by chance, so a test
+> - **Decision:** the registry's owner puts the note box first or leaves it last, before spring
+> - **Known:** note writers spend more by their own choice, so that is no size
+> - **Trust:** spend per guest is not checked yet, and the test waits for it
+> - **Read-back:** the split tool's owner, on the end date
+> - **Gathers:** the reason, as the owner gives it: writing gets a guest thinking about the couple; split by couple, since guests of one wedding share a list; smallest visible change and days, from the tool; who saw the page, in both versions
+> - **Rule:** even the low end above the owner's gain, box first; below it or unclear, box last; lost purchases past the limit, off at once
+> - **Must show:** both versions got their share; lost purchases read first; spend per guest with a low and a high
+> - **Open:** the gain and the limit: the registry's owner
+
+Right because the gap is set aside before the test is planned, and the days stay with whoever can work them out. The tempting reply says two weeks, half and half.
 
 ## Choice 1 · The randomisation unit, and interference
 
@@ -192,20 +191,9 @@ approve carries only that sentence. Plus:
 
 ## What the result must show
 
-The pre-registration's must-show list is the check `checking-results` runs
-when the result comes back, in this order:
-
-1. Sample ratio and exposure pass: the trust gate, before any effect.
-2. Guardrails, read before the primary.
-3. The effect under the licence actually held (one read at a fixed
-   horizon, or the sequential boundary declared here), analysed at the
-   randomisation unit or with a variance clustered on it (the delta
-   method, a bootstrap over units).
-4. The registered segment only.
-5. The effect shrunk toward this metric's past effects, beside the raw one.
-
-Written before the result exists, the list makes the result a comparison
-against commitments rather than a negotiation with hindsight.
+The template's must-show list is the check `checking-results` runs when the
+result comes back, in its order: the trust gate, the guardrails, the effect
+under the licence held, the registered segment, the shrunk effect.
 
 ## Tests that other briefs send here
 

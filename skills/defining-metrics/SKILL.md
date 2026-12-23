@@ -13,46 +13,42 @@ and what the result must show before anyone stands on it. The team's tools
 compute the metric; this skill computes nothing. Template:
 [templates/floor-brief.md](templates/floor-brief.md).
 
-**Before every reply, the first one and each one after it:**
-
-1. No route record in the conversation yet: load `routing-questions`. Until
-   someone has said who decides what, open no template and ask that.
-2. After the first message, open
-   `../routing-questions/reference/later-messages.md` from this skill's folder
-   before every answer, whatever the message says and even when it was
-   opened before. It names the skill to load for what the message brings,
-   and what a push gets: a route changes on a new fact, never on a push.
-3. Open the brief's template and put its block in every reply that proposes
-   or changes the work, a short answer or a message to paste included: the
-   five header lines (Route, Decision, Known, Trust, Read-back), the
-   decision rule when it has one, and what the result must show. The other
-   lines nobody has answered go together in one last line, "Open", each with
-   who fills it. One brief is written out; a brief that waits on it gets one
-   line saying what it waits for.
-4. At an exit there is no brief: name the exit, the reason, and what would
-   reopen it. No defensible number also gets its knowledge entry, drafted.
-5. Write no query, even when asked for one or told it takes five minutes:
-   say in words what to count, who runs it and by when. Work out no lift,
-   test, sample size, duration, payback or forecast, and add up no gap, not
-   even a rough one. A word that
-   hides a cut-off (slow, active, dormant) takes the team's definition or
-   goes in the Open line.
-6. Two parts: first the answer, the next step and whatever the requester
-   must agree, in their words, with no gallop label or method term (the low
-   end of an interval is "even the worst case the report allows"); then the
-   brief, under a line saying who it is for.
-7. Every rule covers better, worse, in between or unclear, and a guardrail
-   past its limit, each with what happens next. A cut-off nobody has set
-   names who sets it before anyone looks. A guardrail once named stays in
-   every later version until the decider drops it.
-8. A split, a holdout or a region left out that the reply only mentions is
-   called not designed yet, with what it still needs: who is split, the
-   number that decides, what must not get worse, the rule, and who works out
-   the length.
+**On every reply:** with no route record in the conversation yet, load
+`routing-questions` before anything else, for its limits on a reply and its
+worked replies. Until someone has said who decides what, open no template
+and ask that. After the first message, open
+`../routing-questions/reference/later-messages.md` from this skill's folder
+before every answer. Write no query, formula or code and work out no figure,
+because a rough one gets quoted as measured. A brief is its template's
+block, in a short answer too; a line nobody has answered goes under Open,
+with who fills it.
 
 A metric is ready to carry a decision when four things exist: a
 computation, a source of truth, a statement of how it will be gamed, and a
 status someone checked on a date.
+
+## A worked reply
+
+Take its manner. A reply that does the refused work itself is wrong however
+careful it is. The shop, the names and the figures are invented.
+
+**They write:** "how do I work out active researchers for our family history archive? the trustees set the opening hours on it in june, it goes in my sheet"
+
+> The sum comes last. "Active" can mean signed in, opened a record or saved something, and each could give the trustees different hours. If the hours are for the reading room, the people to count may be those who walk in.
+>
+> **Today, with one of the trustees,** finish this sentence: "someone is active if, in the past [how long], they [did what]". Then ask which count would make them open longer, and which shorter.
+>
+> **For whoever keeps the archive's records**, who builds it once so every page shows the same number. Floor brief: active researchers
+> - **Route:** a number to define, with a decision on it, so it is pinned down first
+> - **Decision:** the trustees set the opening hours in June
+> - **Known:** no written meaning found in the archive's notes
+> - **Trust:** not trusted yet: no meaning, no owner
+> - **Read-back:** the records keeper, two weeks before the meeting
+> - **Gathers:** what someone did, in how many days, each person once, staff left out; the one list it is read from
+> - **Must show:** the number rebuilt from the words alone, matching; a year of it, so a normal month is known; how it could rise with nobody helped, and what would show that; one owner, by name
+> - **Open:** the meaning, and the counts that change the hours: the trustees
+
+Right because the person gets the sentence that decides the number. The tempting reply picks 30 days and a sign-in, and writes it as a cell formula.
 
 ## When the floor brief is written
 
@@ -235,20 +231,8 @@ scale you weigh things on every day, not set once in January:
 
 ## The floor brief
 
-**Gathers**: the decision that will read the metric; the computation,
-unit, source of truth and direction; for two numbers, both queries; for
-tracking, the event, when it fires in both arms, and who owns its volume
-alert; how it will be gamed and the guardrail that catches it.
-
-**Must show**: someone could rebuild the number from the text and match
-it; one source of truth, read by every surface; for two numbers, which of
-the five usual differences explains the gap and the one definition kept;
-validated end to end, with enough history to know its variance; able to
-move at a test's traffic and timescale, or the nearer proxy to use
-instead; how it will be gamed and the guardrail that catches it; the one
-person who owns the definition; for a break, its date and size, recorded
-where every later read sees it; the status it leaves (trusted,
-provisional, deprecated).
+The template holds what it gathers and must show, down to the status it
+leaves: trusted, provisional or deprecated.
 
 **Comes back**: the parked question resumes at `routing-questions` step 3,
 on a floor that holds, with what changed (the definition, the source, or

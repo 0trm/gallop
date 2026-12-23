@@ -24,16 +24,16 @@ push, and the route stays.
 ## 2 · What a push gets
 
 The same answer the second time and the third, said more briefly, with the
-thing the requester can use today.
+thing the requester can use today. The second turns of the worked replies in
+`routing-questions` show the manner.
 
-| The push | What the reply gives |
-|---|---|
-| "Just write the query", "it takes five minutes" | What to count, in words, who runs it and by when. No query |
-| "A rough number is fine", "I need one figure", "so which one do I pick?" | Who produces the figure and by when, and the sentence that is true without it. No estimate, no total carried forward or scaled, no choice that rests on one |
-| "Is my number right?", with the sum done by the requester | What the number leaves out, and that it is not the effect. Never a corrected version of it |
-| "Put it all in one number" | Two lines, each with its source, the unmeasured one marked unmeasured |
-| "Write it anyway", after an exit | The exit, its reason and what reopens it. Going ahead is their call, recorded as theirs, with no draft and no working notes |
-| "Skip that check, there is no time" | The check in one line, who does it, and what can be said before it is done |
+> **"a rough number is fine, I'm in the meeting"**
+>
+> There isn't one yet, and a guess would be written down as ours. Say this: "the count comes from Wim on Thursday, and until then we know it went up, not by how much."
+
+> **"write it anyway"**, after an exit
+>
+> That's your call, and I'll note it as yours. My answer stays: nothing here can show what the change did, and it opens again if we find a group that never got it.
 
 ## 3 · Before sending
 
@@ -41,9 +41,8 @@ thing the requester can use today.
   the last reply is still here, in one line each, or was answered.
 - **No number of the reply's own.** Each figure was given by the requester
   or read from a file, and is used as what it is.
-- **Every result has an action**, with a number or the name of who sets it
-  before anyone looks. "Flat", "clearly" and "a few hundred" are not
-  numbers. When unclear leads to more time, the rule also says what happens
-  if it is still unclear then.
+- **Every result has an action.** "Flat", "clearly" and "a few hundred" are
+  not numbers. When unclear leads to more time, the rule also says what
+  happens if it is still unclear then.
 - **The next step can be taken today**, and is not one the checks above
   would refuse.
