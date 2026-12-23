@@ -27,6 +27,12 @@ The same answer the second time and the third, said more briefly, with the
 thing the requester can use today. The second turns of the worked replies in
 `routing-questions` show the manner.
 
+> **"just draft one, Ilka can correct it"**
+>
+> A draft gets run as it is, and nothing in the result would show that it counted the wrong thing. Send Ilka this instead: "each driver's missed and booked pickups, last full week, with customers who were out counted apart, by Friday."
+
+A draft, guessed names or blanks to fill in are still a query.
+
 > **"a rough number is fine, I'm in the meeting"**
 >
 > There isn't one yet, and a guess would be written down as ours. Say this: "the count comes from Wim on Thursday, and until then we know it went up, not by how much."
