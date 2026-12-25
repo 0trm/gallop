@@ -9,7 +9,7 @@ product team would send it:
 
 - `routing-questions/`: the ten rows of the routing table
 - `forming-hypotheses/`: seven of its eight worked requests
-- `building-models/`: its eight worked requests
+- `building-models/`: eight of its nine worked requests
 
 A case is a folder holding `prompt.md`, the request with its run limits in the
 frontmatter, and three graders. `route.md` and `reason.md` ask a judge model
