@@ -31,7 +31,7 @@ A rule a check holds is not repeated here: its failure message says why.
   compute and a command or a formula to run ties a skill to one stack.
 - A skill names kinds of tool (a semantic layer, an experimentation platform),
   never a vendor, because the team's stack profile in `routing-questions` holds
-  its real tool names. bluML, the sibling plugin, is the one tool named.
+  its real tool names.
 - Every brief template carries the header `routing-questions` defines (Route,
   Decision, Known, Trust, Read-back), then what it gathers, then what the
   result must show, because `checking-results` holds every result to its

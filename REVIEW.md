@@ -22,8 +22,7 @@ Report these as Important, always:
 - A skill that states a command (a tool, a function, a query) or a computation
   to run instead of the method: the test, the threshold, what the result must
   show.
-- A vendor named where a kind of tool belongs (bluML, the sibling plugin,
-  excepted).
+- A vendor named where a kind of tool belongs.
 - A brief template missing a header field (Route, Decision, Known, Trust,
   Read-back), its gathers or its must-show lines, or a brief whose must-show
   lines `checking-results` does not hold results to.
@@ -53,10 +52,6 @@ Style, wording and naming are a Nit at most. Report at most five Nits.
   [#20](https://github.com/0trm/gallop/pull/20) each left a copy behind,
   which [#22](https://github.com/0trm/gallop/pull/22) and
   [#23](https://github.com/0trm/gallop/pull/23) fixed for #20.
-- A change to the hand-off between `building-models` and bluML, or a fix bluML
-  shares, names its sibling pull request in 0trm/bluml, as
-  [#10](https://github.com/0trm/gallop/pull/10) and
-  [#11](https://github.com/0trm/gallop/pull/11) did.
 - A change to the site's layout (CSS, a figure, the home demo) says what it
   does at phone width. [#1](https://github.com/0trm/gallop/pull/1),
   [#15](https://github.com/0trm/gallop/pull/15) and
