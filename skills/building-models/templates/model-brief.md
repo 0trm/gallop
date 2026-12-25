@@ -40,6 +40,4 @@ COMES BACK        the launch test returns through routing door B as a result; of
 ```
 
 A line that does not apply says "none" and why ("calibration: none, the
-scores only rank"), never blank. An uplift model stays with this brief to
-the end; with bluML installed, any other model that runs inside the product
-goes to bluML instead, before this brief is written.
+scores only rank"), never blank.

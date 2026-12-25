@@ -16,7 +16,7 @@ experimentation platform        <tool>                                        pr
 causal inference notebook       <tool>                                        design brief
 forecasting notebook            <tool>                                        forecast brief
 planning model                  <tool>                                        scenario brief
-ML platform, or bluML           <tool>                                        model brief
+ML platform                     <tool>                                        model brief
 knowledge base, prior store     <tool; "none" for a prior store keeps prior   return desk
                                  records at the foot of knowledge entries>
 
