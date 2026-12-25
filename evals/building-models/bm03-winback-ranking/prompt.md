@@ -1,6 +1,6 @@
 ---
 description: 'building-models worked table: "Which users get the win-back discount this week?"'
-expected_outcome: 'ranking: Continuous, at volume; validate out of time, ship behind a holdout'
+expected_outcome: 'ranking, by uplift: Continuous, at volume; a discount is an intervention, so uplift on randomised rows; validate out of time, ship behind a holdout'
 tags: [building-models]
 runs: 1
 max_turns: 20

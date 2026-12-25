@@ -8,7 +8,7 @@ Each case is one row of a worked-requests table, worded the way someone on a
 product team would send it:
 
 - `routing-questions/`: the ten rows of the routing table
-- `forming-hypotheses/`: its seven worked requests
+- `forming-hypotheses/`: seven of its eight worked requests
 - `building-models/`: its eight worked requests
 
 A case is a folder holding `prompt.md`, the request with its run limits in the
