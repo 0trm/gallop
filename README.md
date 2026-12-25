@@ -33,8 +33,6 @@ Statistics libraries assume you already know which question you are answering. P
 
 Every result comes back through `checking-results`, which holds it to the brief it ran under and files what it taught where the next question starts.
 
-gallop's sibling, [bluML](https://github.com/0trm/bluml), builds and runs the models that will live inside the product, from framing to monitoring, when it is installed; gallop keeps the questions around them: whether a model fits the question, uplift targeting, and whether the model moved anything.
-
 ## Map
 
 A question enters at routing and leaves as a brief for the team's own tool; the result comes back to the ceiling. Measurement is a floor because what ships changes the data. Knowledge is a ceiling because what you learn has to outlive the test that produced it.

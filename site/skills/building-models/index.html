@@ -75,7 +75,7 @@
       <h1 class="d" style="font-size:34px">building-models</h1>
       <p class="skdesc">The forecast, scenario and model briefs: whether a model fits the question, validated out of time, and the holdout that measures its impact.</p>
       <details class="trig"><summary><span class="lab">When your agent loads it</span></summary>
-        <p>Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention. When the model will run inside the product, is not an uplift model and bluML is installed, bluML's framing-models takes it after steps 0 to 2.</p></details>
+        <p>Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention.</p></details>
     </div>
     <div>
       <div class="snip"><div class="bar"><span class="path"><span class="cur"></span>shell</span><button type="button" class="copy">Copy</button></div><pre><span class="p">$</span> git clone https://github.com/0trm/gallop
@@ -86,7 +86,7 @@
     </div>
   </div>
 </div>
-<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#two-worked-replies">Two worked replies</a><a href="#0-is-this-a-model-s-decision">0 · Is this a model's decision?</a><a href="#1-what-will-happen-or-who-gets-what">1 · What will happen, or who gets what?</a><a href="#2-propensity-or-uplift">2 · Propensity or uplift</a><a href="#handing-the-build-to-bluml">Handing the build to bluML</a><a href="#3-the-forecast-brief">3 · The forecast brief</a><a href="#4-the-scenario-brief">4 · The scenario brief</a><a href="#5-the-model-brief">5 · The model brief</a><a href="#6-drift-and-expiry">6 · Drift and expiry</a><a href="#the-verdict">The verdict</a><a href="#worked-requests">Worked requests</a></div></nav><div class="doc">
+<div class="band docgrid"><nav class="rail" aria-label="Contents"><div class="railin"><p class="lab">Contents</p><a href="#two-worked-replies">Two worked replies</a><a href="#0-is-this-a-model-s-decision">0 · Is this a model's decision?</a><a href="#1-what-will-happen-or-who-gets-what">1 · What will happen, or who gets what?</a><a href="#2-propensity-or-uplift">2 · Propensity or uplift</a><a href="#3-the-forecast-brief">3 · The forecast brief</a><a href="#4-the-scenario-brief">4 · The scenario brief</a><a href="#5-the-model-brief">5 · The model brief</a><a href="#6-drift-and-expiry">6 · Drift and expiry</a><a href="#the-verdict">The verdict</a><a href="#worked-requests">Worked requests</a></div></nav><div class="doc">
 <p>The prediction position on the map: a forecast a plan rests on, a plan
 built from levers, or a decision made repeatedly, per user or per day, by a
 system rather than by a person reading a report. It asks what will happen
@@ -98,7 +98,7 @@ because the model learned a world in which nobody had acted on it yet.</p>
 <a href="#ref-forecast-brief">templates/forecast-brief.md</a>;</li>
 <li>the <strong>scenario brief</strong>, for its planning model:
 <a href="#ref-scenario-brief">templates/scenario-brief.md</a>;</li>
-<li>the <strong>model brief</strong>, for its ML platform, unless bluML takes the build:
+<li>the <strong>model brief</strong>, for its ML platform:
 <a href="#ref-model-brief">templates/model-brief.md</a>.</li>
 </ul>
 <p><strong>On every reply:</strong> with no route record in the conversation yet, load
@@ -225,19 +225,6 @@ at this volume, a risk ranking is not the fallback: keep the written rule,
 and test whether the intervention works at all. Propensity is still the
 right model when the question is who will do something rather than whom to
 treat: fraud, capacity, support routing.</p>
-<h2 id="handing-the-build-to-bluml">Handing the build to bluML</h2>
-<p>When the model will run inside the product, scored on a schedule or served
-on request and kept live, and <a href="https://github.com/0trm/bluml" target="_blank" rel="noopener">bluML</a> is
-installed, steps 0 to 2 are where this skill ends. They have settled that
-the question is a model's, which output it needs and, for a ranking or an
-allocation that picks who gets an intervention, propensity or uplift. An
-uplift model stays here to the end, because bluML does not validate
-uplift. Anything else goes to bluML's <code>framing-models</code>, and the model
-brief's validation, the forecast bar and drift are bluML's from there. Its
-launch test comes to <code>designing-experiments</code>, as step 5 asks, with the
-current rule as the control and a permanent holdout when the decision runs
-continuously. Without bluML, the model brief goes to the team's ML
-platform.</p>
 <h2 id="3-the-forecast-brief">3 · The forecast brief</h2>
 <p>A forecast is conditional on nothing changing, and it has to beat the
 seasonal naive: last season's value for the same period, the forecast
@@ -734,9 +721,7 @@ OPEN              &lt;each line nobody has answered, and who fills it, or &quot;
 COMES BACK        the launch test returns through routing door B as a result; offline scores are filed with their expiry event and never enter the prior store
 </code></pre></div>
 <p>A line that does not apply says &quot;none&quot; and why (&quot;calibration: none, the
-scores only rank&quot;), never blank. An uplift model stays with this brief to
-the end; with bluML installed, any other model that runs inside the product
-goes to bluML instead, before this brief is written.</p>
+scores only rank&quot;), never blank.</p>
 
 </details>
 <details class="refdoc" id="ref-scenario-brief"><summary><span class="lab">template</span> <span class="rt">Scenario brief</span> <span class="fn">scenario-brief.md</span></summary>

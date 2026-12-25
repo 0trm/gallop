@@ -33,9 +33,6 @@ request arrives
                                       (exits: noise, too small to test)
                       forecast        building-models: forecast brief, scenario brief
              step 4 · continuous      building-models: model brief
-                                      (with bluML installed, a model that runs inside
-                                      the product goes to bluML after steps 0 to 2 of
-                                      building-models, uplift excepted)
              step 5 · who assigns     designing-experiments: pre-registration
                                       choosing-causal-designs: design brief
                                       (exits: send back for no mechanism; no
@@ -67,7 +64,7 @@ check read last.
 | Design brief | `choosing-causal-designs` | causal inference notebook | a result at door B, filed under its own design |
 | Forecast brief | `building-models` | forecasting notebook | a knowledge entry; the actual beside it later |
 | Scenario brief | `building-models` | planning model | the effect to measure first, at door C |
-| Model brief | `building-models` | ML platform, or bluML | its launch test, as a result at door B |
+| Model brief | `building-models` | ML platform | its launch test, as a result at door B |
 | Return desk | `checking-results` | knowledge base, prior store | what the next lookup reads |
 
 The team's own tools are named once, in the stack profile

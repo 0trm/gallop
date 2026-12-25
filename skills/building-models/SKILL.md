@@ -1,6 +1,6 @@
 ---
 name: building-models
-description: "Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention. When the model will run inside the product, is not an uplift model and bluML is installed, bluML's framing-models takes it after steps 0 to 2."
+description: "Writes the prediction position's three briefs: the forecast brief for a forecasting notebook (a point and an interval under no change, judged against the seasonal naive), the scenario brief for a planning model (the no-change forecast and each lever's effect side by side, each with its source), and the model brief for an ML platform (a decision repeated at volume, propensity or uplift, validated out of time, then a launch test against the current rule). Refuses to read impact from a forecast or a model score. Use when someone asks for a churn, propensity, LTV, scoring, forecasting, uplift, recommendation or allocation model, a forecast, a plan scenario or what a target would take, when a model's offline accuracy or a beat against forecast is offered as evidence that something worked, or when deciding who gets an offer, a discount or an intervention."
 ---
 
 # Building models
@@ -17,7 +17,7 @@ This skill writes three briefs and fits nothing:
   [templates/forecast-brief.md](templates/forecast-brief.md);
 - the **scenario brief**, for its planning model:
   [templates/scenario-brief.md](templates/scenario-brief.md);
-- the **model brief**, for its ML platform, unless bluML takes the build:
+- the **model brief**, for its ML platform:
   [templates/model-brief.md](templates/model-brief.md).
 
 **On every reply:** with no route record in the conversation yet, load
@@ -156,21 +156,6 @@ at this volume, a risk ranking is not the fallback: keep the written rule,
 and test whether the intervention works at all. Propensity is still the
 right model when the question is who will do something rather than whom to
 treat: fraud, capacity, support routing.
-
-## Handing the build to bluML
-
-When the model will run inside the product, scored on a schedule or served
-on request and kept live, and [bluML](https://github.com/0trm/bluml) is
-installed, steps 0 to 2 are where this skill ends. They have settled that
-the question is a model's, which output it needs and, for a ranking or an
-allocation that picks who gets an intervention, propensity or uplift. An
-uplift model stays here to the end, because bluML does not validate
-uplift. Anything else goes to bluML's `framing-models`, and the model
-brief's validation, the forecast bar and drift are bluML's from there. Its
-launch test comes to `designing-experiments`, as step 5 asks, with the
-current rule as the control and a permanent holdout when the decision runs
-continuously. Without bluML, the model brief goes to the team's ML
-platform.
 
 ## 3 · The forecast brief
 

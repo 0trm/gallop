@@ -398,7 +398,7 @@ the work describes and reads no effect.
 | Design brief | causation | causal inference notebook | `choosing-causal-designs` |
 | Forecast brief | prediction | forecasting notebook | `building-models` |
 | Scenario brief | prediction | planning model | `building-models` |
-| Model brief | prediction | ML platform, or bluML | `building-models` |
+| Model brief | prediction | ML platform | `building-models` |
 | Return desk | knowledge ceiling | knowledge base, prior store | `checking-results` |
 
 Every brief has one shape: the header below, then **gathers** (what the
